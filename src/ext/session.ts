@@ -1,12 +1,13 @@
 // One open game folder: its plan, its design checks, its watched files and its connection for agents.
 
 import { unwatchFile, watchFile } from "node:fs";
-import { stat } from "node:fs/promises";
-import { basename, isAbsolute, join, relative, resolve } from "node:path";
+import { readFile, stat } from "node:fs/promises";
+import { basename, extname, isAbsolute, join, relative, resolve } from "node:path";
 import { createAgentApi } from "../core/agentApi";
 import { syncProblems } from "../core/checks";
 import { createClaims } from "../core/claims";
 import { createHumanApi } from "../core/humanApi";
+import { importDocument, type ImportedDocument } from "../core/importDocument";
 import { createLinkedFiles } from "../core/linkedFiles";
 import { findNotes } from "../core/notes";
 import { createStore } from "../core/store";
@@ -21,8 +22,8 @@ export interface Session {
   readonly root: string;
   /** What the panel shows, after everything that was still running has finished. */
   state(): Promise<PanelState>;
-  /** Does what a person clicked, and resolves once onState has the result. Only panel.ts may call this. */
-  act(action: HumanAction): Promise<void>;
+  /** Does what a person clicked, and resolves once onState has the result, with a note if there is something to tell. Only panel.ts may call this. */
+  act(action: HumanAction): Promise<string | undefined>;
   /** Asks the person first. Also behind a VS Code command, which is why it does not go through act. */
   connectAgent(agent: AgentKind): Promise<void>;
   onState(listener: (state: PanelState) => void): () => void;
@@ -30,10 +31,12 @@ export interface Session {
   dispose(): Promise<void>;
 }
 
-/** The two things a session needs VS Code for. Tests hand in their own. */
+/** What a session needs VS Code for. Tests hand in their own. */
 export interface Host {
   connectAgent: typeof connectAgent;
   openFile(file: string): Promise<void>;
+  /** Asks for the file to make the game document from. Undefined when the person changes their mind. */
+  pickDocument(folder: string): Promise<string | undefined>;
 }
 
 const vscodeHost: Host = {
@@ -42,7 +45,21 @@ const vscodeHost: Host = {
     const vscode = await import("vscode");
     await vscode.window.showTextDocument(vscode.Uri.file(file));
   },
+  async pickDocument(folder) {
+    const vscode = await import("vscode");
+    const picked = await vscode.window.showOpenDialog({
+      title: "Open your game document", openLabel: "Copy into SuperWire", defaultUri: vscode.Uri.file(folder),
+      canSelectMany: false, filters: { "Markdown or text": DOCUMENT_TYPES },
+    });
+    return picked?.[0]?.fsPath;
+  },
 };
+
+const DOCUMENT_TYPES = ["md", "markdown", "txt"];
+/** Pictures inside a Markdown file count here too, so this leaves room for them. */
+const DOCUMENT_BYTES = 50_000_000;
+/** About ten times a very long design document. The whole plan is sent to the panel whenever it changes. */
+const DOCUMENT_LETTERS = 1_500_000;
 
 /** How often linked files are looked at. Only their modified time and size are read. */
 const LOOK_MS = 2_000;
@@ -278,6 +295,21 @@ export async function createSession(root: string, host: Host = vscodeHost): Prom
     await host.openFile(file);
   }
 
+  /** The one file besides plan files and notes that is ever read, because the person picked it for this. It is never written to. */
+  async function openDocument(): Promise<string | undefined> {
+    if ((await store.load()).sections.length > 0) throw new SuperWireError("exists", "This game already has a document. A game has one, so open that instead.");
+    const file = await host.pickDocument(base);
+    if (file === undefined) return undefined;
+    const name = basename(file), type = extname(file).slice(1).toLowerCase();
+    if (!DOCUMENT_TYPES.includes(type)) throw new SuperWireError("invalid", `${name} is not a Markdown or text file. Save your document as one of those first. In Google Docs that is File, Download, Markdown.`);
+    if ((await stat(file)).size > DOCUMENT_BYTES) throw new SuperWireError("invalid", `${name} is too big to open. Take the pictures out, then try again.`);
+    const read = importDocument(decode(await readFile(file), name), type !== "txt");
+    if (read.sections.length === 0) throw new SuperWireError("invalid", `There is no writing in ${name}.`);
+    if (read.sections.reduce((sum, { text }) => sum + text.length, 0) > DOCUMENT_LETTERS) throw new SuperWireError("invalid", `${name} has too much writing for one document. Split it, and open the part about how the game works.`);
+    await human.importDocument(read.sections);
+    return importNote(name, read);
+  }
+
   async function retryConnection(): Promise<void> {
     mayConnect = true;
     // A person asked, so there is no second chance to wait for.
@@ -308,6 +340,13 @@ export async function createSession(root: string, host: Host = vscodeHost): Prom
       case "markNote": return human.markNote(action.note, action.mark);
       case "finishNotes": return human.finishNotes();
       case "move": return human.move(action.system, action.x, action.y);
+      case "startDocument": return human.startDocument(action.from);
+      case "openDocument": return openDocument();
+      case "writeSection": return human.writeSection(action.section, action.was, action.now);
+      case "makeRule": return human.makeRule(action.section, action.was, action.now, action.rule, action.system);
+      case "linkSection": return human.linkSection(action.section, action.system);
+      case "moveSection": return human.moveSection(action.section, action.after);
+      case "removeSection": return human.removeSection(action.section);
       case "acceptOutsideEdit": return human.acceptOutsideEdit(action.path);
       case "revertOutsideEdit": return human.revertOutsideEdit(action.path);
       case "retryConnection": return retryConnection();
@@ -351,7 +390,8 @@ export async function createSession(root: string, host: Host = vscodeHost): Prom
       if (disposed) throw new Error("This game's folder was closed. Open the map again.");
       checkHere = true;
       try {
-        await perform(action);
+        const note = await perform(action);
+        return typeof note === "string" ? note : undefined;
       } finally {
         checkHere = true;
         // Also after a failure: part of it may have worked, and the panel should show what is really there.
@@ -391,6 +431,25 @@ const minutesLeft = (until: Iso): number => Math.max(0, Math.ceil((Date.parse(un
 function isInside(root: string, file: string): boolean {
   const way = relative(root, resolve(root, file));
   return way !== "" && !way.startsWith("..") && !isAbsolute(way);
+}
+
+/** Notepad saves some files as UTF-16, which starts with one of two marks. */
+function decode(bytes: Buffer, name: string): string {
+  const kind = bytes[0] === 0xff && bytes[1] === 0xfe ? "utf-16le" : bytes[0] === 0xfe && bytes[1] === 0xff ? "utf-16be" : "utf-8";
+  try {
+    return new TextDecoder(kind, { fatal: true }).decode(bytes);
+  } catch {
+    throw new SuperWireError("invalid", `${name} has letters SuperWire cannot read. Save it as UTF-8 and try again.`);
+  }
+}
+
+function importNote(name: string, { sections, pictures, tables }: ImportedDocument): string {
+  const count = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
+  return [
+    `Copied ${count(sections.length, "section")} from ${name}.`,
+    pictures > 0 && `${count(pictures, "picture")} ${pictures === 1 ? "was" : "were"} left out, because the document only holds text for now.`,
+    tables > 0 && `${count(tables, "table")} became ${tables === 1 ? "a list" : "lists"}.`,
+  ].filter(Boolean).join(" ");
 }
 
 /** A folder counts as no file, because its own time and size hide edits inside it. Any other failure is thrown: a file that cannot be looked at for a moment has not changed. */

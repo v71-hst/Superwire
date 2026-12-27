@@ -1,7 +1,7 @@
 // What agents have already sent: what each submission says, and whether something is sent a second time.
 
 import { posix } from "node:path";
-import { touched } from "../core/changes";
+import { systemsIn, touched } from "../core/changes";
 import { SuperWireError, type Change, type Id, type Plan, type RuleRef, type Submission } from "../shared/types";
 
 type AddSystem = Extract<Change, { type: "add_system" }>;
@@ -26,6 +26,7 @@ export function hasNoSystem(plan: Plan, change: Change): boolean {
     case "add_system": return !plan.systems.some((s) => s.id === change.id);
     case "add_lesson": return change.appliesTo === "game";
     case "add_game_rule": case "add_walkthrough": return true;
+    case "add_section": case "edit_section": return systemsIn(plan, [change]).size === 0;
     default: return false;
   }
 }
@@ -59,6 +60,8 @@ export function changeWords(change: Change): string {
       const files = change.files.length > 0 ? ` [files: ${change.files.join(", ")}]` : "";
       return `${partKey(change.target)} is ${builtWords(change)}${note}${files}`;
     }
+    case "add_section": return `new section ${change.id} "${change.title}" in the game document${change.system ? ` about ${change.system}` : ""}: ${change.text}${change.below ? ` Under the rules: ${change.below}` : ""}`;
+    case "edit_section": return `section ${change.section} of the game document gets ${fields(change, ["title", "text", "below"])}`;
     case "set_handoff": return `handoff for ${change.system}: ${change.text}`;
   }
 }
@@ -110,7 +113,7 @@ export function refuseRejected(plan: Plan, changes: Change[]): void {
 const sentWords = (s: Submission) => `"${s.title.slice(0, 120)}" by ${s.by}, ${s.at.slice(0, 10)}`;
 
 function revision(plan: Plan, id: Id): number | undefined {
-  return id === "game" ? plan.game.rev : [...plan.systems, ...plan.wires].find((item) => item.id === id)?.rev;
+  return id === "game" ? plan.game.rev : [...plan.systems, ...plan.wires, ...plan.sections].find((item) => item.id === id)?.rev;
 }
 
 /** A newer report or handoff replaces the one before it, so only the last one counts as waiting. */

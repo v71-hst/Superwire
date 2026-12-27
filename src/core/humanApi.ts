@@ -1,10 +1,12 @@
 // Everything only a person can do. The panel receives this; src/mcp must never import it.
 
-import { applyChanges, forgetRemoved, offLimits, readReplaced, slug, systemsIn, validateChanges } from "./changes";
+import { addSection, applyChanges, forgetRemoved, getSection, newSectionId, normalise, offLimits, readReplaced, slug, systemsIn, validateChanges } from "./changes";
+import { FIRST_TITLE } from "./importDocument";
 import { placeSystems, type Places } from "./layout";
 import { notesToChanges } from "./noteChanges";
+import { formatWriting } from "./writing";
 import {
-  type Change, type Game, type HumanApi, type Id, type Iso, type ItemRef, type Plan, type Rule, type RuleRef, type Store, type Submission,
+  type Change, type DocSection, type Game, type HumanApi, type Id, type Iso, type ItemRef, type Plan, type Rule, type RuleRef, type SectionWords, type Store, type Submission,
   type System, type Trackable, type Wire, SuperWireError,
 } from "../shared/types";
 
@@ -53,6 +55,27 @@ export function createHumanApi(deps: { store: Store; now?: () => Date }): HumanA
     await store.update((draft) => {
       for (const [id, place] of placeSystems(draft, before)) if (!Object.hasOwn(draft.layout, id)) draft.layout[id] = place;
     }).catch(() => undefined);
+  };
+
+  /** Puts whole sections at the end of the document. */
+  const addSections = (draft: Plan, sections: (Pick<DocSection, "title" | "text"> & { system?: Id })[]) => {
+    for (const section of sections) {
+      const last = draft.sections.at(-1)?.id ?? null;
+      addSection(draft, { id: newSectionId(draft, section.title), rev: 0, order: 0, ...section, edited: { by: HUMAN, at: at() } }, last);
+    }
+  };
+
+  const write = (draft: Plan, id: Id, was: SectionWords, now: SectionWords): DocSection => {
+    const section = findIn(draft.sections, id, "section");
+    for (const part of ["title", "text", "below"] as const) {
+      if (now[part] === undefined) continue;
+      if ((section[part] ?? "") !== (was[part] ?? "")) throw new SuperWireError("stale_revision", `"${section.title}" was changed somewhere else while you were writing.`);
+      if (part !== "below") section[part] = part === "title" ? requireText(now.title, "A section needs a title.") : now[part];
+      else if (now.below) section.below = now.below;
+      else delete section.below;
+    }
+    section.edited = { by: HUMAN, at: at() };
+    return section;
   };
 
   return {
@@ -243,6 +266,78 @@ export function createHumanApi(deps: { store: Store; now?: () => Date }): HumanA
       });
     },
 
+    async startDocument(from) {
+      await store.update((draft) => {
+        requireNoDocument(draft);
+        const systems = from === "blank" ? [] : draft.systems.filter((s) => s.status === "active");
+        addSections(draft, [
+          { title: FIRST_TITLE, text: "" },
+          // What the game needs first is read first.
+          ...[...systems.filter((s) => s.when === "ship"), ...systems.filter((s) => s.when === "later")]
+            .map(({ id, name, summary, why }) => ({ title: name, text: startingWords(summary, why), system: id })),
+        ]);
+      });
+    },
+
+    async importDocument(sections) {
+      if (sections.length === 0) throw new SuperWireError("invalid", "There is no writing in that file.");
+      await store.update((draft) => {
+        requireNoDocument(draft);
+        const linked = new Set<Id>();
+        addSections(draft, sections.map(({ title, text }) => {
+          const system = draft.systems.find((s) => !linked.has(s.id) && isAbout(title, s.name));
+          if (system) linked.add(system.id);
+          return { title, text, ...(system ? { system: system.id } : {}) };
+        }));
+      });
+    },
+
+    async writeSection(id, was, now) {
+      await store.update((draft) => { write(draft, id, was, now); });
+    },
+
+    async makeRule(id, was, now, rule, system) {
+      const text = requireText(rule, "Select the words that should be the rule first.");
+      await updateAndPlace((draft) => {
+        if (Object.keys(now).length > 0) write(draft, id, was, now);
+        if (system === "game") {
+          if (draft.game.rules.some((known) => normalise(known) === normalise(text))) throw new SuperWireError("exists", "The whole game already has this rule.");
+          return applyAsHuman(draft, [{ type: "add_game_rule", text }]);
+        }
+        const { name, rules, status } = findIn(draft.systems, system, "system");
+        if (status !== "active") throw new SuperWireError("off_limits", `${name} is on hold or removed. Reopen it before you add a rule.`);
+        const same = rules.find((known) => normalise(known.text) === normalise(text));
+        if (same) throw new SuperWireError("exists", same.status === "active" ? `${name} already has this rule.` : `${name} had this rule, and you put it on hold or removed it. Reopen it on the page of ${name} instead.`);
+        applyAsHuman(draft, [{ type: "add_rule", system, id: slug(text, rules.map((known) => known.id)), text }]);
+      });
+    },
+
+    async linkSection(id, system) {
+      await store.update((draft) => {
+        const section = findIn(draft.sections, id, "section");
+        delete section.system;
+        if (system === null) return;
+        const { name } = findIn(draft.systems, system, "system");
+        const other = draft.sections.find((s) => s.system === system);
+        if (other) throw new SuperWireError("exists", `The rules of ${name} are already in "${other.title}".`);
+        section.system = system;
+      });
+    },
+
+    async moveSection(id, after) {
+      await store.update((draft) => {
+        const section = findIn(draft.sections, id, "section");
+        if (after === id) return;
+        if (after !== null) getSection(draft, after);
+        addSection(draft, section, after);
+      });
+    },
+
+    async removeSection(id) {
+      findIn((await store.load()).sections, id, "section");
+      await store.archive("sections", id);
+    },
+
     acceptOutsideEdit: (path) => store.acceptOutsideEdit(path),
     revertOutsideEdit: (path) => store.revertOutsideEdit(path),
   };
@@ -258,6 +353,20 @@ function findIn<T extends { id: Id }>(items: T[], id: Id, what: string): T {
   const found = items.find((item) => item.id === id);
   if (!found) throw new SuperWireError("not_found", `This ${what} is no longer in the plan.`);
   return found;
+}
+
+function requireNoDocument(plan: Plan): void {
+  if (plan.sections.length > 0) throw new SuperWireError("exists", "This game already has a document. A game has one, so open that instead.");
+}
+
+/** What the plan already says about a system, as the first words of its section. */
+const startingWords = (...texts: string[]): string =>
+  formatWriting(texts.map((text) => ({ kind: "text", spans: [{ text: text.trim().replace(/\s+/g, " ") }] })));
+
+/** "3. The Pets system" is about Pets. */
+function isAbout(title: string, name: string): boolean {
+  const plain = title.replace(/^[\d.)\s]+/, "").replace(/^the\s+/i, "").replace(/\s+systems?$/i, "");
+  return normalise(name) !== "" && [title, plain].some((text) => normalise(text) === normalise(name));
 }
 
 const findSubmission = (plan: Plan, id: Id) => findIn(plan.submissions, id, "submission");
@@ -358,6 +467,8 @@ function nameOf(plan: Plan, key: string): string {
   const [id, rule] = item.split("/");
   const system = plan.systems.find((s) => s.id === id);
   if (system) return rule ? `a rule of ${system.name}` : `the ${field} of ${system.name}`;
+  const section = plan.sections.find((s) => s.id === id);
+  if (section) return `the ${field === "title" ? "title" : "writing"} of "${section.title}"`;
   const wire = plan.wires.find((w) => w.id === id);
   return wire ? `the ${field} of the connection "${wire.label}"` : key;
 }

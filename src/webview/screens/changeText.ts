@@ -1,6 +1,7 @@
 // What a change says and does, in full, for every screen that asks a person to agree to one.
 
 import { applyChanges, systemsIn } from "../../core/changes";
+import { plainWriting } from "../../core/writing";
 import type { PanelContext } from "../../shared/protocol";
 import type { Change, Effect, Id, ItemRef, Plan, Problem, System } from "../../shared/types";
 import { capital, effectText, findItem, findRule, findSystem, itemName, listOf, offText, systemName, whenText, wireSentence } from "../text";
@@ -49,9 +50,12 @@ export type Parts = readonly (readonly [key: string, label: string])[];
 export const SYSTEM_PARTS: Parts = [["name", "Name"], ["summary", "What it is"], ["why", "Why it's in the game"], ["when", "When"], ["icon", "Icon"]];
 export const WIRE_PARTS: Parts = [["effect", "What it does"], ["label", "Words on the map"], ["detail", "Explanation"]];
 
+export const SECTION_PARTS: Parts = [["title", "Title"], ["text", "Writing"], ["below", "Writing under the rules"]];
+
 /** A stored value in the person's words. */
 export function partText(key: string, value: string): string {
   if (value === "") return "Nothing";
+  if (key === "text" || key === "below") return plainWriting(value);
   if (key === "when") return whenText[value as System["when"]] ?? value;
   return key === "effect" ? effectText[value as Effect] ?? value : value;
 }
@@ -102,6 +106,14 @@ export function describeChange(plan: Plan, change: Change): ChangeWords {
     }
     case "add_walkthrough": return { what: "New walkthrough", text: change.name, notes: change.steps.map((step, i) => `${i + 1}. ${name(step.system)}: ${step.what}`) };
     case "set_handoff": return { what: `Note for whoever builds ${name(change.system)} next`, text: change.text, notes: [] };
+    case "add_section": return {
+      what: `New section in your document${change.system ? `, about ${name(change.system)}` : ""}`, text: change.title,
+      notes: [change.text, change.below ?? ""].map((text) => partText("text", text)).filter((text) => text !== "Nothing"),
+    };
+    case "edit_section": {
+      const section = plan.sections.find((s) => s.id === change.section);
+      return edited(section ? `"${section.title}" in your document` : "A section of your document", SECTION_PARTS, section, change);
+    }
     // Refused inside answers, but still part of the type.
     case "report_build": return { what: "Build state", text: change.build === "not_made" ? "Not made" : "Connected", notes: [] };
   }

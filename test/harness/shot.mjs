@@ -3,9 +3,10 @@ Takes a picture of the panel, with a fake extension behind it. Nothing outside t
 
   node test/harness/shot.mjs <picture.png> [options]
 
-  --fixture <name>   tidebreak (default), cant-connect, broken-file, calm, empty, first-run, large or loading.
+  --fixture <name>   tidebreak (default), written, cant-connect, broken-file, calm, empty, first-run, large
+                     or loading.
                      From test/fixtures/tidebreak.ts
-  --route <route>    map (default), notes, problem:<id>, system:<id>, submission:<id>, walkthrough:<id>,
+  --route <route>    map (default), notes, document, document:<section>, problem:<id>, system:<id>, submission:<id>, walkthrough:<id>,
                      removed:system:<id>, removed:rule:<system>:<rule> or removed:wire:<id>
   --theme <name>     dark (default), light, hc or hc-light
   --size <w>x<h>     1280x800 by default. Under 900 wide shows the stacked layout
@@ -82,6 +83,7 @@ function report(title, lines) {
 function readRoute(text) {
   const [at, a, b, c] = text.split(":");
   if (at === "map" || at === "notes") return { at };
+  if (at === "document") return { at, ...(a ? { section: a } : {}) };
   if (["problem", "system", "submission", "walkthrough"].includes(at) && a) return { at, [at]: a };
   if (at === "removed" && a === "rule" && b && c) return { at, item: { kind: "rule", system: b, rule: c } };
   if (at === "removed" && (a === "system" || a === "wire") && b) return { at, item: { kind: a, [a]: b } };

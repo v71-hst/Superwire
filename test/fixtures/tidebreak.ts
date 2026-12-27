@@ -6,7 +6,7 @@
 // Problem 3 look into: what happens to the pets when a trade is cancelled.
 
 import type { PanelState } from "../../src/shared/protocol";
-import type { Effect, Id, Plan, Rule, System, Trackable, Wire } from "../../src/shared/types";
+import type { DocSection, Effect, Id, Plan, Rule, System, Trackable, Wire } from "../../src/shared/types";
 
 const MINUTE = 60_000, DAY = 86_400_000;
 const back = (ms: number) => new Date(Date.now() - ms).toISOString();
@@ -220,6 +220,7 @@ function tidebreakPlan(): Plan {
         settled: { at: daysAgo(6), answer: "You keep your pets" },
       },
     ],
+    sections: [],
     walkthroughs: [
       { id: "buy-an-egg", rev: 1, name: "Buy an egg", steps: [
         { system: "zones", what: "You pick up coins" }, { system: "coins", what: "You pay 250 coins" }, { system: "eggs", what: "The egg hatches" },
@@ -282,6 +283,42 @@ export function tidebreak(): PanelState {
   };
 }
 
+/** Tidebreak with its game document. Nobody wrote about Rebirth yet, and Claude just did. */
+export function written(): PanelState {
+  const state = tidebreak(), plan = state.plan!;
+  const section = (id: Id, title: string, text: string, more: Partial<DocSection> = {}): DocSection =>
+    ({ id, rev: 1, title, order: 0, text, edited: { by: "human", at: daysAgo(2) }, ...more });
+  plan.sections = [
+    section("the-idea", "The idea", [
+      "Tidebreak is a game about small islands and big collections. You land on Shell Beach with nothing, pick up a few coins, and open your first egg within two minutes.",
+      "### How it should feel", "- **Calm**, with something to do in every corner", "- Easy to play with one thumb", "    - Also while you stand in a bus", "- *Never* unfair",
+      "### A normal day", "1. Look at your pets", "2. Do three quests", "3. Open the egg you saved for",
+    ].join("\n\n").replace(/\n\n(?= {0,4}(?:-|2\.|3\.) )/g, "\n")),
+    section("pets-text", "Pets", "Pets are the heart of Tidebreak. They follow you across the islands and boost every coin you pick up, so a better pet always means a faster trip to the next zone.\n\nPlayers should want to show them off. When you meet someone with a gold pet, you should notice it from across the beach.", {
+      system: "pets", edited: { by: "human", at: minutesAgo(12) },
+      below: "Gold pets are the long goal. Three of the same pet melt together in a short show that everyone nearby can see.",
+    }),
+    section("eggs-text", "Eggs", "An egg wobbles for three seconds before it opens. That short wait is the best part of the game, so it never gets longer or shorter.", { system: "eggs" }),
+    section("coins-text", "Coins", "Coins lie on the sand in small groups, so walking always pays a little.", { system: "coins" }),
+    section("trading-text", "Trading", "Trading should feel like meeting a friend at a market. You stand next to each other and put your pets on the table. Both players see the same table. Accept stays grey for a moment after any change.", { system: "trading" }),
+    section("shop-text", "Shop", "The shop sells extras, never power.", { system: "shop" }),
+    section("zones-text", "Zones", "Every island has its own colour, its own music and one thing you can only find there.", { system: "zones", edited: { by: "claude", at: daysAgo(3) } }),
+    section("quests-text", "Quests", "", { system: "quests" }),
+  ].map((item, i) => ({ ...item, order: i + 1 }));
+  plan.submissions.push({
+    id: "about-rebirth", kind: "change", by: "claude", at: minutesAgo(3), title: "Claude wrote about Rebirth", basedOn: { "zones-text": 1 }, lookAt: [], status: "waiting",
+    replaces: { "zones-text.text": "Every island has its own colour, its own music and one thing you can only find there." },
+    changes: [
+      {
+        type: "add_section", id: "rebirth-text", title: "Rebirth", system: "rebirth", after: "zones-text",
+        text: "When you reach the last island, the sea offers you a deal. Give back your coins, and every coin after that is worth more.\n\n- You wake up on Shell Beach again\n- Your pets are still with you",
+      },
+      { type: "edit_section", section: "zones-text", text: "Every island has its own colour, its own music and one thing you can only find there. The last one hides the door to Rebirth." },
+    ],
+  });
+  return state;
+}
+
 /** The port is taken, so Claude and Codex cannot connect. */
 export function cantConnect(): PanelState {
   return { ...tidebreak(), agents: [], claims: [], outsideEdits: [], connectionError: "Close any other VS Code window with this game open, then try again. Your plan is safe, and you can keep using it." };
@@ -302,7 +339,7 @@ export function calm(): PanelState {
 /** A plan that was only just started. */
 export function empty(): PanelState {
   return {
-    plan: { game: { rev: 1, name: "Tidebreak", pitch: "", rules: [] }, systems: [], wires: [], lessons: [], problems: [], walkthroughs: [], submissions: [], notes: [], layout: {} },
+    plan: { game: { rev: 1, name: "Tidebreak", pitch: "", rules: [] }, systems: [], wires: [], lessons: [], problems: [], walkthroughs: [], sections: [], submissions: [], notes: [], layout: {} },
     folder: "tidebreak", claims: [], agents: [], outsideEdits: [],
   };
 }
@@ -344,5 +381,5 @@ export function large(count = 300): PanelState {
 
 /** Every named state shot.mjs can open. */
 export const fixtures: Readonly<Record<string, () => PanelState>> = {
-  tidebreak, "cant-connect": cantConnect, "broken-file": brokenFile, calm, empty, "first-run": firstRun, large: () => large(),
+  tidebreak, written, "cant-connect": cantConnect, "broken-file": brokenFile, calm, empty, "first-run": firstRun, large: () => large(),
 };

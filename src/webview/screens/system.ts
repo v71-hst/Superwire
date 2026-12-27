@@ -2,7 +2,7 @@ import type { CreateView, PanelContext } from "../../shared/protocol";
 import type { Id, ItemRef, Lesson, Plan, Problem, Rule, RuleRef, Submission, System, Trackable, Wire } from "../../shared/types";
 import { slug } from "../../core/changes";
 import { systemIcons } from "../../shared/systemIcons";
-import { ago, buildText, capital, count, findRule, findSystem, listOf, madeText, markOf, markText, offText, problemsAbout, problemSubtitle, shortDate, statusText, submissionsAbout, systemName, systemRoute, waitingReport, waitingSubmissions, whenText, who, wireSentence } from "../text";
+import { ago, buildText, capital, count, findRule, findSystem, listOf, madeText, markOf, markText, offText, problemsAbout, problemSubtitle, sectionAbout, shortDate, statusText, submissionsAbout, systemName, systemRoute, waitingReport, waitingSubmissions, whenText, who, wireSentence } from "../text";
 import { addStyles, buildState, button, callout, cell, dialog, el, emptyState, field, group, iconButton, icon, liveView, mark, menu, panel, problemLink, reasonDialog, row, section, selectField, sheet, table, toast, type Child, type MenuItem } from "../ui";
 import { lessonItem, lessonList, lessonText } from "./lessons";
 import { focusOn, markKey, openMarkMenu, short } from "./markMenu";
@@ -60,7 +60,16 @@ function about(here: Here): HTMLElement {
         row({ lead: "inbox", title: short(s.title, 100), detail: `Waiting for your OK, ${ago(s.at)}`, key: `submission ${s.id}`, onOpen: () => ctx.go({ at: "submission", submission: s.id }) })),
     ]),
     wires.length > 0 && el("div", { class: "system-connections" }, group("Connected to", wires.map((w) => connection(here, w)))),
+    documentRow(here),
     ideas(here));
+}
+
+/** The way to what is written about this system. Only there once a document exists, so it never asks for more work. */
+function documentRow({ ctx, plan, system }: Here): HTMLElement | null {
+  const written = sectionAbout(plan, system.id);
+  return written ? el("div", { class: "group-rows" }, row({
+    lead: "book-open", title: `Read about ${short(system.name, 40)}`, detail: "In your game document", key: "document", onOpen: () => ctx.go({ at: "document", section: written.id }),
+  })) : null;
 }
 
 function workingOnIt(ctx: PanelContext, system: System): HTMLElement[] {
@@ -376,7 +385,7 @@ async function editRule({ ctx, system }: Here, rule: Rule): Promise<void> {
 // ---------- Asking for words ----------
 
 /** One text in a dialog. It stays open with a message when saving fails, so nothing typed is lost. */
-async function askForText(ask: { title: string; label: string; value?: string; placeholder?: string; hint?: string; confirm: string; focus: string; save(text: string): Promise<void> }): Promise<void> {
+async function askForText(ask: { title: string; label: string; value?: string; placeholder?: string; hint?: string; confirm: string; focus: string; save(text: string): Promise<unknown> }): Promise<void> {
   const { title, label, value = "", placeholder, hint, confirm, focus, save } = ask;
   const words = field({ label, value, multiline: true, ...(placeholder ? { placeholder } : {}), ...(hint ? { hint } : {}) });
   await dialog({

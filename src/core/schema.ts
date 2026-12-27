@@ -137,6 +137,14 @@ const planChanges = [
   }),
   z.strictObject({ type: z.literal("add_walkthrough"), id: idSchema, name: z.string(), steps: stepsSchema }),
   z.strictObject({ type: z.literal("set_handoff"), system: idSchema, text: z.string() }),
+  z.strictObject({
+    type: z.literal("add_section"), id: idSchema, title: z.string(), text: z.string().describe("Markdown without its rules, which are shown by themselves"),
+    system: idSchema.optional(), below: z.string().optional().describe("Writing under the rules"), after: idSchema.optional().describe("Section it goes under. The end when left out"),
+  }),
+  z.strictObject({
+    type: z.literal("edit_section"), section: idSchema, title: z.string().optional(),
+    text: z.string().optional().describe("The whole new text, not only what changes"), below: z.string().optional(),
+  }),
 ] as const;
 
 const reportChange = z.strictObject({
@@ -167,6 +175,11 @@ export const problemSchema = z.strictObject({
 });
 
 export const walkthroughSchema = z.strictObject({ id: idSchema, rev: revSchema, name: z.string(), steps: stepsSchema });
+
+export const sectionSchema = z.strictObject({
+  id: idSchema, rev: revSchema, title: z.string(), order: z.number(), system: idSchema.optional(), text: z.string(), below: z.string().optional(),
+  edited: z.strictObject({ by: z.string(), at: isoSchema }),
+});
 
 export const gameSchema = z.strictObject({
   rev: revSchema, name: z.string(), pitch: z.string(), rules: z.array(z.string()),
@@ -207,6 +220,7 @@ export const planSchema = z.strictObject({
   lessons: z.array(lessonSchema),
   problems: z.array(problemSchema),
   walkthroughs: z.array(walkthroughSchema),
+  sections: z.array(sectionSchema),
   submissions: z.array(submissionSchema),
   notes: z.array(noteSchema),
   layout: layoutSchema,

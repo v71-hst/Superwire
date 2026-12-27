@@ -3,6 +3,7 @@
 import { placeSystems, type Place, type Places } from "../core/layout";
 import type { CreateView, HumanAction, MapRenderer, MapScene, MapTheme, PanelContext, PanelState, Route, ToExtension, ToPanel, View } from "../shared/protocol";
 import type { Id, ItemRef, Plan, Problem, System } from "../shared/types";
+import { createDocument } from "./screens/document";
 import { createFirstRun } from "./screens/firstRun";
 import { createMapPanel } from "./screens/mapPanel";
 import { createNotes } from "./screens/notes";
@@ -34,6 +35,7 @@ const screens: Record<Route["at"], CreateView> = {
   walkthrough: createWalkthrough,
   removed: createRemoved,
   notes: createNotes,
+  document: createDocument,
 };
 
 // ---------- What the map draws ----------
@@ -121,7 +123,7 @@ interface Visit {
 function start(): void {
   const script = document.currentScript instanceof HTMLScriptElement ? document.currentScript : null;
   const vscode = acquireVsCodeApi();
-  const waiting = new Map<number, { resolve(): void; reject(error: Error): void }>();
+  const waiting = new Map<number, { resolve(note?: string): void; reject(error: Error): void }>();
   const listeners = new Set<() => void>();
   const history: Visit[] = [];
   let nextId = 1;
@@ -166,7 +168,7 @@ function start(): void {
     },
     act(action: HumanAction) {
       const id = nextId++;
-      return new Promise<void>((resolve, reject) => {
+      return new Promise<string | undefined>((resolve, reject) => {
         waiting.set(id, { resolve, reject });
         vscode.postMessage({ type: "action", id, action });
       });
@@ -321,7 +323,7 @@ function start(): void {
     if (message.type !== "result") return;
     const call = waiting.get(message.id);
     waiting.delete(message.id);
-    if (message.ok) call?.resolve();
+    if (message.ok) call?.resolve(message.note);
     else call?.reject(new Error(message.message));
     leaveIfGone();
   });
@@ -329,7 +331,8 @@ function start(): void {
   document.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || document.querySelector("dialog[open], .menu")) return;
     const active = document.activeElement;
-    const typing = active instanceof HTMLTextAreaElement || active instanceof HTMLSelectElement
+    const typing = active instanceof HTMLTextAreaElement || (active instanceof HTMLElement && active.isContentEditable)
+      || active instanceof HTMLSelectElement
       || (active instanceof HTMLInputElement && active.type !== "radio" && active.type !== "checkbox");
     if (event.key === "Escape") {
       // The first Escape leaves a text field, the next one goes back.
@@ -338,7 +341,10 @@ function start(): void {
     } else if (event.key === "/" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey && state?.plan) {
       event.preventDefault();
       if (!host.querySelector("[data-search]")) ctx.go({ at: "map" });
-      host.querySelector<HTMLElement>("[data-search]")?.focus();
+      const search = host.querySelector<HTMLElement>("[data-search]");
+      // The document has a button that opens its search.
+      if (search instanceof HTMLButtonElement) search.click();
+      else search?.focus();
     }
   });
 

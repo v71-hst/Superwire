@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { notesText, OVERVIEW_LIMIT, overviewText, SYSTEM_LIMIT, SYSTEM_SECTIONS, systemText, traceText, whatsLeftText } from "../src/mcp/text";
+import { documentText, notesText, OVERVIEW_LIMIT, overviewText, SYSTEM_LIMIT, SYSTEM_SECTIONS, systemText, traceText, whatsLeftText } from "../src/mcp/text";
 import { traceDesign } from "../src/core/trace";
-import type { Plan, Rule, Submission, System, Wire } from "../src/shared/types";
+import type { DocSection, Plan, Rule, Submission, System, Wire } from "../src/shared/types";
 
 const now = new Date("2026-03-01T12:00:00Z");
 const base = { claims: [], now, session: "me" };
@@ -40,7 +40,7 @@ function plan(more: Partial<Plan> = {}): Plan {
       { id: "p", rev: 1, no: 7, kind: "contradicts", title: "Two pet limits", detail: "3 or 5?", about: [{ system: "pets", rule: "equip-3" }], options: [], source: "check", status: "open" },
       { id: "q", rev: 1, no: 8, kind: "look_into", title: "Old one", detail: "", about: [{ system: "pets" }], options: [], source: "check", status: "settled" },
     ],
-    walkthroughs: [], submissions: [], notes: [], layout: {},
+    walkthroughs: [], sections: [], submissions: [], notes: [], layout: {},
     ...more,
   };
 }
@@ -364,3 +364,54 @@ function readAll(read: (page: number) => string, limit: number): string {
 function section(text: string, title: string): string {
   return text.split("\n\n").find((part) => part.startsWith(title)) ?? "";
 }
+
+describe("the game document", () => {
+  const section = (id: string, title: string, more: Partial<DocSection> = {}): DocSection =>
+    ({ id, rev: 2, title, order: 1, text: "", edited: { by: "human", at: "2026-02-01T00:00:00Z" }, ...more });
+  const written = plan({ sections: [
+    section("the-idea", "The idea", { text: "A **calm** game.\n\n- Islands\n- Pets" }),
+    section("pets-text", "Pets", { system: "pets", rev: 6, text: "Pets are the heart.", below: "Gold pets come later." }),
+    section("raids-text", "Raids", { system: "raids" }),
+  ] });
+
+  it("lists the sections, their revisions and what nobody wrote about", () => {
+    const text = documentText(written, {});
+    expect(text).toContain("the-idea rev 2: The idea. A calm game. Islands Pets");
+    expect(text).toContain("pets-text rev 6: Pets, about pets");
+    expect(text).toMatch(/raids-text rev 2: Raids, about raids. Nothing written yet/);
+    expect(text).toMatch(/Not written about yet: shop, coins\./);
+    expect(documentText(plan(), {})).toContain("has not started a game document");
+  });
+
+  it("gives every word of one section, found by its own id or its system", () => {
+    const text = documentText(written, { section: "pets" });
+    expect(text).toBe(documentText(written, { section: "pets-text" }));
+    expect(text).toContain("> Pets are the heart.");
+    expect(text).toContain("> Gold pets come later.");
+    expect(text).toContain('basedOn {"pets-text": 6}');
+    expect(documentText(written, { section: "the-idea" })).toContain("> A **calm** game.\n> \n> - Islands");
+    expect(documentText(written, { section: "raids" })).toContain("off limits");
+    expect(() => documentText(written, { section: "nope" })).toThrow(/no section "nope"/);
+  });
+
+  it("can be read to the end a page at a time, and never passes the limit", () => {
+    const lines = Array.from({ length: 400 }, (_, i) => `Line ${i} says something about pets and islands.`);
+    const long = plan({ sections: [section("long", "Long", { text: lines.join("\n\n") })] });
+    let all = "";
+    for (let page = 1; page < 50; page++) {
+      const text = documentText(long, { section: "long", page });
+      expect(text.length).toBeLessThanOrEqual(SYSTEM_LIMIT);
+      all += text;
+      if (!text.includes(`"page":${page + 1}`)) break;
+    }
+    for (const line of lines) expect(all).toContain(line);
+  });
+
+  it("is mentioned in the overview and shown with its system", () => {
+    expect(overviewText(written, base)).toContain("game document of 3 sections: read_document");
+    expect(overviewText(plan(), base)).not.toContain("game document");
+    const pets = systemText(written, "pets", base);
+    expect(pets).toContain("Pets are the heart.");
+    expect(pets).toContain("Gold pets come later.");
+  });
+});

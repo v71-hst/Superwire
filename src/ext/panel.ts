@@ -16,6 +16,8 @@ const itemSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("wire"), wire: idSchema }),
 ]);
 
+const wordsSchema = z.strictObject({ title: z.string().optional(), text: z.string().optional(), below: z.string().optional() });
+
 const action = <K extends HumanAction["do"], Shape extends z.ZodRawShape>(name: K, shape: Shape) => z.strictObject({ do: z.literal(name), ...shape });
 
 /** One entry per action, so a new one in protocol.ts does not compile until it is checked here. */
@@ -43,6 +45,13 @@ const actions: { [K in HumanAction["do"]]: z.ZodType<Extract<HumanAction, { do: 
   markNote: action("markNote", { note: idSchema, mark: noteMarkSchema.nullable() }),
   finishNotes: action("finishNotes", {}),
   move: action("move", { system: idSchema, x: z.number(), y: z.number() }),
+  startDocument: action("startDocument", { from: z.enum(["plan", "blank"]) }),
+  openDocument: action("openDocument", {}),
+  writeSection: action("writeSection", { section: idSchema, was: wordsSchema, now: wordsSchema }),
+  makeRule: action("makeRule", { section: idSchema, was: wordsSchema, now: wordsSchema, rule: z.string(), system: idSchema }),
+  linkSection: action("linkSection", { section: idSchema, system: idSchema.nullable() }),
+  moveSection: action("moveSection", { section: idSchema, after: idSchema.nullable() }),
+  removeSection: action("removeSection", { section: idSchema }),
   acceptOutsideEdit: action("acceptOutsideEdit", { path: z.string() }),
   revertOutsideEdit: action("revertOutsideEdit", { path: z.string() }),
   retryConnection: action("retryConnection", {}),
@@ -118,8 +127,8 @@ async function receive(session: Session, raw: unknown, send: (message: ToPanel) 
     return;
   }
   try {
-    await session.act(message.action);
-    send({ type: "result", id: message.id, ok: true });
+    const note = await session.act(message.action);
+    send({ type: "result", id: message.id, ok: true, ...(note ? { note } : {}) });
   } catch (error) {
     send({ type: "result", id: message.id, ok: false, message: messageOf(error) });
   }

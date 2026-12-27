@@ -122,6 +122,8 @@ describe("messages from the panel", () => {
     { do: "archive", kind: "lessons", id: "l" }, { do: "dropIdea", system: "s", index: 0 }, { do: "markNote", note: "n", mark: "done" }, { do: "markNote", note: "n", mark: null },
     { do: "editWalkthrough", walkthrough: "w", name: "n", steps: [{ system: "s", what: "x" }] }, { do: "finishNotes" },
     { do: "move", system: "s", x: -4.5, y: 0 }, { do: "acceptOutsideEdit", path: "systems/s.json" }, { do: "revertOutsideEdit", path: "systems/s.json" }, { do: "retryConnection" }, { do: "openPlanFile", path: "game.json" },
+    { do: "startDocument", from: "plan" }, { do: "openDocument" }, { do: "writeSection", section: "s", was: { text: "" }, now: { text: "a", below: "" } },
+    { do: "makeRule", section: "s", was: {}, now: {}, rule: "r", system: "game" }, { do: "linkSection", section: "s", system: null }, { do: "moveSection", section: "s", after: null }, { do: "removeSection", section: "s" },
   ];
   it.each(good)("lets $do through as it is", (action) => {
     expect(messageSchema.parse({ type: "action", id: 1, action })).toEqual({ type: "action", id: 1, action });
@@ -131,7 +133,7 @@ describe("messages from the panel", () => {
     ["an unknown action", { do: "deleteEverything" }], ["a name every object has", { do: "constructor" }], ["no action", undefined],
     ["an id that is a path", { do: "approve", submission: "../../x" }], ["an extra field", { do: "finishNotes", force: true }],
     ["a number that is not one", { do: "move", system: "s", x: Number.NaN, y: 0 }], ["an archive of something else", { do: "archive", kind: "systems", id: "s" }],
-    ["proof through an edit", { do: "edit", changes: [{ type: "report_build", target: { wire: "w" }, build: "connected", files: [], testPassed: { at: "2026-01-01T00:00:00Z" } }] }],
+    ["a path for the document", { do: "openDocument", path: "C:/secret.txt" }], ["proof through an edit", { do: "edit", changes: [{ type: "report_build", target: { wire: "w" }, build: "connected", files: [], testPassed: { at: "2026-01-01T00:00:00Z" } }] }],
     ["proof through an answer", { do: "edit", changes: [{ type: "add_problem", id: "p", kind: "look_into", title: "", detail: "", about: [], options: [{ label: "", result: "", changes: [{ type: "report_build", target: { wire: "w" }, build: "connected", files: [] }] }] }] }],
   ];
   it.each(bad)("refuses %s, says so, and does nothing", async (_name, action) => {

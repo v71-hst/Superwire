@@ -1,4 +1,4 @@
-// The eight tools agents get. They are handed an AgentApi and nothing wider: approving, rejecting,
+// The nine tools agents get. They are handed an AgentApi and nothing wider: approving, rejecting,
 // settling, removing and reopening belong to a person in the panel and must never appear here.
 
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -12,7 +12,7 @@ import {
   type AgentApi, type AgentIdentity, type Change, type Id, type Plan, type Submission, type System, type Walkthrough,
 } from "../shared/types";
 import { addsSystem, refuseRejected, refuseRepeat, rejectedSubmissions, waitingSubmissions } from "./sent";
-import { notesText, OVERVIEW_SECTIONS, overviewText, SYSTEM_SECTIONS, systemText, traceText, whatsLeftText } from "./text";
+import { documentText, notesText, OVERVIEW_SECTIONS, overviewText, SYSTEM_SECTIONS, systemText, traceText, whatsLeftText } from "./text";
 
 export const INSTRUCTIONS = [
   "SuperWire holds this game's plan: how each system should work, what has been made, and what not to do again.",
@@ -26,7 +26,7 @@ const text = z.string().trim().min(1);
 const page = z.number().int().min(1).optional().describe("Page to read when a reply says there are more.");
 const systemRef = text.describe("The system's id, such as \"pets\". Its exact name also works.");
 const basedOn = z.record(idSchema, z.number().int().min(0))
-  .describe("The revision you read of every existing item you touch, such as {\"pets\": 4}. open_system shows them. For the game's own rules use \"game\", shown by get_overview.");
+  .describe("The revision you read of every existing item you touch, such as {\"pets\": 4}. open_system shows them, and read_document those of sections. For the game's own rules use \"game\", shown by get_overview.");
 const about = z.strictObject({ system: idSchema, rule: idSchema.optional() });
 
 const made = z.strictObject({
@@ -52,7 +52,8 @@ const CHANGES = [
   "add_rule {system, id, text}, edit_rule {system, rule, text}, add_idea {system, text},",
   "add_wire {id, from, to, effect: gives|costs|boosts|limits|unlocks|resets|turns_into|needs, label, detail?}, edit_wire {wire, effect?, label?, detail?},",
   "add_lesson {id, appliesTo: \"game\" or {system, rule?}, failed, why, instead}, add_game_rule {text},",
-  "add_problem {id, kind: contradicts|look_into, title, detail, about: [{system, rule?}]}, add_walkthrough {id, name, steps: [{system, what}]}.",
+  "add_problem {id, kind: contradicts|look_into, title, detail, about: [{system, rule?}]}, add_walkthrough {id, name, steps: [{system, what}]},",
+  "add_section {id, title, text, system?, below?, after?}, edit_section {section, title?, text?, below?} for the person's game document, in plain Markdown. Read it with read_document first. A system's rules are shown in its section by themselves, so do not write them again.",
   "A wire is a connection between two systems.",
 ].join(" ");
 
@@ -81,6 +82,13 @@ export function registerTools(server: McpServer, api: AgentApi): void {
     return systemText(plan, findSystem(plan, system).id, { claims: await api.claims(), session: who(sessionId).session, now: new Date(), section, page });
   }));
 
+  server.registerTool("read_document", {
+    title: "Read the game document",
+    description: "Call this when you need the fuller picture behind the rules, such as the mood, the story or what the person has in mind, and before you suggest changes to the document. Without a section it lists them. open_system already shows the start of what is written about its system.",
+    inputSchema: z.strictObject({ section: text.optional().describe("Id of a section, or of the system it is about."), page }),
+    annotations: readOnly,
+  }, ({ section, page }) => reply(async () => documentText(await api.plan(), { section, page })));
+
   server.registerTool("whats_left", {
     title: "See what is left",
     description: "Call this when you need to choose what to work on, or when asked what is still missing. It lists what is not made or not tested, with what the game needs to ship first, and leaves out anything off limits. Do not build a rule it marks DO NOT BUILD: a person has to settle its contradiction first.",
@@ -105,7 +113,7 @@ export function registerTools(server: McpServer, api: AgentApi): void {
 
   server.registerTool("propose_change", {
     title: "Propose a change",
-    description: "Call this when the design itself should change: a new system, rule, connection, idea, walkthrough or lesson, different wording, or a problem you found. Call it before building anything the plan does not cover. A person decides; to say what you built, use submit_report instead.",
+    description: "Call this when the design itself should change: a new system, rule, connection, idea, walkthrough or lesson, different wording, writing for the game document, or a problem you found. Call it before building anything the plan does not cover. A person decides; to say what you built, use submit_report instead.",
     inputSchema: z.strictObject({
       title: text.describe("What changes and why, in a few plain words a player would understand."),
       basedOn,

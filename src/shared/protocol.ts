@@ -1,7 +1,7 @@
 // Messages between the extension and its panel, plus the interfaces the panel's parts share.
 // Owned by the lead: other agents import from here and do not edit it.
 
-import type { Claim, Change, Id, ItemRef, NoteMark, OutsideEdit, Plan, Problem, RuleRef, Status, Walkthrough } from "./types";
+import type { Claim, Change, Id, ItemRef, NoteMark, OutsideEdit, Plan, Problem, RuleRef, SectionWords, Status, Walkthrough } from "./types";
 
 export interface AgentStatus { name: string; connected: boolean; workingOn?: Id; minutesLeft?: number }
 
@@ -40,6 +40,14 @@ export type HumanAction =
   | { do: "markNote"; note: Id; mark: NoteMark | null }
   | { do: "finishNotes" }
   | { do: "move"; system: Id; x: number; y: number }
+  | { do: "startDocument"; from: "plan" | "blank" }
+  /** Asks for a Markdown or text file in VS Code. The answer says what was left out, or is empty when nothing was picked. */
+  | { do: "openDocument" }
+  | { do: "writeSection"; section: Id; was: SectionWords; now: SectionWords }
+  | { do: "makeRule"; section: Id; was: SectionWords; now: SectionWords; rule: string; system: Id | "game" }
+  | { do: "linkSection"; section: Id; system: Id | null }
+  | { do: "moveSection"; section: Id; after: Id | null }
+  | { do: "removeSection"; section: Id }
   | { do: "acceptOutsideEdit"; path: string }
   | { do: "revertOutsideEdit"; path: string }
   | { do: "retryConnection" }
@@ -51,7 +59,8 @@ export type ToPanel =
   | { type: "state"; state: PanelState }
   /** Opens a screen the person picked in VS Code's side bar. */
   | { type: "go"; route: Route }
-  | { type: "result"; id: number; ok: true }
+  /** note is something the person should know about what was done. */
+  | { type: "result"; id: number; ok: true; note?: string }
   | { type: "result"; id: number; ok: false; message: string };
 
 // ---------- Inside the panel ----------
@@ -64,7 +73,9 @@ export type Route =
   | { at: "submission"; submission: Id }
   | { at: "walkthrough"; walkthrough: Id }
   | { at: "removed"; item: ItemRef }
-  | { at: "notes" };
+  | { at: "notes" }
+  /** The game document, at one of its sections if that is given. */
+  | { at: "document"; section?: Id };
 
 export interface PanelContext {
   state(): PanelState;
@@ -72,8 +83,8 @@ export interface PanelContext {
   go(route: Route): void;
   /** Returns to the previous route. */
   back(): void;
-  /** Resolves when the extension has applied it; rejects with a message to show. */
-  act(action: HumanAction): Promise<void>;
+  /** Resolves when the extension has applied it, with a note if there is one to show; rejects with a message to show. */
+  act(action: HumanAction): Promise<string | undefined>;
   /** Fires on new state or a new route. */
   onChange(listener: () => void): () => void;
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import * as schema from "../src/core/schema";
 import type {
-  Build, Change, Claim, Effect, FileStamp, Game, Layout, Lesson, Note, NoteMark, Plan, Problem, Proof, Rule, RuleRef,
+  Build, Change, Claim, DocSection, Effect, FileStamp, Game, Layout, Lesson, Note, NoteMark, Plan, Problem, Proof, Rule, RuleRef,
   Status, Submission, System, Walkthrough, Wire,
 } from "../src/shared/types";
 
@@ -24,6 +24,7 @@ export type SchemasMatchTypes = AllTrue<[
   Exact<typeof schema.walkthroughSchema, Walkthrough>,
   Exact<typeof schema.submissionSchema, Submission>,
   Exact<typeof schema.noteSchema, Note>,
+  Exact<typeof schema.sectionSchema, DocSection>,
   Exact<typeof schema.layoutSchema, Layout>,
   Exact<typeof schema.planSchema, Plan>,
   Exact<typeof schema.changeSchema, Change>,
@@ -59,6 +60,8 @@ const changeKeys: { [T in Change["type"]]: Record<Merge<Keys<Change>>[T] & strin
   add_walkthrough: { id: true, name: true, steps: true },
   report_build: { target: true, build: true, files: true, testPassed: true },
   set_handoff: { system: true, text: true },
+  add_section: { id: true, title: true, text: true, system: true, below: true, after: true },
+  edit_section: { section: true, title: true, text: true, below: true },
 };
 
 const at = "2026-01-02T03:04:05.000Z";

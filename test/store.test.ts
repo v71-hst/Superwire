@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { build } from "esbuild";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createStore } from "../src/core/store";
-import type { Lesson, LocalStore, Note, Plan, Submission, System } from "../src/shared/types";
+import type { DocSection, Lesson, LocalStore, Note, Plan, Submission, System } from "../src/shared/types";
 import { readArchive } from "./archive";
 
 /** Set by a test to make a rename fail. */
@@ -809,5 +809,31 @@ describe("onChange", () => {
     expect(heard).toHaveBeenCalledTimes(1);
     expect(gone).not.toHaveBeenCalled();
     quiet.mockRestore();
+  });
+});
+
+describe("the game document", () => {
+  const section = (id: string, order: number): DocSection => ({ id, rev: 0, title: id, order, text: "Words", edited: { by: "human", at: AT } });
+
+  it("keeps each section in its own file, in the person's order, and archives the ones taken out", async () => {
+    await store.create("Game", "");
+    await store.update((plan) => { plan.sections.push(section("a-last", 3), section("z-first", 1), section("m-between", 1.5)); });
+    expect((await newStore().load()).sections.map((s) => s.id)).toEqual(["z-first", "m-between", "a-last"]);
+    expect(await readJson("sections", "z-first.json")).toMatchObject({ rev: 1, text: "Words" });
+    await store.update((plan) => { plan.sections.find((s) => s.id === "a-last")!.text = "Other"; });
+    expect((await store.load()).sections.map((s) => s.rev)).toEqual([1, 1, 2]);
+    await store.archive("sections", "a-last");
+    expect(await isThere("sections", "a-last.json")).toBe(false);
+    expect(await readArchive(root, "sections")).toHaveLength(1);
+  });
+
+  it("holds back a section edited by hand until the person accepts it", async () => {
+    await store.create("Game", "");
+    await store.update((plan) => { plan.sections.push(section("idea", 1)); });
+    await write("sections/idea.json", { ...section("idea", 1), rev: 1, text: "By hand" });
+    expect((await store.load()).sections[0]!.text).toBe("Words");
+    expect(await store.outsideEdits()).toMatchObject([{ path: "sections/idea.json" }]);
+    await store.acceptOutsideEdit("sections/idea.json");
+    expect((await store.load()).sections[0]!.text).toBe("By hand");
   });
 });

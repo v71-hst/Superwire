@@ -1,0 +1,95 @@
+/* The game document: contents in the panel, and a sheet that is set for reading. */
+
+/* The two halves are drawn on their own, so writing is never interrupted by the other one. */
+.doc-half { display: contents; }
+.doc-half > * { min-width: 0; }
+
+.doc-contents { display: flex; flex-direction: column; }
+.doc-contents > li { position: relative; display: flex; align-items: center; min-height: 40px; border-radius: 12px; transition: background-color var(--fast) ease; }
+.doc-contents > li:hover { background: var(--fill-hover); }
+.doc-contents > .is-here { background: var(--control); }
+.doc-contents button.doc-jump { flex: 1; min-width: 0; padding: 9px 16px; border-radius: inherit; font-weight: 600; line-height: 20px; overflow-wrap: anywhere; }
+.doc-contents button.doc-jump:focus-visible { outline-offset: -2px; }
+.doc-marks { display: flex; align-items: center; flex: none; gap: 4px; padding-right: 12px; color: var(--text-muted); }
+.doc-add { align-self: flex-start; margin-left: 6px; }
+.doc-missing { margin-top: auto; }
+
+.doc-sheet { align-self: stretch; max-width: none; }
+.doc-bar { display: flex; align-items: center; gap: 6px; flex: none; min-height: 68px; padding: 11px; border-bottom: 1px solid var(--hairline); }
+.doc-tools { display: flex; align-items: center; gap: 6px; padding-left: 8px; }
+.doc-tools .icon-button { color: var(--text); }
+.doc-tools .icon-button[aria-pressed="true"] { background: var(--control); }
+.doc-kind { min-height: 36px; padding: 7px 12px; }
+.doc-end { display: flex; gap: 6px; margin-left: auto; padding-right: 4px; }
+.doc-end .icon-button { color: var(--text); }
+.doc-end .icon-button[aria-expanded="true"] { background: var(--control); }
+
+.segments { display: inline-flex; flex: none; gap: 4px; padding: 4px; border-radius: 22px; background: var(--glass-fill); }
+.segment { display: inline-flex; align-items: center; justify-content: center; flex: 1 1 0; gap: 8px; min-height: 36px; padding: 7px 16px; border-radius: 18px; font-weight: 600; line-height: 20px; white-space: nowrap; transition: background-color var(--fast) ease; }
+.segment:hover { background: var(--fill-hover); }
+.segment[aria-pressed="true"] { background: var(--control); }
+.menu .segments { display: flex; }
+.menu .segment { padding: 7px 10px; font-weight: 500; }
+
+/* ---------- The page ---------- */
+
+.sheet-body.doc-scroll { display: block; padding: 44px 32px 120px; border-radius: 0 0 var(--r-panel) var(--r-panel); scroll-padding-top: 24px; }
+/* Everything on the page is measured in this size, so the text size setting changes it all. */
+.doc { max-width: 40em; margin: 0 auto; font-size: var(--doc-size, 17px); line-height: 1.65; overflow-wrap: anywhere; }
+.doc-name { font: 700 2.35em/1.15 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+.doc-pitch { margin-top: 10px; color: var(--text-muted); text-wrap: pretty; }
+.doc-edit-game { margin: 6px 0 0 -10px; }
+.doc-section { margin-top: 2.6em; scroll-margin-top: 24px; }
+.doc-head { display: flex; align-items: flex-start; gap: 12px; }
+.doc-title { flex: 1; min-width: 0; font: 700 1.65em/1.25 var(--font-display); letter-spacing: -.015em; }
+.doc-head .icon-button { opacity: .75; }
+.doc-title.doc-field { cursor: text; }
+
+.doc-writing > * { margin: .8em 0 0; }
+.doc-writing h3 { margin-top: 1.4em; font: 650 1.18em/1.35 var(--font-display); letter-spacing: -.008em; }
+.doc-writing ul { padding-left: 1.4em; list-style: disc; }
+.doc-writing ol { padding-left: 1.6em; list-style: decimal; }
+.doc-writing li { margin-top: .3em; }
+.doc-writing li::marker { color: var(--text-muted); }
+.doc-writing strong, .doc-writing b { font-weight: 700; }
+.doc-nothing { margin-top: .8em; color: var(--text-muted); }
+
+.doc-field { position: relative; margin-left: -12px; padding: 1px 0 1px 12px; border-radius: 12px; white-space: pre-wrap; transition: background-color var(--fast) ease; }
+.doc-field:hover { background: var(--fill-hover); }
+.doc-field:focus, .doc-field:focus-visible { background: transparent; outline: none; box-shadow: inset 2px 0 0 var(--action-text); border-radius: 0; }
+.doc-writing.doc-field { padding-bottom: .5em; }
+.doc-writing.doc-field.is-empty::before { content: attr(data-placeholder); position: absolute; top: calc(.8em + 1px); color: var(--text-muted); pointer-events: none; }
+
+/* ---------- Rules from the plan ---------- */
+
+.doc-rules { margin: 1.1em 0 .3em; padding: 10px 16px 14px; border-radius: var(--r-group); background: var(--glass-fill); }
+.doc-rules-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; color: var(--text-muted); font-size: 13px; font-weight: 500; }
+.doc-rules-head .button { padding-inline: 0; }
+.doc-rule { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 12px; padding: 7px 0; line-height: 1.4; }
+.doc-rule > .doc-lead { display: grid; place-items: center; height: 1.4em; }
+.doc-rule > .doc-words { font-weight: 600; }
+.doc-rule > .doc-state { color: var(--text-muted); font-size: max(13px, .88em); text-align: right; max-width: 11em; }
+.doc-rule > .doc-links { grid-column: 2 / -1; display: flex; flex-direction: column; align-items: flex-start; }
+.doc-links .problem-link { margin: 2px 0 0 -8px; padding: 3px 8px; font-size: max(13px, .88em); text-align: left; }
+.doc-clash { margin-top: 1em; font-size: 14px; line-height: 1.45; }
+
+/* Where search landed. */
+.doc-found { background: var(--fill-press); box-shadow: 0 0 0 6px var(--fill-press); border-radius: 6px; }
+
+/* "Make it a rule", next to the words that are selected. */
+.screen > .doc-pill { position: fixed; z-index: 3; min-height: 36px; padding: 6px 16px 6px 12px; white-space: nowrap; box-shadow: inset 0 1px 0 #FFFFFF40, var(--shadow-float); animation: fade var(--fast) ease; }
+
+.doc-search { display: flex; flex-direction: column; gap: 8px; }
+.doc-search-results { display: flex; flex-direction: column; max-height: 320px; margin: 0 -8px -8px; overflow: hidden auto; scrollbar-width: thin; }
+.menu.popover:has(.doc-search) { width: 360px; max-width: calc(100vw - 24px); }
+
+@container sheet (max-width: 480px) {
+  .doc-rule { grid-template-columns: 24px minmax(0, 1fr); }
+  .doc-rule > .doc-state { grid-column: 2; max-width: none; text-align: left; }
+  .doc-rule > .doc-links { grid-column: 2; }
+}
+@media (max-width: 899px) {
+  .sheet-body.doc-scroll { padding: 28px 20px 80px; }
+  .doc-bar { position: sticky; top: 0; z-index: 3; flex-wrap: wrap; background: var(--card); border-radius: var(--r-panel) var(--r-panel) 0 0; }
+  .doc-section { scroll-margin-top: 128px; }
+}

@@ -6,7 +6,7 @@ Types: `src/shared/types.ts`. Panel messages and view interfaces: `src/shared/pr
 
 ## Rules nobody may break
 
-1. SuperWire never opens, reads, parses or hashes the game's code. For files linked to a rule or wire it may only call `stat` (modified time and size). The notes search reads `.md` and `.txt` files only.
+1. SuperWire never opens, reads, parses or hashes the game's code. For files linked to a rule or wire it may only call `stat` (modified time and size). The notes search reads `.md` and `.txt` files only. The one other file it may read is a Markdown or text file the person picks to start the game document from. That file is copied, never changed.
 2. SuperWire never runs a game's tests or any other project command. Agents run tests and report the result.
 3. Only a person clicking in the panel can approve, reject, settle a problem, mark something Valid, confirm in Studio, put on hold, remove or reopen. None of these may be an MCP tool, an HTTP route or a VS Code command. `src/mcp` must not import `humanApi.ts`; it is handed an `AgentApi` and nothing wider.
 4. An agent can never change, report on or re-create anything that is on hold or removed. That includes adding a new item with the same id, or the same name or text after lowercasing and stripping punctuation. The refusal says when and why it was put off limits.
@@ -28,6 +28,7 @@ Types: `src/shared/types.ts`. Panel messages and view interfaces: `src/shared/pr
   lessons/<id>.json         Lesson
   problems/<id>.json        Problem
   walkthroughs/<id>.json    Walkthrough
+  sections/<id>.json        DocSection, one part of the game document
   submissions/<id>.json     Submission
   notes.json                Note[]
   layout.json               Layout
@@ -83,14 +84,20 @@ These settle questions raised between modules. Where the code differs, the agent
 14. **A mark on an old note can be taken away again**: `markNote` accepts `null`, so Undo lasts after the panel closes.
 15. **A problem about something on hold or removed** is solved from its own screen by doing the same to the connections that still lead there. It offers no field for a new rule, because a rule would not solve it.
 16. **Connecting Claude** uses the first Claude Code on the computer that reads the token from stdin (2.1.327 or newer). An older one, which needs it on the command line, is used only when there is no other.
+17. **A game has one document, and it is part of the plan.** Each section is its own file in `sections/`, so revisions, outside edits, archiving and Git work as they do for a system. No sections means it was not started. `order` is the place of a section, and may be a fraction so that moving one changes one file.
+18. **Rules are never copied into the document.** A section can name one `system`, and the page draws that system's rules from the plan between `text` and `below`. Where the writing and a rule differ, the rule counts, and agents are told so.
+19. **The writing is a small part of Markdown** in one fixed form: sub-headings (`### `), lists up to four levels deep, bold, italic and line breaks. `src/core/writing.ts` reads and writes it. Opening a file keeps what fits: pictures are left out, tables become lists, and the person is told.
+20. **The person's typing saves itself** and applies at once. `writeSection` carries the words it started from and is refused when those are gone, and then the person chooses which to keep. Agents change the document through `propose_change` like everything else.
+21. **Turning a sentence into a rule** saves the shorter text and the new rule in one update.
 
 ## MCP tools
 
-Exactly these: `get_overview`, `open_system`, `whats_left`, `claim`, `propose_change`, `submit_report`, `trace_design`, `sort_notes`.
+Exactly these: `get_overview`, `open_system`, `read_document`, `whats_left`, `claim`, `propose_change`, `submit_report`, `trace_design`, `sort_notes`.
 
 - Replies are short plain text written for an agent. `get_overview` stays under 500 tokens and `open_system` under 1,500 (count 4 characters as a token). When something is cut, say how much and how to get it.
 - `open_system` includes the rules with their ids, build state and marks, lessons for the system and the whole game, the rules of connected systems, the last handoff, the last rejection reason, open problems, revisions to pass as `basedOn`, and a clear list of what is off limits and why. Next to a rule with an open contradiction it says not to build that rule until the person settles it.
 - `whats_left` puts "ship" systems first and skips anything off limits.
+- `read_document` lists the sections of the game document with their revisions, or gives every word of one, a page at a time. `open_system` shows the start of what is written about its system, and `get_overview` only says that there is a document.
 - `sort_notes` lists unsorted notes a page at a time and takes suggested marks.
 - Errors say what to do next.
 
@@ -112,7 +119,9 @@ Transport: Streamable HTTP at `http://127.0.0.1:<port>/mcp`, using the official 
 | `src/core/notes.ts` | `findNotes(root: string): Promise<Note[]>` |
 | `src/core/noteChanges.ts` | `sortNotes(plan)`: what the valid notes change and which of them cannot be used, `notesToChanges(plan: Plan): Change[]`. Pure |
 | `src/core/layout.ts` | `placeSystems`: a place for every card, saved or not. Pure |
-| `src/mcp/text.ts` | `overviewText`, `systemText`, `whatsLeftText`, `traceText`, `notesText`: pure functions from plan data to reply text |
+| `src/core/writing.ts` | `parseWriting`, `formatWriting`, `plainWriting`, `simplify`, `tidyWriting`: the document's text to blocks and back. Pure |
+| `src/core/importDocument.ts` | `importDocument(text, isMarkdown)`: a Markdown or text file as sections. Pure |
+| `src/mcp/text.ts` | `overviewText`, `systemText`, `documentText`, `whatsLeftText`, `traceText`, `notesText`: pure functions from plan data to reply text |
 | `src/mcp/server.ts` | `startMcpServer(opts: { api: AgentApi; port: number; token: string; onAgents(list: { name: string; session: string }[]): void }): Promise<{ port: number; dispose(): Promise<void> }>` |
 | `src/ext/connection.ts` | `loadConnection(store: Store): Promise<{ port: number; token: string }>` |
 | `src/ext/connectAgent.ts` | `connectAgent(agent: "claude" \| "codex", root: string, connection): Promise<void>` |
@@ -174,11 +183,11 @@ Wording: short, plain, no jargon and no file paths unless the person opens the l
 
 Keyboard: everything reachable by Tab with a visible focus ring, Escape goes back, `/` focuses search. Respect reduced motion. The canvas map has an HTML list equivalent through the panel's search. Text contrast is at least 4.5:1.
 
-All plan text comes from agents, so insert it with `textContent`, never `innerHTML`. The panel's content security policy allows only its own script, `wasm-unsafe-eval` and its own wasm file. Styles are applied through `adoptedStyleSheets`.
+All plan text comes from agents, so insert it with `textContent`, never `innerHTML`. In the document's text fields, copied pages are read into blocks by a parser that shows and runs nothing, and only our own elements made from those blocks are put on the page. The panel's content security policy allows only its own script, `wasm-unsafe-eval` and its own wasm file. Styles are applied through `adoptedStyleSheets`.
 
 **UI kit** (`src/webview/ui.ts`): `el(tag, props?, ...children)`, `button`, `iconButton`, `mark(kind, no?)`, `buildState(trackable)`, `row`, `group(title, rows)`, `sheet`, `field`, `reasonDialog`, `menu`, `toast`, `emptyState`, `icon(name)`. Icons are a small inline set of Lucide paths in `src/webview/icons.ts`. `text.ts` holds shared wording such as state names and dates.
 
-**Screens**: `mapPanel` (list, search, legend that also filters by mark), `problem`, `system`, `submission`, `walkthrough`, `removed`, `notes`, `firstRun`. `src/webview/main.ts` owns routing, state and the map.
+**Screens**: `mapPanel` (list, search, legend that also filters by mark), `problem`, `system`, `submission`, `walkthrough`, `removed`, `notes`, `firstRun`, `document` (read or write the game document, with its text fields in `docField.ts`). Reading is redrawn when the plan changes. Writing is not: only the parts nobody is typing in are. `src/webview/main.ts` owns routing, state and the map.
 
 **Map**: CanvasKit, cards about 240 x 64, drag to move, drag from a card's edge handle to connect, pan, zoom at the pointer, only draws what is visible, sharp on high-density screens, 60 fps with 300 systems. Links avoid running under labels where they can. Keep a frame loop only while something moves.
 

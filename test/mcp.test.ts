@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { startMcpServer } from "../src/mcp/server";
 import { SuperWireError, type AgentApi, type AgentIdentity, type Claim, type Plan, type Submission } from "../src/shared/types";
 
-const TOOLS = ["get_overview", "open_system", "whats_left", "claim", "propose_change", "submit_report", "trace_design", "sort_notes"];
+const TOOLS = ["get_overview", "open_system", "read_document", "whats_left", "claim", "propose_change", "submit_report", "trace_design", "sort_notes"];
 const TOKEN = "correct-token";
 
 const cleanUp: (() => Promise<unknown>)[] = [];
@@ -28,7 +28,7 @@ function testPlan(): Plan {
     lessons: [{ id: "lag", rev: 1, appliesTo: "game", failed: "Lag", why: "Parts", instead: "Numbers", by: "x", at: "2026-01-01T00:00:00Z" }],
     problems: [],
     walkthroughs: [{ id: "loop", rev: 1, name: "Main loop", steps: [{ system: "pets", what: "Merge" }, { system: "coins", what: "Earn" }] }],
-    submissions: [], layout: {},
+    sections: [], submissions: [], layout: {},
     notes: [{ id: "n1", text: "Pets glow", source: "old.md" }, { id: "n2", text: "Coins spin", source: "old.md" }],
   };
 }
@@ -108,7 +108,7 @@ function rawRequest(port: number, headers: Record<string, string>, path = "/mcp"
 }
 
 describe("what agents can reach", () => {
-  it("offers exactly the eight tools in the spec, each saying when to call it", async () => {
+  it("offers exactly the nine tools in the spec, each saying when to call it", async () => {
     const { client } = await connect((await start()).url);
     const { tools } = await client.listTools();
     expect(tools.map((t) => t.name)).toEqual(TOOLS);
@@ -405,4 +405,13 @@ describe("sessions", () => {
     const { port } = other.address() as { port: number };
     await expect(startMcpServer({ api: fakeApi().api, port, token: TOKEN, onAgents: () => undefined })).rejects.toThrow(`Port ${port} is already in use`);
   });
+});
+
+it("reads the game document over the connection", async () => {
+  const { plan, url } = await start();
+  const { call } = await connect(url);
+  expect((await call("read_document")).text).toContain("has not started");
+  plan.sections.push({ id: "the-idea", rev: 1, title: "The idea", order: 1, text: "Calm islands.", edited: { by: "human", at: "2026-01-01T00:00:00Z" } });
+  expect((await call("read_document", { section: "the-idea" })).text).toContain("> Calm islands.");
+  expect((await call("read_document", { section: "nope" })).failed).toBe(true);
 });

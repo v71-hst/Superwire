@@ -36,7 +36,7 @@ function memoryStore(): MemoryStore {
       ],
       wires: [wire("eggs-pets", "eggs", "pets", { ...structuredClone(proven), files: [...proven.files] })],
       lessons: [{ id: "old", rev: 1, appliesTo: "game", failed: "a", why: "b", instead: "c", by: "claude", at: SENT }],
-      problems: [], walkthroughs: [], submissions: [], notes: [], layout: {},
+      problems: [], walkthroughs: [], sections: [], submissions: [], notes: [], layout: {},
     },
     exists: async () => true,
     create: async () => undefined,
@@ -414,4 +414,79 @@ test("small edits: archive, dropIdea and move refuse things that are not there",
   expect(store.plan.layout["pets"]).toEqual({ x: 10, y: -20 });
   await expect(api.move("gone", 0, 0)).rejects.toMatchObject({ code: "not_found" });
   await expect(api.move("pets", Number.NaN, 0)).rejects.toMatchObject({ code: "invalid" });
+});
+
+// ---------- The game document ----------
+
+const docSection = (id: Id) => store.plan.sections.find((s) => s.id === id)!;
+
+test("a document starts from the plan once, with what the game needs first", async () => {
+  Object.assign(store.plan.systems[0]!, { when: "later", summary: "Pets  follow you.", why: "They are *fun*." });
+  store.plan.systems.push(system("old", [], { status: "removed" }));
+  await api.startDocument("plan");
+  expect(store.plan.sections.map(({ title, system: about, text }) => [title, about, text])).toEqual([
+    ["The idea", undefined, ""], ["EGGS", "eggs", ""], ["PETS", "pets", "Pets follow you.\n\nThey are \\*fun\\*."],
+  ]);
+  await expect(api.startDocument("blank")).rejects.toMatchObject({ code: "exists" });
+  await expect(api.importDocument([{ title: "a", text: "b" }])).rejects.toMatchObject({ code: "exists" });
+});
+
+test("sections of an opened file show the rules of the system they are named after", async () => {
+  await api.importDocument([{ title: "2. The Pets system", text: "a" }, { title: "Pets", text: "b" }, { title: "Story", text: "c" }]);
+  expect(store.plan.sections.map((s) => s.system)).toEqual(["pets", undefined, undefined]);
+  expect(new Set(store.plan.sections.map((s) => s.id)).size).toBe(3);
+});
+
+test("writing is refused when the words it started from are gone", async () => {
+  await api.startDocument("blank");
+  const { id } = store.plan.sections[0]!;
+  await api.writeSection(id, { text: "" }, { text: "Islands." });
+  expect(docSection(id)).toMatchObject({ text: "Islands.", edited: { by: "human", at: NOW } });
+  await expect(api.writeSection(id, { text: "" }, { text: "Boats." })).rejects.toMatchObject({ code: "stale_revision" });
+  // The title was not touched by anyone else, so only what clashes is refused.
+  await api.writeSection(id, { title: "The idea" }, { title: " Our idea " });
+  expect(docSection(id)).toMatchObject({ title: "Our idea", text: "Islands." });
+  await expect(api.writeSection(id, { title: "Our idea" }, { title: " " })).rejects.toMatchObject({ code: "invalid" });
+});
+
+test("a sentence becomes a rule and leaves the text in one step, or nothing happens", async () => {
+  await api.startDocument("plan");
+  const { id } = store.plan.sections.find((s) => s.system === "eggs")!;
+  await api.writeSection(id, { text: "" }, { text: "Eggs wobble. They open." });
+  await api.makeRule(id, { text: "Eggs wobble. They open." }, { text: "They open." }, "Eggs wobble", "eggs");
+  expect(docSection(id).text).toBe("They open.");
+  expect(store.plan.systems[1]!.rules.at(-1)).toMatchObject({ id: "eggs-wobble", text: "Eggs wobble", status: "active", build: "not_made" });
+  const before = structuredClone(store.plan);
+  await expect(api.makeRule(id, { text: "They open." }, { text: "" }, "eggs WOBBLE!", "eggs")).rejects.toMatchObject({ code: "exists" });
+  await expect(api.makeRule(id, { text: "Other words" }, { text: "" }, "They open", "eggs")).rejects.toMatchObject({ code: "stale_revision" });
+  expect(store.plan).toEqual(before);
+  await api.makeRule(id, {}, {}, "No ads", "game");
+  expect(store.plan.game.rules).toEqual(["No ads"]);
+  await api.setStatus({ kind: "system", system: "eggs" }, "on_hold", "Later");
+  await expect(api.makeRule(id, {}, {}, "They open", "eggs")).rejects.toMatchObject({ code: "off_limits" });
+});
+
+test("sections are linked once, moved and archived when they are removed", async () => {
+  await api.startDocument("plan");
+  const [idea, pets, eggs] = store.plan.sections.map((s) => s.id) as [Id, Id, Id];
+  await expect(api.linkSection(idea, "pets")).rejects.toMatchObject({ code: "exists" });
+  await api.linkSection(pets, null);
+  await api.linkSection(idea, "pets");
+  expect(docSection(idea).system).toBe("pets");
+  await api.moveSection(eggs, null);
+  expect(store.plan.sections.map((s) => s.id)).toEqual([eggs, idea, pets]);
+  await api.moveSection(eggs, idea);
+  expect(store.plan.sections.map((s) => s.id)).toEqual([idea, eggs, pets]);
+  await expect(api.moveSection(eggs, "nowhere")).rejects.toMatchObject({ code: "not_found" });
+  await api.removeSection(eggs);
+  expect(store.archived).toMatchObject([{ kind: "sections", item: { id: eggs } }]);
+});
+
+test("approving an agent's writing is refused when the person changed those words since", async () => {
+  await api.startDocument("blank");
+  const { id } = store.plan.sections[0]!;
+  store.plan.submissions = [waiting("s1", { changes: [{ type: "edit_section", section: id, text: "Theirs." }], replaces: { [`${id}.text`]: "" } })];
+  await api.writeSection(id, { text: "" }, { text: "Mine." });
+  await expect(api.approve("s1")).rejects.toMatchObject({ code: "stale_revision", message: expect.stringContaining("the writing of \"The idea\"") });
+  expect(docSection(id).text).toBe("Mine.");
 });

@@ -6,7 +6,7 @@
       "id": "kit",
       "name": "Kit",
       "x": 0,
-      "y": -1680,
+      "y": -1800,
       "width": 1600,
       "height": "fit_content",
       "layout": "vertical",
@@ -774,6 +774,180 @@
               "fill": "$text-muted",
               "width": "fill_container",
               "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "docparts",
+          "name": "Document parts",
+          "layout": "horizontal",
+          "gap": 24,
+          "alignItems": "start",
+          "children": [
+            {
+              "type": "frame",
+              "id": "drule",
+              "name": "Rule in the document",
+              "reusable": true,
+              "width": 680,
+              "height": "fit_content",
+              "layout": "horizontal",
+              "gap": 12,
+              "padding": [
+                14,
+                16
+              ],
+              "alignItems": "start",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "drmark",
+                  "name": "Mark",
+                  "width": 24,
+                  "height": 24,
+                  "layout": "horizontal",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "slot": [
+                    "pin",
+                    "look",
+                    "okmark",
+                    "nomark"
+                  ],
+                  "children": [
+                    {
+                      "type": "ref",
+                      "ref": "okmark",
+                      "id": "DjvQ4"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "drbody",
+                  "name": "Rule",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "drtext",
+                      "name": "Rule text",
+                      "content": "You can equip 3 at a time",
+                      "fontFamily": "$font",
+                      "fontSize": 17,
+                      "fontWeight": "600",
+                      "lineHeight": 1.35,
+                      "letterSpacing": -0.2,
+                      "fill": "$text",
+                      "width": "fill_container",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "drprob",
+                      "name": "Problem",
+                      "enabled": false,
+                      "layout": "horizontal",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "drptext",
+                          "name": "Problem text",
+                          "content": "Contradicts Shop",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500",
+                          "fill": "$problem-text"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "drpgo",
+                          "library": "lucide",
+                          "icon": "chevron-right",
+                          "width": 16,
+                          "height": 16,
+                          "fill": "$problem-text"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "drmade",
+                  "name": "Is it made",
+                  "content": "Tested",
+                  "fontFamily": "$font",
+                  "fontSize": 15,
+                  "lineHeight": 1.5,
+                  "fill": "$text-muted"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "crow",
+              "name": "Contents row",
+              "reusable": true,
+              "width": 328,
+              "height": 40,
+              "layout": "horizontal",
+              "gap": 12,
+              "padding": [
+                0,
+                12,
+                0,
+                16
+              ],
+              "alignItems": "center",
+              "cornerRadius": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ctext",
+                  "name": "Section",
+                  "content": "Pets",
+                  "fontFamily": "$font",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "fill": "$text",
+                  "width": "fill_container",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "cmark",
+                  "name": "Problem in this section",
+                  "width": "fit_content",
+                  "height": 24,
+                  "layout": "horizontal",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "slot": [
+                    "pin",
+                    "look"
+                  ],
+                  "children": [],
+                  "gap": 4
+                }
+              ],
+              "states": {
+                "hover": {
+                  "root": {
+                    "fill": "$glass-fill"
+                  }
+                },
+                "active": {
+                  "root": {
+                    "fill": "$control"
+                  }
+                }
+              }
             }
           ]
         },
@@ -1944,6 +2118,1070 @@
                 }
               ],
               "id": "8Nywk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "3zEI7",
+      "name": "16 Map with the document",
+      "x": 0,
+      "y": 3480,
+      "width": 1600,
+      "height": 1000,
+      "layout": "none",
+      "clip": true,
+      "fill": "$bg",
+      "children": [
+        {
+          "type": "ref",
+          "ref": "vstitle",
+          "x": 0,
+          "y": 0,
+          "id": "8wFLb"
+        },
+        {
+          "type": "ref",
+          "ref": "vsact",
+          "x": 0,
+          "y": 36,
+          "id": "B4iVK"
+        },
+        {
+          "type": "ref",
+          "ref": "vstabs",
+          "x": 48,
+          "y": 36,
+          "id": "61azv"
+        },
+        {
+          "type": "ref",
+          "ref": "vsstatus",
+          "x": 0,
+          "y": 976,
+          "id": "AlJp5"
+        },
+        {
+          "type": "frame",
+          "id": "nc9jY",
+          "name": "Map",
+          "x": 48,
+          "y": 72,
+          "width": 1552,
+          "height": 904,
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "script",
+              "name": "Dots",
+              "x": 0,
+              "y": 0,
+              "width": 1552,
+              "height": 904,
+              "scriptUri": "./scripts/grid.js",
+              "id": "o4eA8"
+            },
+            {
+              "type": "script",
+              "id": "N2jcJ",
+              "name": "Links",
+              "x": 0,
+              "y": 0,
+              "width": 1552,
+              "height": 904,
+              "scriptUri": "./scripts/links.js",
+              "inputs": {
+                "links": "n|688,156 760,156 752,284 824,284|give|;n|688,336 756,336 756,308 824,308|give|;n|688,516 840,516 900,440 900,332|resets|;n|980,332 980,420 980,530 980,620|buy|;q|1064,656 1200,656 1280,600 1280,492|hatch into|2;p|1280,420 1280,330 1180,306 1064,306|boost|;p|1200,156 1060,156 944,180 944,260|boosts|;q|1360,492 1360,570 1360,640 1360,720|can be traded|"
+              }
+            },
+            {
+              "type": "ref",
+              "id": "aJgnz",
+              "ref": "node",
+              "x": 448,
+              "y": 120,
+              "descendants": {
+                "nicon": {
+                  "icon": "map"
+                },
+                "ntext/nname": {
+                  "content": "Zones"
+                },
+                "ntext/nmeta": {
+                  "content": "4 of 7 made"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "CAU5b",
+              "ref": "node",
+              "x": 448,
+              "y": 300,
+              "descendants": {
+                "nicon": {
+                  "icon": "scroll-text"
+                },
+                "ntext/nname": {
+                  "content": "Quests"
+                },
+                "ntext/nmeta": {
+                  "content": "1 of 5 made"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "ksdQt",
+              "ref": "node",
+              "x": 448,
+              "y": 480,
+              "descendants": {
+                "nicon": {
+                  "icon": "refresh-ccw"
+                },
+                "ntext/nname": {
+                  "content": "Rebirth"
+                },
+                "ntext/nmeta": {
+                  "content": "0 of 3 made"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "tjznA",
+              "ref": "node",
+              "x": 448,
+              "y": 720,
+              "descendants": {
+                "nicon": {
+                  "icon": "pause",
+                  "fill": "$text-muted"
+                },
+                "ntext/nname": {
+                  "content": "Daily gifts",
+                  "fill": "$text-muted"
+                },
+                "ntext/nmeta": {
+                  "content": "On hold"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "heYjE",
+              "ref": "node",
+              "x": 824,
+              "y": 260,
+              "descendants": {
+                "nicon": {
+                  "icon": "coins"
+                },
+                "ntext/nname": {
+                  "content": "Coins"
+                },
+                "ntext/nmeta": {
+                  "content": "5 of 6 made"
+                },
+                "npin": {
+                  "enabled": true
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "wFUYu",
+              "ref": "node",
+              "x": 824,
+              "y": 620,
+              "descendants": {
+                "nicon": {
+                  "icon": "egg"
+                },
+                "ntext/nname": {
+                  "content": "Eggs"
+                },
+                "ntext/nmeta": {
+                  "content": "3 of 4 made"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "gKW4M",
+              "ref": "node",
+              "x": 1200,
+              "y": 120,
+              "descendants": {
+                "nicon": {
+                  "icon": "shopping-bag"
+                },
+                "ntext/nname": {
+                  "content": "Shop"
+                },
+                "ntext/nmeta": {
+                  "content": "2 of 4 made"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "rd2dC",
+              "ref": "node",
+              "x": 1200,
+              "y": 420,
+              "link": {
+                "to": "s-system",
+                "transition": "slide-left"
+              }
+            },
+            {
+              "type": "ref",
+              "id": "TOWQW",
+              "ref": "node",
+              "x": 1200,
+              "y": 720,
+              "descendants": {
+                "nicon": {
+                  "icon": "arrow-left-right"
+                },
+                "ntext/nname": {
+                  "content": "Trading"
+                },
+                "ntext/nmeta": {
+                  "content": "0 of 5 made"
+                },
+                "npin": {
+                  "enabled": true,
+                  "fill": "$look",
+                  "cornerRadius": 7
+                },
+                "npin/pinno": {
+                  "content": "3",
+                  "fill": "$on-look"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "seqVM",
+              "ref": "node",
+              "x": 824,
+              "y": 780,
+              "link": {
+                "to": "OsVse",
+                "transition": "slide-left"
+              },
+              "descendants": {
+                "nicon": {
+                  "icon": "ban",
+                  "fill": "$text-muted"
+                },
+                "ntext/nname": {
+                  "content": "Auto clicker",
+                  "fill": "$text-muted",
+                  "strikethrough": true
+                },
+                "ntext/nmeta": {
+                  "content": "Removed on purpose, 3 Dec"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "pwHhC",
+          "name": "Find",
+          "x": 1312,
+          "y": 88,
+          "width": 272,
+          "height": 44,
+          "layout": "horizontal",
+          "gap": 12,
+          "padding": [
+            0,
+            16
+          ],
+          "alignItems": "center",
+          "cornerRadius": 22,
+          "fill": "$glass",
+          "stroke": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 180,
+            "colors": [
+              {
+                "color": "$shine",
+                "position": 0
+              },
+              {
+                "color": "$shine-low",
+                "position": 1
+              }
+            ]
+          },
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "effect": [
+            {
+              "type": "background_blur",
+              "radius": 30
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "blur": 0,
+              "spread": 1,
+              "color": "$edge"
+            }
+          ],
+          "children": [
+            {
+              "type": "icon",
+              "library": "lucide",
+              "icon": "search",
+              "width": 20,
+              "height": 20,
+              "fill": "$text-muted",
+              "id": "8ItzI"
+            },
+            {
+              "type": "text",
+              "content": "Find anything",
+              "fontFamily": "$font",
+              "fontSize": 15,
+              "fill": "$text-muted",
+              "id": "K5keo"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "6Mrcd",
+          "name": "Needs you",
+          "x": 64,
+          "y": 88,
+          "width": 360,
+          "height": 872,
+          "layout": "vertical",
+          "justifyContent": "space_between",
+          "padding": 16,
+          "cornerRadius": 28,
+          "fill": "$glass",
+          "stroke": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 180,
+            "colors": [
+              {
+                "color": "$shine",
+                "position": 0
+              },
+              {
+                "color": "$shine-low",
+                "position": 0.3
+              },
+              {
+                "color": "$shine-low",
+                "position": 1
+              }
+            ]
+          },
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "effect": [
+            {
+              "type": "background_blur",
+              "radius": 30
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "blur": 0,
+              "spread": 1,
+              "color": "$edge"
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": 20
+              },
+              "blur": 48,
+              "spread": -8,
+              "color": "$shadow"
+            }
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "name": "Lists",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "name": "Title",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": [
+                    8,
+                    8,
+                    0,
+                    8
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "Tidebreak",
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "fill": "$text-muted",
+                      "id": "dKnrL"
+                    },
+                    {
+                      "type": "text",
+                      "content": "4 things need you",
+                      "fontFamily": "$font",
+                      "fontSize": 28,
+                      "fontWeight": "700",
+                      "letterSpacing": -0.6,
+                      "fill": "$text",
+                      "id": "ZJKHn"
+                    }
+                  ],
+                  "id": "PZVQH"
+                },
+                {
+                  "type": "frame",
+                  "name": "Problems",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Heading",
+                      "padding": [
+                        0,
+                        8
+                      ],
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "Contradicts",
+                          "fontFamily": "$font",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "$text-muted",
+                          "id": "Kg0If"
+                        }
+                      ],
+                      "id": "0P0e1"
+                    },
+                    {
+                      "type": "frame",
+                      "name": "List",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "cornerRadius": 16,
+                      "fill": "$glass-fill",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "fDaqH",
+                          "ref": "lrow",
+                          "width": "fill_container",
+                          "link": {
+                            "to": "qPn64",
+                            "transition": "slide-left"
+                          }
+                        }
+                      ],
+                      "id": "Xvva1"
+                    }
+                  ],
+                  "id": "aj4iL"
+                },
+                {
+                  "type": "frame",
+                  "name": "Look into",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Heading",
+                      "padding": [
+                        0,
+                        8
+                      ],
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "Look into",
+                          "fontFamily": "$font",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "$text-muted",
+                          "id": "LlytQ"
+                        }
+                      ],
+                      "id": "vbXwT"
+                    },
+                    {
+                      "type": "frame",
+                      "name": "List",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "cornerRadius": 16,
+                      "fill": "$glass-fill",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "ZBJ5T",
+                          "ref": "lrow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "lead": {
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "ref": "look"
+                                }
+                              ]
+                            },
+                            "ltext/ltitle": {
+                              "content": "What if the pet bag is full?"
+                            },
+                            "ltext/lsub": {
+                              "content": "Eggs and Pets don’t say"
+                            }
+                          },
+                          "link": {
+                            "to": "nXOkA",
+                            "transition": "slide-left"
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "u9qff",
+                          "ref": "lrow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "lead": {
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "ref": "look",
+                                  "descendants": {
+                                    "lookno": {
+                                      "content": "3"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "ltext/ltitle": {
+                              "content": "What if a trade is cancelled?"
+                            },
+                            "ltext/lsub": {
+                              "content": "Trading doesn’t say"
+                            }
+                          },
+                          "link": {
+                            "to": "WeJWH",
+                            "transition": "slide-left"
+                          }
+                        }
+                      ],
+                      "id": "r70lt"
+                    }
+                  ],
+                  "id": "M6toM"
+                },
+                {
+                  "type": "frame",
+                  "name": "To approve",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Heading",
+                      "padding": [
+                        0,
+                        8
+                      ],
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "Waiting for your OK",
+                          "fontFamily": "$font",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "$text-muted",
+                          "id": "zjVAR"
+                        }
+                      ],
+                      "id": "ntC9g"
+                    },
+                    {
+                      "type": "frame",
+                      "name": "List",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "cornerRadius": 16,
+                      "fill": "$glass-fill",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "Hz9G9",
+                          "ref": "lrow",
+                          "width": "fill_container",
+                          "link": {
+                            "to": "s-report",
+                            "transition": "slide-left"
+                          },
+                          "descendants": {
+                            "lead": {
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "library": "lucide",
+                                  "icon": "paw-print",
+                                  "width": 20,
+                                  "height": 20,
+                                  "fill": "$text"
+                                }
+                              ]
+                            },
+                            "ltext/ltitle": {
+                              "content": "Codex made gold pets"
+                            },
+                            "ltext/lsub": {
+                              "content": "Pets, 4 min ago"
+                            }
+                          }
+                        }
+                      ],
+                      "id": "x6s3m"
+                    }
+                  ],
+                  "id": "PcOSL"
+                },
+                {
+                  "type": "frame",
+                  "name": "Try it",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Heading",
+                      "padding": [
+                        0,
+                        8
+                      ],
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "Walk through it as a player",
+                          "fontFamily": "$font",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "$text-muted",
+                          "id": "ot7Gw"
+                        }
+                      ],
+                      "id": "FlpIP"
+                    },
+                    {
+                      "type": "frame",
+                      "name": "List",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "cornerRadius": 16,
+                      "fill": "$glass-fill",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "U3iQz",
+                          "ref": "lrow",
+                          "width": "fill_container",
+                          "link": {
+                            "to": "s-trace",
+                            "transition": "slide-left"
+                          },
+                          "descendants": {
+                            "lead": {
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "library": "lucide",
+                                  "icon": "footprints",
+                                  "width": 20,
+                                  "height": 20,
+                                  "fill": "$text"
+                                }
+                              ]
+                            },
+                            "ltext/ltitle": {
+                              "content": "Buy an egg"
+                            },
+                            "ltext/lsub": {
+                              "content": "Runs into 1 and 2 on the way"
+                            }
+                          }
+                        }
+                      ],
+                      "id": "RroAQ"
+                    }
+                  ],
+                  "id": "5sEpb"
+                },
+                {
+                  "type": "frame",
+                  "name": "Document",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Heading",
+                      "padding": [
+                        0,
+                        8
+                      ],
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "Read or write it",
+                          "fontFamily": "$font",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "$text-muted",
+                          "id": "GYPbm"
+                        }
+                      ],
+                      "id": "87gsU"
+                    },
+                    {
+                      "type": "frame",
+                      "name": "List",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "cornerRadius": 16,
+                      "fill": "$glass-fill",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "ref": "lrow",
+                          "width": "fill_container",
+                          "link": {
+                            "to": "s-read",
+                            "transition": "slide-left"
+                          },
+                          "descendants": {
+                            "lead": {
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "library": "lucide",
+                                  "icon": "book-open",
+                                  "width": 20,
+                                  "height": 20,
+                                  "fill": "$text"
+                                }
+                              ]
+                            },
+                            "ltext/ltitle": {
+                              "content": "Game document"
+                            },
+                            "ltext/lsub": {
+                              "content": "You changed it today"
+                            }
+                          },
+                          "id": "9KRZT"
+                        }
+                      ],
+                      "id": "FMPUt"
+                    }
+                  ],
+                  "id": "wBtTL"
+                }
+              ],
+              "id": "qf2gk"
+            },
+            {
+              "type": "frame",
+              "name": "Agents",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 8,
+              "children": [
+                {
+                  "type": "text",
+                  "content": "Codex is working on Pets",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fill": "$text-muted",
+                  "id": "TBWve"
+                },
+                {
+                  "type": "text",
+                  "content": "Claude is connected and free",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fill": "$text-muted",
+                  "id": "UxtwZ"
+                }
+              ],
+              "id": "jYyn2"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "0xcUk",
+          "name": "Marks, also a filter",
+          "x": 440,
+          "y": 88,
+          "height": 44,
+          "layout": "horizontal",
+          "gap": 4,
+          "padding": 4,
+          "alignItems": "center",
+          "cornerRadius": 22,
+          "fill": "$glass",
+          "stroke": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 180,
+            "colors": [
+              {
+                "color": "$shine",
+                "position": 0
+              },
+              {
+                "color": "$shine-low",
+                "position": 0.3
+              },
+              {
+                "color": "$shine-low",
+                "position": 1
+              }
+            ]
+          },
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "effect": [
+            {
+              "type": "background_blur",
+              "radius": 30
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": 8
+              },
+              "blur": 24,
+              "spread": -4,
+              "color": "$shadow"
+            }
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "name": "Everything, selected",
+              "height": 36,
+              "padding": [
+                0,
+                16
+              ],
+              "cornerRadius": 18,
+              "fill": "$control",
+              "layout": "horizontal",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "content": "Everything",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "fill": "$text",
+                  "id": "eX6v5"
+                }
+              ],
+              "id": "Un3RK"
+            },
+            {
+              "type": "frame",
+              "name": "Contradicts",
+              "height": 36,
+              "padding": [
+                0,
+                12,
+                0,
+                8
+              ],
+              "gap": 8,
+              "cornerRadius": 18,
+              "layout": "horizontal",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ref",
+                  "ref": "pin",
+                  "descendants": {
+                    "pinno": {
+                      "content": "!"
+                    }
+                  },
+                  "id": "Ecvt9"
+                },
+                {
+                  "type": "text",
+                  "content": "Contradicts",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "fill": "$text",
+                  "id": "gU3KL"
+                }
+              ],
+              "id": "Wzjjq"
+            },
+            {
+              "type": "frame",
+              "name": "Look into",
+              "height": 36,
+              "padding": [
+                0,
+                12,
+                0,
+                8
+              ],
+              "gap": 8,
+              "cornerRadius": 18,
+              "layout": "horizontal",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ref",
+                  "ref": "look",
+                  "descendants": {
+                    "lookno": {
+                      "content": "?"
+                    }
+                  },
+                  "id": "ehvts"
+                },
+                {
+                  "type": "text",
+                  "content": "Look into",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "fill": "$text",
+                  "id": "jyTL0"
+                }
+              ],
+              "id": "1HBXw"
+            },
+            {
+              "type": "frame",
+              "name": "Valid",
+              "height": 36,
+              "padding": [
+                0,
+                12,
+                0,
+                8
+              ],
+              "gap": 8,
+              "cornerRadius": 18,
+              "layout": "horizontal",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ref",
+                  "ref": "okmark",
+                  "id": "qsqv0"
+                },
+                {
+                  "type": "text",
+                  "content": "Valid",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "fill": "$text",
+                  "id": "myvzr"
+                }
+              ],
+              "id": "vCQSF"
+            },
+            {
+              "type": "frame",
+              "name": "Not marked",
+              "height": 36,
+              "padding": [
+                0,
+                12,
+                0,
+                8
+              ],
+              "gap": 8,
+              "cornerRadius": 18,
+              "layout": "horizontal",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ref",
+                  "ref": "nomark",
+                  "id": "X5gpX"
+                },
+                {
+                  "type": "text",
+                  "content": "Not marked",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "fill": "$text",
+                  "id": "1nQuU"
+                }
+              ],
+              "id": "V9EF5"
             }
           ]
         }
@@ -10350,6 +11588,567 @@
     },
     {
       "type": "frame",
+      "id": "vqiXL",
+      "name": "20 Approve writing",
+      "x": 7040,
+      "y": 3480,
+      "width": 1600,
+      "height": 1000,
+      "layout": "none",
+      "clip": true,
+      "fill": "$bg",
+      "children": [
+        {
+          "type": "ref",
+          "ref": "vstitle",
+          "x": 0,
+          "y": 0,
+          "id": "kbAsj"
+        },
+        {
+          "type": "ref",
+          "ref": "vsact",
+          "x": 0,
+          "y": 36,
+          "id": "gN8e1"
+        },
+        {
+          "type": "ref",
+          "ref": "vstabs",
+          "x": 48,
+          "y": 36,
+          "id": "breAs"
+        },
+        {
+          "type": "ref",
+          "ref": "vsstatus",
+          "x": 0,
+          "y": 976,
+          "id": "WHxJs",
+          "descendants": {
+            "DkigW": {
+              "content": "SuperWire: 5 things need you"
+            }
+          }
+        },
+        {
+          "type": "script",
+          "name": "Dots",
+          "x": 48,
+          "y": 72,
+          "width": 1552,
+          "height": 904,
+          "scriptUri": "./scripts/grid.js",
+          "id": "ROtsv"
+        },
+        {
+          "type": "frame",
+          "id": "0Tiqy",
+          "name": "Claude wrote about Rebirth",
+          "x": 64,
+          "y": 88,
+          "width": 360,
+          "height": 872,
+          "layout": "vertical",
+          "justifyContent": "space_between",
+          "padding": 16,
+          "cornerRadius": 28,
+          "fill": "$glass",
+          "stroke": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 180,
+            "colors": [
+              {
+                "color": "$shine",
+                "position": 0
+              },
+              {
+                "color": "$shine-low",
+                "position": 0.3
+              },
+              {
+                "color": "$shine-low",
+                "position": 1
+              }
+            ]
+          },
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "effect": [
+            {
+              "type": "background_blur",
+              "radius": 30
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "blur": 0,
+              "spread": 1,
+              "color": "$edge"
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": 20
+              },
+              "blur": 48,
+              "spread": -8,
+              "color": "$shadow"
+            }
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "name": "Report",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "name": "Back",
+                  "height": 32,
+                  "layout": "horizontal",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "link": {
+                    "to": "__back"
+                  },
+                  "children": [
+                    {
+                      "type": "icon",
+                      "library": "lucide",
+                      "icon": "chevron-left",
+                      "width": 20,
+                      "height": 20,
+                      "fill": "$action-text",
+                      "id": "dcBQy"
+                    },
+                    {
+                      "type": "text",
+                      "content": "Needs you",
+                      "fontFamily": "$font",
+                      "fontSize": 15,
+                      "fontWeight": "500",
+                      "fill": "$action-text",
+                      "id": "8ATtx"
+                    }
+                  ],
+                  "id": "Am8B2"
+                },
+                {
+                  "type": "frame",
+                  "name": "Title",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    8
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "Claude wrote about Rebirth",
+                      "fontFamily": "$font",
+                      "fontSize": 28,
+                      "fontWeight": "700",
+                      "lineHeight": 1.15,
+                      "letterSpacing": -0.6,
+                      "fill": "$text",
+                      "width": "fill_container",
+                      "textGrowth": "fixed-width",
+                      "id": "OOQaQ"
+                    },
+                    {
+                      "type": "text",
+                      "content": "Only you can approve this. Your document stays the same until you do. None of your rules change.",
+                      "fontFamily": "$font",
+                      "fontSize": 15,
+                      "lineHeight": 1.5,
+                      "fill": "$text-muted",
+                      "width": "fill_container",
+                      "textGrowth": "fixed-width",
+                      "id": "h0RQF"
+                    }
+                  ],
+                  "id": "UdijF"
+                },
+                {
+                  "type": "frame",
+                  "name": "Actions",
+                  "width": "fill_container",
+                  "layout": "horizontal",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "ref",
+                      "ref": "btn2",
+                      "width": "fill_container",
+                      "id": "DWzdT"
+                    },
+                    {
+                      "type": "ref",
+                      "ref": "btn",
+                      "width": "fill_container",
+                      "descendants": {
+                        "label": {
+                          "content": "Approve"
+                        }
+                      },
+                      "id": "rIdyb"
+                    }
+                  ],
+                  "id": "7EO7y"
+                }
+              ],
+              "id": "KjR53"
+            },
+            {
+              "type": "frame",
+              "name": "Next",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "name": "Heading",
+                  "padding": [
+                    0,
+                    8
+                  ],
+                  "layout": "horizontal",
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "Next",
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "fill": "$text-muted",
+                      "id": "wm69H"
+                    }
+                  ],
+                  "id": "ZT1zz"
+                },
+                {
+                  "type": "frame",
+                  "name": "List",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "cornerRadius": 16,
+                  "fill": "$glass-fill",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "ref": "lrow",
+                      "width": "fill_container",
+                      "link": {
+                        "to": "qPn64",
+                        "transition": "slide-left"
+                      },
+                      "id": "clkOG"
+                    }
+                  ],
+                  "id": "ViG8f"
+                }
+              ],
+              "id": "fOwmk"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "aw-sheet",
+          "name": "What changes",
+          "x": 440,
+          "y": 88,
+          "width": 1144,
+          "height": "fit_content",
+          "layout": "vertical",
+          "padding": 24,
+          "cornerRadius": 28,
+          "fill": "$card",
+          "stroke": "$hairline",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "children": [
+            {
+              "type": "text",
+              "content": "2 changes to your document",
+              "fontFamily": "$font",
+              "fontSize": 22,
+              "fontWeight": "700",
+              "letterSpacing": -0.4,
+              "fill": "$text",
+              "id": "OGPS4"
+            },
+            {
+              "type": "frame",
+              "name": "Column names",
+              "width": "fill_container",
+              "layout": "horizontal",
+              "gap": 32,
+              "padding": [
+                24,
+                0,
+                8,
+                0
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "content": "Section",
+                  "width": 200,
+                  "textGrowth": "fixed-width",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "fill": "$text-muted",
+                  "id": "5qBZS"
+                },
+                {
+                  "type": "text",
+                  "content": "Now",
+                  "width": 384,
+                  "textGrowth": "fixed-width",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "fill": "$text-muted",
+                  "id": "yP3gi"
+                },
+                {
+                  "type": "text",
+                  "content": "After you approve",
+                  "width": "fill_container",
+                  "textGrowth": "fixed-width",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "fill": "$text-muted",
+                  "id": "byfvT"
+                }
+              ],
+              "id": "4OSLl"
+            },
+            {
+              "type": "rectangle",
+              "name": "Line",
+              "width": "fill_container",
+              "height": 1,
+              "fill": "$hairline",
+              "id": "hguIb"
+            },
+            {
+              "type": "frame",
+              "name": "Rebirth",
+              "width": "fill_container",
+              "layout": "horizontal",
+              "gap": 32,
+              "padding": [
+                20,
+                0
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "name": "Section",
+                  "width": 200,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "Rebirth",
+                      "fontFamily": "$font",
+                      "fontSize": 17,
+                      "fontWeight": "600",
+                      "lineHeight": 1.65,
+                      "fill": "$text",
+                      "id": "XFs8W"
+                    },
+                    {
+                      "type": "text",
+                      "content": "New section",
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fill": "$text-muted",
+                      "id": "Klu9k"
+                    }
+                  ],
+                  "id": "70K80"
+                },
+                {
+                  "type": "text",
+                  "content": "Nothing written yet",
+                  "width": 384,
+                  "textGrowth": "fixed-width",
+                  "fontFamily": "$font",
+                  "fontSize": 17,
+                  "lineHeight": 1.65,
+                  "fill": "$text-muted",
+                  "id": "D648M"
+                },
+                {
+                  "type": "frame",
+                  "name": "After",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "Rebirth is for players who have seen every island. You go back to the first one with no coins, and the climb is quicker the second time.",
+                      "width": "fill_container",
+                      "textGrowth": "fixed-width",
+                      "fontFamily": "$font",
+                      "fontSize": 17,
+                      "lineHeight": 1.65,
+                      "fill": "$text",
+                      "id": "QktKw"
+                    },
+                    {
+                      "type": "frame",
+                      "name": "Its rules",
+                      "layout": "horizontal",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "library": "lucide",
+                          "icon": "refresh-cw",
+                          "width": 16,
+                          "height": 16,
+                          "fill": "$text-muted",
+                          "id": "J7h0s"
+                        },
+                        {
+                          "type": "text",
+                          "content": "Followed by its 3 rules from your plan",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fill": "$text-muted",
+                          "id": "uPKQt"
+                        }
+                      ],
+                      "id": "fYAxl"
+                    }
+                  ],
+                  "id": "GsJ5W"
+                }
+              ],
+              "id": "qPdS4"
+            },
+            {
+              "type": "rectangle",
+              "name": "Line",
+              "width": "fill_container",
+              "height": 1,
+              "fill": "$hairline",
+              "id": "5DA2x"
+            },
+            {
+              "type": "frame",
+              "name": "Zones",
+              "width": "fill_container",
+              "layout": "horizontal",
+              "gap": 32,
+              "padding": [
+                20,
+                0
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "name": "Section",
+                  "width": 200,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "Zones",
+                      "fontFamily": "$font",
+                      "fontSize": 17,
+                      "fontWeight": "600",
+                      "lineHeight": 1.65,
+                      "fill": "$text",
+                      "id": "6eAcS"
+                    },
+                    {
+                      "type": "text",
+                      "content": "1 sentence added",
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fill": "$text-muted",
+                      "id": "jSfJM"
+                    }
+                  ],
+                  "id": "5F2pp"
+                },
+                {
+                  "type": "text",
+                  "content": "Each zone is an island. You can always see the next one across the water.",
+                  "width": 384,
+                  "textGrowth": "fixed-width",
+                  "fontFamily": "$font",
+                  "fontSize": 17,
+                  "lineHeight": 1.65,
+                  "fill": "$text-muted",
+                  "id": "BEIzb"
+                },
+                {
+                  "type": "frame",
+                  "name": "After",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "Each zone is an island. You can always see the next one across the water.",
+                      "width": "fill_container",
+                      "textGrowth": "fixed-width",
+                      "fontFamily": "$font",
+                      "fontSize": 17,
+                      "lineHeight": 1.65,
+                      "fill": "$text-muted",
+                      "id": "mOdV8"
+                    },
+                    {
+                      "type": "text",
+                      "content": "Rebirth brings you back to the first of them.",
+                      "width": "fill_container",
+                      "textGrowth": "fixed-width",
+                      "fontFamily": "$font",
+                      "fontSize": 17,
+                      "lineHeight": 1.65,
+                      "fontWeight": "600",
+                      "fill": "$text",
+                      "id": "vkVYV"
+                    }
+                  ],
+                  "id": "nJSUB"
+                }
+              ],
+              "id": "K9WMG"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
       "id": "qLpId",
       "name": "15 Approval didn't go through",
       "x": 5280,
@@ -12755,7 +14554,7 @@
       "id": "pov",
       "name": "Design rules",
       "x": 1760,
-      "y": -1680,
+      "y": -1800,
       "width": 640,
       "height": 560,
       "content": "SuperWire is a living game plan. It never reads or parses game code.\n\nLook: neutral glass over a dotted map. Blue means press. Red contradicts. Amber needs a look. Nothing else has colour.\n\nMarks: a red circle contradicts another rule, an amber square needs looking into, a plain check is valid, a dashed circle hasn't been marked. Shape and colour both tell them apart. Agents can suggest a mark, but only a person sets Valid. Changing a rule's words clears its Valid mark.\n\nEach open mark has one number. Number 1 is the same thing in the list, on the map, in the system and in the walkthrough.\n\nThe left panel always says where you are and how to go back. The right side shows the same thing in place.\n\nProof words: Connected, Tested, Checked in Studio, Approved by you. If a linked file changes after a pass, Tested drops to Connected.\n\nOn hold and Removed on purpose are off limits to agents. Approving and reopening only happen by a person clicking here, never through an MCP tool.\n\nTidebreak and all its data are samples."
@@ -12765,7 +14564,7 @@
       "id": "banner",
       "name": "Banner",
       "x": 2560,
-      "y": -1680,
+      "y": -1800,
       "width": 1280,
       "height": 400,
       "layout": "none",
@@ -13234,6 +15033,3431 @@
           "strokeWidth": 2
         }
       ]
+    },
+    {
+      "type": "frame",
+      "id": "s-read",
+      "name": "18 Read the document",
+      "x": 3520,
+      "y": 3480,
+      "width": 1600,
+      "height": 1000,
+      "layout": "none",
+      "clip": true,
+      "fill": "$bg",
+      "children": [
+        {
+          "type": "ref",
+          "ref": "vstitle",
+          "x": 0,
+          "y": 0,
+          "id": "oxzWc"
+        },
+        {
+          "type": "ref",
+          "ref": "vsact",
+          "x": 0,
+          "y": 36,
+          "id": "VMMEH"
+        },
+        {
+          "type": "ref",
+          "ref": "vstabs",
+          "x": 48,
+          "y": 36,
+          "id": "q6XVw"
+        },
+        {
+          "type": "ref",
+          "ref": "vsstatus",
+          "x": 0,
+          "y": 976,
+          "id": "mmcRG"
+        },
+        {
+          "type": "script",
+          "name": "Dots",
+          "x": 48,
+          "y": 72,
+          "width": 1552,
+          "height": 904,
+          "scriptUri": "./scripts/grid.js",
+          "id": "UJivN"
+        },
+        {
+          "type": "frame",
+          "id": "rd-panel",
+          "name": "Contents",
+          "x": 64,
+          "y": 88,
+          "width": 360,
+          "height": 872,
+          "layout": "vertical",
+          "justifyContent": "space_between",
+          "padding": 16,
+          "cornerRadius": 28,
+          "fill": "$glass",
+          "stroke": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 180,
+            "colors": [
+              {
+                "color": "$shine",
+                "position": 0
+              },
+              {
+                "color": "$shine-low",
+                "position": 0.3
+              },
+              {
+                "color": "$shine-low",
+                "position": 1
+              }
+            ]
+          },
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "effect": [
+            {
+              "type": "background_blur",
+              "radius": 30
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "blur": 0,
+              "spread": 1,
+              "color": "$edge"
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": 20
+              },
+              "blur": 48,
+              "spread": -8,
+              "color": "$shadow"
+            }
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "name": "Top",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "rd-back",
+                  "name": "Back",
+                  "height": 32,
+                  "layout": "horizontal",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "link": {
+                    "to": "3zEI7",
+                    "transition": "slide-right"
+                  },
+                  "children": [
+                    {
+                      "type": "icon",
+                      "library": "lucide",
+                      "icon": "chevron-left",
+                      "width": 20,
+                      "height": 20,
+                      "fill": "$action-text",
+                      "id": "ycTQL"
+                    },
+                    {
+                      "type": "text",
+                      "content": "Map",
+                      "fontFamily": "$font",
+                      "fontSize": 15,
+                      "fontWeight": "500",
+                      "fill": "$action-text",
+                      "id": "oKAXq"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "name": "Title",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    8
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "Game document",
+                      "fontFamily": "$font",
+                      "fontSize": 28,
+                      "fontWeight": "700",
+                      "letterSpacing": -0.6,
+                      "fill": "$text",
+                      "id": "F9No7"
+                    },
+                    {
+                      "type": "text",
+                      "content": "You changed it today",
+                      "fontFamily": "$font",
+                      "fontSize": 15,
+                      "fill": "$text-muted",
+                      "id": "8HGCa"
+                    }
+                  ],
+                  "id": "o9Yc9"
+                },
+                {
+                  "type": "frame",
+                  "name": "Sections",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Heading",
+                      "padding": [
+                        0,
+                        8
+                      ],
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "In this document",
+                          "fontFamily": "$font",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "$text-muted",
+                          "id": "HSrm6"
+                        }
+                      ],
+                      "id": "nerpp"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "rd-toc",
+                      "name": "List",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "rd-t1",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "fill": "$control",
+                          "descendants": {
+                            "ctext": {
+                              "content": "The idea"
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "rd-t2",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Pets"
+                            },
+                            "cmark": {
+                              "width": 52,
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "m1a",
+                                  "ref": "pin"
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "m2a",
+                                  "ref": "look",
+                                  "descendants": {
+                                    "lookno": {
+                                      "content": "2"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Eggs"
+                            },
+                            "cmark": {
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "ref": "look"
+                                }
+                              ]
+                            }
+                          },
+                          "id": "mqV2g"
+                        },
+                        {
+                          "type": "ref",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Coins"
+                            },
+                            "cmark": {
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "ref": "pin"
+                                }
+                              ]
+                            }
+                          },
+                          "id": "Y5ZQn"
+                        },
+                        {
+                          "type": "ref",
+                          "id": "rd-t5",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Trading"
+                            },
+                            "cmark": {
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "ref": "look",
+                                  "descendants": {
+                                    "lookno": {
+                                      "content": "3"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Shop"
+                            },
+                            "cmark": {
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "ref": "pin"
+                                }
+                              ]
+                            }
+                          },
+                          "id": "FebRb"
+                        },
+                        {
+                          "type": "ref",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Zones"
+                            }
+                          },
+                          "id": "ocCCd"
+                        },
+                        {
+                          "type": "ref",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Quests"
+                            }
+                          },
+                          "id": "wJnmq"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "Ftowk"
+                }
+              ],
+              "id": "MaKBw"
+            },
+            {
+              "type": "frame",
+              "name": "Missing",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "name": "Heading",
+                  "padding": [
+                    0,
+                    8
+                  ],
+                  "layout": "horizontal",
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "On the map, not written about",
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "fill": "$text-muted",
+                      "id": "KPV5y"
+                    }
+                  ],
+                  "id": "ZuMm1"
+                },
+                {
+                  "type": "frame",
+                  "name": "List",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "cornerRadius": 16,
+                  "fill": "$glass-fill",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "ref": "lrow",
+                      "width": "fill_container",
+                      "descendants": {
+                        "lead": {
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "refresh-cw",
+                              "width": 20,
+                              "height": 20,
+                              "fill": "$text"
+                            }
+                          ]
+                        },
+                        "ltext/ltitle": {
+                          "content": "Rebirth"
+                        },
+                        "ltext/lsub": {
+                          "content": "Add a section with its 3 rules"
+                        }
+                      },
+                      "id": "Y8k8v"
+                    }
+                  ],
+                  "id": "PJYzH"
+                }
+              ],
+              "id": "xN2ha"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "rd-sheet",
+          "name": "Reader",
+          "x": 440,
+          "y": 88,
+          "width": 1144,
+          "height": 872,
+          "layout": "vertical",
+          "clip": true,
+          "cornerRadius": 28,
+          "fill": "$card",
+          "stroke": "$hairline",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "children": [
+            {
+              "type": "frame",
+              "id": "rd-bar",
+              "name": "Reader bar",
+              "width": "fill_container",
+              "height": 68,
+              "layout": "horizontal",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "padding": [
+                0,
+                12
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "rd-left",
+                  "name": "Left",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Read or write",
+                      "height": 44,
+                      "layout": "horizontal",
+                      "gap": 4,
+                      "padding": 4,
+                      "cornerRadius": 22,
+                      "fill": "$glass-fill",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "rd-r",
+                          "name": "Read, selected",
+                          "height": 36,
+                          "layout": "horizontal",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "cornerRadius": 18,
+                          "fill": "$control",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "book-open",
+                              "width": 16,
+                              "height": 16,
+                              "fill": "$text",
+                              "id": "rFl3w"
+                            },
+                            {
+                              "type": "text",
+                              "content": "Read",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500",
+                              "fill": "$text",
+                              "id": "EKvnc"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "rd-w",
+                          "name": "Write",
+                          "height": 36,
+                          "layout": "horizontal",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "cornerRadius": 18,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "pencil",
+                              "width": 16,
+                              "height": 16,
+                              "fill": "$text",
+                              "id": "IJEpZ"
+                            },
+                            {
+                              "type": "text",
+                              "content": "Write",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500",
+                              "fill": "$text",
+                              "id": "uh2Ju"
+                            }
+                          ],
+                          "link": {
+                            "to": "auUYE",
+                            "transition": "instant"
+                          }
+                        }
+                      ],
+                      "id": "QnEni"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "rd-tools",
+                  "name": "Reading tools",
+                  "layout": "horizontal",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "rd-aa",
+                      "name": "Text size",
+                      "width": 44,
+                      "height": 44,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 22,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "library": "lucide",
+                          "icon": "a-large-small",
+                          "width": 20,
+                          "height": 20,
+                          "fill": "$text",
+                          "id": "pk9r8"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "name": "Find in the document",
+                      "width": 44,
+                      "height": 44,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 22,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "library": "lucide",
+                          "icon": "search",
+                          "width": 20,
+                          "height": 20,
+                          "fill": "$text",
+                          "id": "LYaJq"
+                        }
+                      ],
+                      "id": "WjO5P"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "name": "Line",
+              "width": "fill_container",
+              "height": 1,
+              "fill": "$hairline",
+              "id": "Bw6RJ"
+            },
+            {
+              "type": "frame",
+              "id": "rd-page",
+              "name": "Page",
+              "width": "fill_container",
+              "height": 803,
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "rd-col",
+                  "name": "Text",
+                  "x": 232,
+                  "y": 48,
+                  "width": 680,
+                  "layout": "vertical",
+                  "gap": 40,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Document title",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "Tidebreak",
+                          "fontFamily": "$font",
+                          "fontSize": 40,
+                          "fontWeight": "700",
+                          "lineHeight": 1.15,
+                          "letterSpacing": -1,
+                          "fill": "$text",
+                          "id": "i9fPY"
+                        },
+                        {
+                          "type": "text",
+                          "content": "Hatch pets, trade them and sail to new islands.",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "lineHeight": 1.5,
+                          "fill": "$text-muted",
+                          "id": "b3Z1h"
+                        }
+                      ],
+                      "id": "g9m5Q"
+                    },
+                    {
+                      "type": "frame",
+                      "name": "The idea",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "The idea",
+                          "fontFamily": "$font",
+                          "fontSize": 28,
+                          "fontWeight": "700",
+                          "lineHeight": 1.2,
+                          "letterSpacing": -0.6,
+                          "fill": "$text",
+                          "id": "ar0DQ"
+                        },
+                        {
+                          "type": "text",
+                          "content": "You start on one small island with a few coins and no pets. Every egg you open gives you a pet that follows you and helps you earn more, so the next island always feels close.",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "lineHeight": 1.65,
+                          "fill": "$text",
+                          "width": "fill_container",
+                          "textGrowth": "fixed-width",
+                          "id": "75VtU"
+                        }
+                      ],
+                      "id": "f0mkL"
+                    },
+                    {
+                      "type": "frame",
+                      "name": "Pets",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "Pets",
+                          "fontFamily": "$font",
+                          "fontSize": 28,
+                          "fontWeight": "700",
+                          "lineHeight": 1.2,
+                          "letterSpacing": -0.6,
+                          "fill": "$text",
+                          "id": "QzCbe"
+                        },
+                        {
+                          "type": "text",
+                          "content": "Pets are the reason to open eggs. They walk beside you, and everyone on the server can see which ones you found.",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "lineHeight": 1.65,
+                          "fill": "$text",
+                          "width": "fill_container",
+                          "textGrowth": "fixed-width",
+                          "id": "eGn4d"
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Rules from the plan",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "cornerRadius": 16,
+                          "fill": "$glass-fill",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Label",
+                              "layout": "horizontal",
+                              "padding": [
+                                14,
+                                16,
+                                2,
+                                16
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "content": "Rules from your plan",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "500",
+                                  "fill": "$text-muted",
+                                  "id": "AUznp"
+                                }
+                              ],
+                              "id": "bY3WP"
+                            },
+                            {
+                              "type": "ref",
+                              "ref": "drule",
+                              "width": "fill_container",
+                              "id": "GgFRC"
+                            },
+                            {
+                              "type": "ref",
+                              "ref": "drule",
+                              "width": "fill_container",
+                              "link": {
+                                "to": "qPn64",
+                                "transition": "slide-left"
+                              },
+                              "descendants": {
+                                "drmark": {
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "ref": "pin"
+                                    }
+                                  ]
+                                },
+                                "drbody/drtext": {
+                                  "content": "Boosts from pets add up"
+                                },
+                                "drbody/drprob": {
+                                  "enabled": true
+                                },
+                                "drmade": {
+                                  "content": "Connected"
+                                }
+                              },
+                              "id": "HhO8R"
+                            },
+                            {
+                              "type": "ref",
+                              "ref": "drule",
+                              "width": "fill_container",
+                              "link": {
+                                "to": "nXOkA",
+                                "transition": "slide-left"
+                              },
+                              "descendants": {
+                                "drmark": {
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "ref": "look"
+                                    }
+                                  ]
+                                },
+                                "drbody/drtext": {
+                                  "content": "The bag holds 50 pets"
+                                },
+                                "drbody/drprob": {
+                                  "enabled": true
+                                },
+                                "drbody/drprob/drptext": {
+                                  "content": "Look into: what if it’s full?",
+                                  "fill": "$look-text"
+                                },
+                                "drbody/drprob/drpgo": {
+                                  "fill": "$look-text"
+                                },
+                                "drmade": {
+                                  "content": "Not made"
+                                }
+                              },
+                              "id": "RSXGj"
+                            }
+                          ],
+                          "id": "ClDfB"
+                        },
+                        {
+                          "type": "text",
+                          "content": "The rare ones should be easy to spot from across the island. Gold pets shine, and secret pets leave a trail behind them.",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "lineHeight": 1.65,
+                          "fill": "$text",
+                          "width": "fill_container",
+                          "textGrowth": "fixed-width",
+                          "id": "p7Adk"
+                        }
+                      ],
+                      "id": "7CUVm"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "rd-thumb",
+                  "name": "Scroll bar",
+                  "x": 1130,
+                  "y": 12,
+                  "width": 6,
+                  "height": 200,
+                  "cornerRadius": 3,
+                  "fill": "$control"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "KVCz6",
+      "name": "21 Read, light and larger text",
+      "x": 8800,
+      "y": 3480,
+      "width": 1600,
+      "height": 1000,
+      "layout": "none",
+      "clip": true,
+      "fill": "$bg",
+      "children": [
+        {
+          "type": "ref",
+          "ref": "vstitle",
+          "x": 0,
+          "y": 0,
+          "id": "yHp2p"
+        },
+        {
+          "type": "ref",
+          "ref": "vsact",
+          "x": 0,
+          "y": 36,
+          "id": "onWZ7"
+        },
+        {
+          "type": "ref",
+          "ref": "vstabs",
+          "x": 48,
+          "y": 36,
+          "id": "8lbj3"
+        },
+        {
+          "type": "ref",
+          "ref": "vsstatus",
+          "x": 0,
+          "y": 976,
+          "id": "sJhZD"
+        },
+        {
+          "type": "script",
+          "name": "Dots",
+          "x": 48,
+          "y": 72,
+          "width": 1552,
+          "height": 904,
+          "scriptUri": "./scripts/grid.js",
+          "id": "TCn0m"
+        },
+        {
+          "type": "frame",
+          "id": "kuPEM",
+          "name": "Contents",
+          "x": 64,
+          "y": 88,
+          "width": 360,
+          "height": 872,
+          "layout": "vertical",
+          "justifyContent": "space_between",
+          "padding": 16,
+          "cornerRadius": 28,
+          "fill": "$glass",
+          "stroke": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 180,
+            "colors": [
+              {
+                "color": "$shine",
+                "position": 0
+              },
+              {
+                "color": "$shine-low",
+                "position": 0.3
+              },
+              {
+                "color": "$shine-low",
+                "position": 1
+              }
+            ]
+          },
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "effect": [
+            {
+              "type": "background_blur",
+              "radius": 30
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "blur": 0,
+              "spread": 1,
+              "color": "$edge"
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": 20
+              },
+              "blur": 48,
+              "spread": -8,
+              "color": "$shadow"
+            }
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "name": "Top",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "byLxn",
+                  "name": "Back",
+                  "height": 32,
+                  "layout": "horizontal",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "link": {
+                    "to": "__back"
+                  },
+                  "children": [
+                    {
+                      "type": "icon",
+                      "library": "lucide",
+                      "icon": "chevron-left",
+                      "width": 20,
+                      "height": 20,
+                      "fill": "$action-text",
+                      "id": "yQ1ao"
+                    },
+                    {
+                      "type": "text",
+                      "content": "Map",
+                      "fontFamily": "$font",
+                      "fontSize": 15,
+                      "fontWeight": "500",
+                      "fill": "$action-text",
+                      "id": "S9KCu"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "name": "Title",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    8
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "Game document",
+                      "fontFamily": "$font",
+                      "fontSize": 28,
+                      "fontWeight": "700",
+                      "letterSpacing": -0.6,
+                      "fill": "$text",
+                      "id": "h7u0I"
+                    },
+                    {
+                      "type": "text",
+                      "content": "You changed it today",
+                      "fontFamily": "$font",
+                      "fontSize": 15,
+                      "fill": "$text-muted",
+                      "id": "KnyP5"
+                    }
+                  ],
+                  "id": "UY2hx"
+                },
+                {
+                  "type": "frame",
+                  "name": "Sections",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Heading",
+                      "padding": [
+                        0,
+                        8
+                      ],
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "In this document",
+                          "fontFamily": "$font",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "$text-muted",
+                          "id": "EdQd0"
+                        }
+                      ],
+                      "id": "nQD9Y"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "VV8TI",
+                      "name": "List",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "CxpQ2",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "fill": "$control",
+                          "descendants": {
+                            "ctext": {
+                              "content": "The idea"
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "lt-t2",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Pets"
+                            },
+                            "cmark": {
+                              "width": 52,
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "m1c",
+                                  "ref": "pin"
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "m2c",
+                                  "ref": "look",
+                                  "descendants": {
+                                    "lookno": {
+                                      "content": "2"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Eggs"
+                            },
+                            "cmark": {
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "ref": "look"
+                                }
+                              ]
+                            }
+                          },
+                          "id": "tLrLf"
+                        },
+                        {
+                          "type": "ref",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Coins"
+                            },
+                            "cmark": {
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "ref": "pin"
+                                }
+                              ]
+                            }
+                          },
+                          "id": "UYUOd"
+                        },
+                        {
+                          "type": "ref",
+                          "id": "dpVag",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Trading"
+                            },
+                            "cmark": {
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "ref": "look",
+                                  "descendants": {
+                                    "lookno": {
+                                      "content": "3"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Shop"
+                            },
+                            "cmark": {
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "ref": "pin"
+                                }
+                              ]
+                            }
+                          },
+                          "id": "mIdyd"
+                        },
+                        {
+                          "type": "ref",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Zones"
+                            }
+                          },
+                          "id": "ZaDeA"
+                        },
+                        {
+                          "type": "ref",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Quests"
+                            }
+                          },
+                          "id": "PhdJB"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "k8MMZ"
+                }
+              ],
+              "id": "gxc5p"
+            },
+            {
+              "type": "frame",
+              "name": "Missing",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "name": "Heading",
+                  "padding": [
+                    0,
+                    8
+                  ],
+                  "layout": "horizontal",
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "On the map, not written about",
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "fill": "$text-muted",
+                      "id": "xU7D1"
+                    }
+                  ],
+                  "id": "M4oUO"
+                },
+                {
+                  "type": "frame",
+                  "name": "List",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "cornerRadius": 16,
+                  "fill": "$glass-fill",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "ref": "lrow",
+                      "width": "fill_container",
+                      "descendants": {
+                        "lead": {
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "refresh-cw",
+                              "width": 20,
+                              "height": 20,
+                              "fill": "$text"
+                            }
+                          ]
+                        },
+                        "ltext/ltitle": {
+                          "content": "Rebirth"
+                        },
+                        "ltext/lsub": {
+                          "content": "Add a section with its 3 rules"
+                        }
+                      },
+                      "id": "DsHqJ"
+                    }
+                  ],
+                  "id": "LlkQs"
+                }
+              ],
+              "id": "1DoUe"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "htmZp",
+          "name": "Reader",
+          "x": 440,
+          "y": 88,
+          "width": 1144,
+          "height": 872,
+          "layout": "vertical",
+          "clip": true,
+          "cornerRadius": 28,
+          "fill": "$card",
+          "stroke": "$hairline",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "children": [
+            {
+              "type": "frame",
+              "id": "3YuEW",
+              "name": "Reader bar",
+              "width": "fill_container",
+              "height": 68,
+              "layout": "horizontal",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "padding": [
+                0,
+                12
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "JTitF",
+                  "name": "Left",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Read or write",
+                      "height": 44,
+                      "layout": "horizontal",
+                      "gap": 4,
+                      "padding": 4,
+                      "cornerRadius": 22,
+                      "fill": "$glass-fill",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "no9uT",
+                          "name": "Read, selected",
+                          "height": 36,
+                          "layout": "horizontal",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "cornerRadius": 18,
+                          "fill": "$control",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "book-open",
+                              "width": 16,
+                              "height": 16,
+                              "fill": "$text",
+                              "id": "rR0kv"
+                            },
+                            {
+                              "type": "text",
+                              "content": "Read",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500",
+                              "fill": "$text",
+                              "id": "RX4XO"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "jggmw",
+                          "name": "Write",
+                          "height": 36,
+                          "layout": "horizontal",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "cornerRadius": 18,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "pencil",
+                              "width": 16,
+                              "height": 16,
+                              "fill": "$text",
+                              "id": "5eBar"
+                            },
+                            {
+                              "type": "text",
+                              "content": "Write",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500",
+                              "fill": "$text",
+                              "id": "QgV8n"
+                            }
+                          ],
+                          "link": {
+                            "to": "auUYE",
+                            "transition": "instant"
+                          }
+                        }
+                      ],
+                      "id": "DyEJA"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lTeau",
+                  "name": "Reading tools",
+                  "layout": "horizontal",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "T8Wez",
+                      "name": "Text size",
+                      "width": 44,
+                      "height": 44,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 22,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "library": "lucide",
+                          "icon": "a-large-small",
+                          "width": 20,
+                          "height": 20,
+                          "fill": "$text",
+                          "id": "QxLgm"
+                        }
+                      ],
+                      "fill": "$control"
+                    },
+                    {
+                      "type": "frame",
+                      "name": "Find in the document",
+                      "width": 44,
+                      "height": 44,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 22,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "library": "lucide",
+                          "icon": "search",
+                          "width": 20,
+                          "height": 20,
+                          "fill": "$text",
+                          "id": "98LIP"
+                        }
+                      ],
+                      "id": "hUOCd"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "name": "Line",
+              "width": "fill_container",
+              "height": 1,
+              "fill": "$hairline",
+              "id": "29CUY"
+            },
+            {
+              "type": "frame",
+              "id": "qaWCu",
+              "name": "Page",
+              "width": "fill_container",
+              "height": 803,
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "3En0S",
+                  "name": "Text",
+                  "x": 181,
+                  "y": 48,
+                  "width": 782,
+                  "layout": "vertical",
+                  "gap": 46,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Document title",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 13.8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "Tidebreak",
+                          "fontFamily": "$font",
+                          "fontSize": 46,
+                          "fontWeight": "700",
+                          "lineHeight": 1.15,
+                          "letterSpacing": -1.15,
+                          "fill": "$text",
+                          "id": "sHW9a"
+                        },
+                        {
+                          "type": "text",
+                          "content": "Hatch pets, trade them and sail to new islands.",
+                          "fontFamily": "$font",
+                          "fontSize": 19.55,
+                          "lineHeight": 1.5,
+                          "fill": "$text-muted",
+                          "id": "DxKeJ"
+                        }
+                      ],
+                      "id": "UMbDw"
+                    },
+                    {
+                      "type": "frame",
+                      "name": "The idea",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 13.8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "The idea",
+                          "fontFamily": "$font",
+                          "fontSize": 32.2,
+                          "fontWeight": "700",
+                          "lineHeight": 1.2,
+                          "letterSpacing": -0.69,
+                          "fill": "$text",
+                          "id": "cPo6I"
+                        },
+                        {
+                          "type": "text",
+                          "content": "You start on one small island with a few coins and no pets. Every egg you open gives you a pet that follows you and helps you earn more, so the next island always feels close.",
+                          "fontFamily": "$font",
+                          "fontSize": 19.55,
+                          "lineHeight": 1.65,
+                          "fill": "$text",
+                          "width": "fill_container",
+                          "textGrowth": "fixed-width",
+                          "id": "xojva"
+                        }
+                      ],
+                      "id": "DvZHp"
+                    },
+                    {
+                      "type": "frame",
+                      "name": "Pets",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 18.4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "Pets",
+                          "fontFamily": "$font",
+                          "fontSize": 32.2,
+                          "fontWeight": "700",
+                          "lineHeight": 1.2,
+                          "letterSpacing": -0.69,
+                          "fill": "$text",
+                          "id": "To6v5"
+                        },
+                        {
+                          "type": "text",
+                          "content": "Pets are the reason to open eggs. They walk beside you, and everyone on the server can see which ones you found.",
+                          "fontFamily": "$font",
+                          "fontSize": 19.55,
+                          "lineHeight": 1.65,
+                          "fill": "$text",
+                          "width": "fill_container",
+                          "textGrowth": "fixed-width",
+                          "id": "midMA"
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Rules from the plan",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "cornerRadius": 18.4,
+                          "fill": "$glass-fill",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Label",
+                              "layout": "horizontal",
+                              "padding": [
+                                16.1,
+                                18.4,
+                                2.3,
+                                18.4
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "content": "Rules from your plan",
+                                  "fontFamily": "$font",
+                                  "fontSize": 14.95,
+                                  "fontWeight": "500",
+                                  "fill": "$text-muted",
+                                  "id": "Fd1IQ"
+                                }
+                              ],
+                              "id": "8Z8AH"
+                            },
+                            {
+                              "type": "ref",
+                              "ref": "drule",
+                              "width": "fill_container",
+                              "id": "3YRj1",
+                              "descendants": {
+                                "drbody/drtext": {
+                                  "fontSize": 20
+                                },
+                                "drmade": {
+                                  "fontSize": 17
+                                }
+                              }
+                            },
+                            {
+                              "type": "ref",
+                              "ref": "drule",
+                              "width": "fill_container",
+                              "link": {
+                                "to": "qPn64",
+                                "transition": "slide-left"
+                              },
+                              "descendants": {
+                                "drmark": {
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "ref": "pin"
+                                    }
+                                  ]
+                                },
+                                "drbody/drtext": {
+                                  "content": "Boosts from pets add up",
+                                  "fontSize": 20
+                                },
+                                "drbody/drprob": {
+                                  "enabled": true
+                                },
+                                "drmade": {
+                                  "content": "Connected",
+                                  "fontSize": 17
+                                },
+                                "drbody/drprob/drptext": {
+                                  "fontSize": 17
+                                }
+                              },
+                              "id": "GdcqV"
+                            },
+                            {
+                              "type": "ref",
+                              "ref": "drule",
+                              "width": "fill_container",
+                              "link": {
+                                "to": "nXOkA",
+                                "transition": "slide-left"
+                              },
+                              "descendants": {
+                                "drmark": {
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "ref": "look"
+                                    }
+                                  ]
+                                },
+                                "drbody/drtext": {
+                                  "content": "The bag holds 50 pets",
+                                  "fontSize": 20
+                                },
+                                "drbody/drprob": {
+                                  "enabled": true
+                                },
+                                "drbody/drprob/drptext": {
+                                  "content": "Look into: what if it’s full?",
+                                  "fill": "$look-text",
+                                  "fontSize": 17
+                                },
+                                "drbody/drprob/drpgo": {
+                                  "fill": "$look-text"
+                                },
+                                "drmade": {
+                                  "content": "Not made",
+                                  "fontSize": 17
+                                }
+                              },
+                              "id": "hPRrQ"
+                            }
+                          ],
+                          "id": "mV495"
+                        },
+                        {
+                          "type": "text",
+                          "content": "The rare ones should be easy to spot from across the island. Gold pets shine, and secret pets leave a trail behind them.",
+                          "fontFamily": "$font",
+                          "fontSize": 19.55,
+                          "lineHeight": 1.65,
+                          "fill": "$text",
+                          "width": "fill_container",
+                          "textGrowth": "fixed-width",
+                          "id": "d604I"
+                        }
+                      ],
+                      "id": "uGnnj"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "OzIWI",
+                  "name": "Scroll bar",
+                  "x": 1130,
+                  "y": 12,
+                  "width": 6,
+                  "height": 200,
+                  "cornerRadius": 3,
+                  "fill": "$control"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "lt-pop",
+          "name": "Text size menu",
+          "x": 1216,
+          "y": 152,
+          "width": 352,
+          "height": "fit_content",
+          "layout": "vertical",
+          "gap": 16,
+          "padding": 16,
+          "cornerRadius": 24,
+          "fill": "$card",
+          "stroke": "$hairline",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": {
+              "x": 0,
+              "y": 20
+            },
+            "blur": 48,
+            "spread": -8,
+            "color": "$shadow"
+          },
+          "children": [
+            {
+              "type": "frame",
+              "name": "Text size",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "text",
+                  "content": "Text size",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "fill": "$text-muted",
+                  "id": "9LrR4"
+                },
+                {
+                  "type": "frame",
+                  "name": "Choices",
+                  "width": "fill_container",
+                  "height": 44,
+                  "layout": "horizontal",
+                  "gap": 4,
+                  "padding": 4,
+                  "cornerRadius": 22,
+                  "fill": "$glass-fill",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Small",
+                      "width": "fill_container",
+                      "height": 36,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 18,
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "Small",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500",
+                          "fill": "$text",
+                          "id": "fk4hG"
+                        }
+                      ],
+                      "id": "5AvaI"
+                    },
+                    {
+                      "type": "frame",
+                      "name": "Normal",
+                      "width": "fill_container",
+                      "height": 36,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 18,
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "Normal",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500",
+                          "fill": "$text",
+                          "id": "f4kY7"
+                        }
+                      ],
+                      "id": "q0HQq"
+                    },
+                    {
+                      "type": "frame",
+                      "name": "Large, selected",
+                      "width": "fill_container",
+                      "height": 36,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 18,
+                      "fill": "$control",
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "Large",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500",
+                          "fill": "$text",
+                          "id": "I0q9D"
+                        }
+                      ],
+                      "id": "wiAF0"
+                    }
+                  ],
+                  "id": "yJ3m0"
+                }
+              ],
+              "id": "nd1lg"
+            },
+            {
+              "type": "frame",
+              "name": "Contents switch",
+              "width": "fill_container",
+              "layout": "horizontal",
+              "gap": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "name": "Words",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "Show rules",
+                      "fontFamily": "$font",
+                      "fontSize": 15,
+                      "fontWeight": "600",
+                      "fill": "$text",
+                      "id": "9K4om"
+                    },
+                    {
+                      "type": "text",
+                      "content": "Turn off to read only the writing",
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fill": "$text-muted",
+                      "id": "rigP9"
+                    }
+                  ],
+                  "id": "0wzgu"
+                },
+                {
+                  "type": "frame",
+                  "name": "Switch, on",
+                  "width": 52,
+                  "height": 32,
+                  "layout": "horizontal",
+                  "justifyContent": "end",
+                  "alignItems": "center",
+                  "padding": 3,
+                  "cornerRadius": 16,
+                  "fill": "$action",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "name": "Knob",
+                      "width": 26,
+                      "height": 26,
+                      "fill": "$on-action",
+                      "id": "MjMcr"
+                    }
+                  ],
+                  "id": "ilrZJ"
+                }
+              ],
+              "id": "nWJtT"
+            }
+          ]
+        }
+      ],
+      "theme": {
+        "Mode": "Light"
+      }
+    },
+    {
+      "type": "frame",
+      "id": "auUYE",
+      "name": "19 Write the document",
+      "x": 5280,
+      "y": 3480,
+      "width": 1600,
+      "height": 1000,
+      "layout": "none",
+      "clip": true,
+      "fill": "$bg",
+      "children": [
+        {
+          "type": "ref",
+          "ref": "vstitle",
+          "x": 0,
+          "y": 0,
+          "id": "4W0az"
+        },
+        {
+          "type": "ref",
+          "ref": "vsact",
+          "x": 0,
+          "y": 36,
+          "id": "KZGFi"
+        },
+        {
+          "type": "ref",
+          "ref": "vstabs",
+          "x": 48,
+          "y": 36,
+          "id": "faPU8"
+        },
+        {
+          "type": "ref",
+          "ref": "vsstatus",
+          "x": 0,
+          "y": 976,
+          "id": "vxDVN"
+        },
+        {
+          "type": "script",
+          "name": "Dots",
+          "x": 48,
+          "y": 72,
+          "width": 1552,
+          "height": 904,
+          "scriptUri": "./scripts/grid.js",
+          "id": "YtZtx"
+        },
+        {
+          "type": "frame",
+          "id": "xCUXO",
+          "name": "Contents",
+          "x": 64,
+          "y": 88,
+          "width": 360,
+          "height": 872,
+          "layout": "vertical",
+          "justifyContent": "space_between",
+          "padding": 16,
+          "cornerRadius": 28,
+          "fill": "$glass",
+          "stroke": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 180,
+            "colors": [
+              {
+                "color": "$shine",
+                "position": 0
+              },
+              {
+                "color": "$shine-low",
+                "position": 0.3
+              },
+              {
+                "color": "$shine-low",
+                "position": 1
+              }
+            ]
+          },
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "effect": [
+            {
+              "type": "background_blur",
+              "radius": 30
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "blur": 0,
+              "spread": 1,
+              "color": "$edge"
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": 20
+              },
+              "blur": 48,
+              "spread": -8,
+              "color": "$shadow"
+            }
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "name": "Top",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "puGcN",
+                  "name": "Back",
+                  "height": 32,
+                  "layout": "horizontal",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "link": {
+                    "to": "3zEI7",
+                    "transition": "slide-right"
+                  },
+                  "children": [
+                    {
+                      "type": "icon",
+                      "library": "lucide",
+                      "icon": "chevron-left",
+                      "width": 20,
+                      "height": 20,
+                      "fill": "$action-text",
+                      "id": "9jl8g"
+                    },
+                    {
+                      "type": "text",
+                      "content": "Map",
+                      "fontFamily": "$font",
+                      "fontSize": 15,
+                      "fontWeight": "500",
+                      "fill": "$action-text",
+                      "id": "NMAea"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "name": "Title",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    8
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "Game document",
+                      "fontFamily": "$font",
+                      "fontSize": 28,
+                      "fontWeight": "700",
+                      "letterSpacing": -0.6,
+                      "fill": "$text",
+                      "id": "IEH5V"
+                    },
+                    {
+                      "type": "text",
+                      "content": "Saved just now",
+                      "fontFamily": "$font",
+                      "fontSize": 15,
+                      "fill": "$text-muted",
+                      "id": "R28jY"
+                    }
+                  ],
+                  "id": "CR7By"
+                },
+                {
+                  "type": "frame",
+                  "name": "Sections",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Heading",
+                      "padding": [
+                        0,
+                        8
+                      ],
+                      "layout": "horizontal",
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "In this document",
+                          "fontFamily": "$font",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "fill": "$text-muted",
+                          "id": "L47Wc"
+                        }
+                      ],
+                      "id": "MnW5V"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "UABND",
+                      "name": "List",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "ref",
+                          "id": "rxeTS",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "The idea"
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "id": "wr-t2",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Pets"
+                            },
+                            "cmark": {
+                              "width": 52,
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "m1b",
+                                  "ref": "pin"
+                                },
+                                {
+                                  "type": "ref",
+                                  "id": "m2b",
+                                  "ref": "look",
+                                  "descendants": {
+                                    "lookno": {
+                                      "content": "2"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "ref",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Eggs"
+                            },
+                            "cmark": {
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "ref": "look"
+                                }
+                              ]
+                            }
+                          },
+                          "id": "2PAxf"
+                        },
+                        {
+                          "type": "ref",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Coins"
+                            },
+                            "cmark": {
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "ref": "pin"
+                                }
+                              ]
+                            }
+                          },
+                          "id": "BTtV9"
+                        },
+                        {
+                          "type": "ref",
+                          "id": "3222V",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Trading"
+                            },
+                            "cmark": {
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "ref": "look",
+                                  "descendants": {
+                                    "lookno": {
+                                      "content": "3"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "fill": "$control"
+                        },
+                        {
+                          "type": "ref",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Shop"
+                            },
+                            "cmark": {
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "ref": "pin"
+                                }
+                              ]
+                            }
+                          },
+                          "id": "1Kcwp"
+                        },
+                        {
+                          "type": "ref",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Zones"
+                            }
+                          },
+                          "id": "BN0qd"
+                        },
+                        {
+                          "type": "ref",
+                          "ref": "crow",
+                          "width": "fill_container",
+                          "descendants": {
+                            "ctext": {
+                              "content": "Quests"
+                            }
+                          },
+                          "id": "zR6JD"
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Add a section",
+                          "width": "fill_container",
+                          "height": 40,
+                          "layout": "horizontal",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "cornerRadius": 12,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "plus",
+                              "width": 16,
+                              "height": 16,
+                              "fill": "$action-text",
+                              "id": "ketxY"
+                            },
+                            {
+                              "type": "text",
+                              "content": "Add a section",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500",
+                              "fill": "$action-text",
+                              "id": "5Jco5"
+                            }
+                          ],
+                          "id": "ZcZbI"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "dIiF5"
+                }
+              ],
+              "id": "ZTyqM"
+            },
+            {
+              "type": "frame",
+              "name": "Missing",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "name": "Heading",
+                  "padding": [
+                    0,
+                    8
+                  ],
+                  "layout": "horizontal",
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "On the map, not written about",
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "fill": "$text-muted",
+                      "id": "q7Tca"
+                    }
+                  ],
+                  "id": "v1ZZi"
+                },
+                {
+                  "type": "frame",
+                  "name": "List",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "cornerRadius": 16,
+                  "fill": "$glass-fill",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "ref": "lrow",
+                      "width": "fill_container",
+                      "descendants": {
+                        "lead": {
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "refresh-cw",
+                              "width": 20,
+                              "height": 20,
+                              "fill": "$text"
+                            }
+                          ]
+                        },
+                        "ltext/ltitle": {
+                          "content": "Rebirth"
+                        },
+                        "ltext/lsub": {
+                          "content": "Add a section with its 3 rules"
+                        }
+                      },
+                      "id": "6DhQz"
+                    }
+                  ],
+                  "id": "1s4Cv"
+                }
+              ],
+              "id": "h5JCr"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "NlMa5",
+          "name": "Reader",
+          "x": 440,
+          "y": 88,
+          "width": 1144,
+          "height": 872,
+          "layout": "vertical",
+          "clip": true,
+          "cornerRadius": 28,
+          "fill": "$card",
+          "stroke": "$hairline",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "children": [
+            {
+              "type": "frame",
+              "id": "MhL7x",
+              "name": "Reader bar",
+              "width": "fill_container",
+              "height": 68,
+              "layout": "horizontal",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "padding": [
+                0,
+                12
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "mtwP2",
+                  "name": "Left",
+                  "layout": "horizontal",
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Read or write",
+                      "height": 44,
+                      "layout": "horizontal",
+                      "gap": 4,
+                      "padding": 4,
+                      "cornerRadius": 22,
+                      "fill": "$glass-fill",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "G5r5S",
+                          "name": "Read",
+                          "height": 36,
+                          "layout": "horizontal",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "cornerRadius": 18,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "book-open",
+                              "width": 16,
+                              "height": 16,
+                              "fill": "$text",
+                              "id": "cxaFb"
+                            },
+                            {
+                              "type": "text",
+                              "content": "Read",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500",
+                              "fill": "$text",
+                              "id": "gIfBr"
+                            }
+                          ],
+                          "link": {
+                            "to": "s-read",
+                            "transition": "instant"
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "On5X6",
+                          "name": "Write, selected",
+                          "height": 36,
+                          "layout": "horizontal",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "cornerRadius": 18,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "pencil",
+                              "width": 16,
+                              "height": 16,
+                              "fill": "$text",
+                              "id": "yhXJF"
+                            },
+                            {
+                              "type": "text",
+                              "content": "Write",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500",
+                              "fill": "$text",
+                              "id": "SLhI9"
+                            }
+                          ],
+                          "fill": "$control"
+                        }
+                      ],
+                      "id": "NGYxl"
+                    },
+                    {
+                      "type": "frame",
+                      "name": "Text style",
+                      "layout": "horizontal",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "name": "Kind of text",
+                          "height": 44,
+                          "layout": "horizontal",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "cornerRadius": 22,
+                          "children": [
+                            {
+                              "type": "text",
+                              "content": "Normal text",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500",
+                              "fill": "$text",
+                              "id": "DpRTJ"
+                            },
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "chevron-down",
+                              "width": 16,
+                              "height": 16,
+                              "fill": "$text-muted",
+                              "id": "n7UgL"
+                            }
+                          ],
+                          "id": "Nugv3"
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Bold",
+                          "width": 44,
+                          "height": 44,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "cornerRadius": 22,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "bold",
+                              "width": 20,
+                              "height": 20,
+                              "fill": "$text",
+                              "id": "baTZu"
+                            }
+                          ],
+                          "id": "5U1KI"
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Italic",
+                          "width": 44,
+                          "height": 44,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "cornerRadius": 22,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "italic",
+                              "width": 20,
+                              "height": 20,
+                              "fill": "$text",
+                              "id": "C9bkM"
+                            }
+                          ],
+                          "id": "EiAVF"
+                        },
+                        {
+                          "type": "frame",
+                          "name": "List",
+                          "width": 44,
+                          "height": 44,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "cornerRadius": 22,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "list",
+                              "width": 20,
+                              "height": 20,
+                              "fill": "$text",
+                              "id": "h7NXK"
+                            }
+                          ],
+                          "id": "twm77"
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Picture",
+                          "width": 44,
+                          "height": 44,
+                          "layout": "horizontal",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "cornerRadius": 22,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "image",
+                              "width": 20,
+                              "height": 20,
+                              "fill": "$text",
+                              "id": "eTrSG"
+                            }
+                          ],
+                          "id": "GAMyW"
+                        }
+                      ],
+                      "id": "N2NO2"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "UNESi",
+                  "name": "Reading tools",
+                  "layout": "horizontal",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "GEcwJ",
+                      "name": "Text size",
+                      "width": 44,
+                      "height": 44,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 22,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "library": "lucide",
+                          "icon": "a-large-small",
+                          "width": 20,
+                          "height": 20,
+                          "fill": "$text",
+                          "id": "tz7ui"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "name": "Find in the document",
+                      "width": 44,
+                      "height": 44,
+                      "layout": "horizontal",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "cornerRadius": 22,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "library": "lucide",
+                          "icon": "search",
+                          "width": 20,
+                          "height": 20,
+                          "fill": "$text",
+                          "id": "Y1igb"
+                        }
+                      ],
+                      "id": "HI6Ug"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "name": "Line",
+              "width": "fill_container",
+              "height": 1,
+              "fill": "$hairline",
+              "id": "o09T2"
+            },
+            {
+              "type": "frame",
+              "id": "I4f7P",
+              "name": "Page",
+              "width": "fill_container",
+              "height": 803,
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "EHu0r",
+                  "name": "Text",
+                  "x": 232,
+                  "y": 48,
+                  "width": 680,
+                  "layout": "vertical",
+                  "gap": 40,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Trading",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "Trading",
+                          "fontFamily": "$font",
+                          "fontSize": 28,
+                          "fontWeight": "700",
+                          "lineHeight": 1.2,
+                          "letterSpacing": -0.6,
+                          "fill": "$text",
+                          "id": "xZihx"
+                        },
+                        {
+                          "type": "text",
+                          "content": "Players meet at the dock to swap pets. A trade should feel friendly and safe, so nobody loses a pet by accident.",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "lineHeight": 1.65,
+                          "fill": "$text",
+                          "width": "fill_container",
+                          "textGrowth": "fixed-width",
+                          "id": "oDI7M"
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Rules from the plan",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "cornerRadius": 16,
+                          "fill": "$glass-fill",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Label",
+                              "layout": "horizontal",
+                              "padding": [
+                                14,
+                                16,
+                                2,
+                                16
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "content": "Rules from your plan",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "500",
+                                  "fill": "$text-muted",
+                                  "id": "NtOub"
+                                }
+                              ],
+                              "id": "C9tl7"
+                            },
+                            {
+                              "type": "ref",
+                              "ref": "drule",
+                              "width": "fill_container",
+                              "link": {
+                                "to": "WeJWH",
+                                "transition": "slide-left"
+                              },
+                              "descendants": {
+                                "drmark": {
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "ref": "look",
+                                      "descendants": {
+                                        "lookno": {
+                                          "content": "3"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                "drbody/drtext": {
+                                  "content": "Both players put pets in, then swap"
+                                },
+                                "drbody/drprob": {
+                                  "enabled": true
+                                },
+                                "drbody/drprob/drptext": {
+                                  "content": "Look into: what if a trade is cancelled?",
+                                  "fill": "$look-text"
+                                },
+                                "drbody/drprob/drpgo": {
+                                  "fill": "$look-text"
+                                },
+                                "drmade": {
+                                  "content": "Not made"
+                                }
+                              },
+                              "id": "JgPiG"
+                            }
+                          ],
+                          "id": "Wvb49"
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Paragraph with a selection",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "content": "The trade window shows how rare each pet is before anyone agrees.",
+                              "fontFamily": "$font",
+                              "fontSize": 17,
+                              "lineHeight": 1.65,
+                              "fill": "$text",
+                              "id": "Ren33"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "wr-sel",
+                              "name": "Selected words",
+                              "layout": "horizontal",
+                              "fill": "#0A6CFF80",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "content": "You can’t trade a pet you have equipped.",
+                                  "fontFamily": "$font",
+                                  "fontSize": 17,
+                                  "lineHeight": 1.65,
+                                  "fill": "$text",
+                                  "id": "B82bA"
+                                }
+                              ]
+                            }
+                          ],
+                          "id": "GdPJ5"
+                        },
+                        {
+                          "type": "text",
+                          "content": "Write here",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "lineHeight": 1.65,
+                          "fill": "$text-muted",
+                          "id": "9ekXz"
+                        }
+                      ],
+                      "id": "bzkDj"
+                    },
+                    {
+                      "type": "frame",
+                      "name": "Shop",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "Shop",
+                          "fontFamily": "$font",
+                          "fontSize": 28,
+                          "fontWeight": "700",
+                          "lineHeight": 1.2,
+                          "letterSpacing": -0.6,
+                          "fill": "$text",
+                          "id": "ZTVXR"
+                        },
+                        {
+                          "type": "text",
+                          "content": "The shop is a small boat that sails in with new things to buy. You can finish the game without spending anything there.",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "lineHeight": 1.65,
+                          "fill": "$text",
+                          "width": "fill_container",
+                          "textGrowth": "fixed-width",
+                          "id": "cIfSA"
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Rules from the plan",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "cornerRadius": 16,
+                          "fill": "$glass-fill",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Label",
+                              "layout": "horizontal",
+                              "padding": [
+                                14,
+                                16,
+                                2,
+                                16
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "content": "Rules from your plan",
+                                  "fontFamily": "$font",
+                                  "fontSize": 13,
+                                  "fontWeight": "500",
+                                  "fill": "$text-muted",
+                                  "id": "fTIou"
+                                }
+                              ],
+                              "id": "gSpQF"
+                            },
+                            {
+                              "type": "ref",
+                              "ref": "drule",
+                              "width": "fill_container",
+                              "link": {
+                                "to": "qPn64",
+                                "transition": "slide-left"
+                              },
+                              "descendants": {
+                                "drmark": {
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "ref": "pin"
+                                    }
+                                  ]
+                                },
+                                "drbody/drtext": {
+                                  "content": "The 2× pass multiplies all coins"
+                                },
+                                "drbody/drprob": {
+                                  "enabled": true
+                                },
+                                "drbody/drprob/drptext": {
+                                  "content": "Contradicts Pets"
+                                },
+                                "drmade": {
+                                  "content": "Connected"
+                                }
+                              },
+                              "id": "pmcRn"
+                            }
+                          ],
+                          "id": "4jDrC"
+                        }
+                      ],
+                      "id": "o4l9f"
+                    },
+                    {
+                      "type": "frame",
+                      "name": "Zones",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "content": "Zones",
+                          "fontFamily": "$font",
+                          "fontSize": 28,
+                          "fontWeight": "700",
+                          "lineHeight": 1.2,
+                          "letterSpacing": -0.6,
+                          "fill": "$text",
+                          "id": "8YmJA"
+                        },
+                        {
+                          "type": "text",
+                          "content": "Each zone is an island. You can always see the next one across the water.",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "lineHeight": 1.65,
+                          "fill": "$text",
+                          "width": "fill_container",
+                          "textGrowth": "fixed-width",
+                          "id": "lWl5d"
+                        }
+                      ],
+                      "id": "rJ2af"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "OzJPF",
+                  "name": "Scroll bar",
+                  "x": 1130,
+                  "y": 372,
+                  "width": 6,
+                  "height": 200,
+                  "cornerRadius": 3,
+                  "fill": "$control"
+                },
+                {
+                  "type": "frame",
+                  "id": "wr-pop",
+                  "name": "For the selected words",
+                  "x": 576,
+                  "y": 324,
+                  "height": 36,
+                  "layout": "horizontal",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "cornerRadius": 18,
+                  "fill": "$action",
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "offset": {
+                      "x": 0,
+                      "y": 8
+                    },
+                    "blur": 24,
+                    "spread": -4,
+                    "color": "$shadow"
+                  },
+                  "children": [
+                    {
+                      "type": "icon",
+                      "library": "lucide",
+                      "icon": "plus",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "$on-action",
+                      "id": "uUvq6"
+                    },
+                    {
+                      "type": "text",
+                      "content": "Make it a rule in Trading",
+                      "fontFamily": "$font",
+                      "fontSize": 15,
+                      "fontWeight": "600",
+                      "fill": "$on-action",
+                      "id": "eYsNX"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "s-docstart",
+      "name": "17 Start the document",
+      "x": 1760,
+      "y": 3480,
+      "width": 1600,
+      "height": 1000,
+      "layout": "none",
+      "clip": true,
+      "fill": "$bg",
+      "children": [
+        {
+          "type": "ref",
+          "ref": "vstitle",
+          "x": 0,
+          "y": 0,
+          "id": "krez6"
+        },
+        {
+          "type": "ref",
+          "ref": "vsact",
+          "x": 0,
+          "y": 36,
+          "id": "4zvqd"
+        },
+        {
+          "type": "ref",
+          "ref": "vstabs",
+          "x": 48,
+          "y": 36,
+          "id": "JH2WT"
+        },
+        {
+          "type": "ref",
+          "ref": "vsstatus",
+          "x": 0,
+          "y": 976,
+          "id": "xjmCa"
+        },
+        {
+          "type": "script",
+          "name": "Dots",
+          "x": 48,
+          "y": 72,
+          "width": 1552,
+          "height": 904,
+          "scriptUri": "./scripts/grid.js",
+          "id": "vT8M1"
+        },
+        {
+          "type": "frame",
+          "name": "Start the document",
+          "x": 544,
+          "y": 248,
+          "width": 560,
+          "height": "fit_content",
+          "layout": "vertical",
+          "gap": 24,
+          "padding": 32,
+          "cornerRadius": 32,
+          "fill": "$glass",
+          "stroke": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "rotation": 180,
+            "colors": [
+              {
+                "color": "$shine",
+                "position": 0
+              },
+              {
+                "color": "$shine-low",
+                "position": 0.3
+              },
+              {
+                "color": "$shine-low",
+                "position": 1
+              }
+            ]
+          },
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "effect": [
+            {
+              "type": "background_blur",
+              "radius": 30
+            },
+            {
+              "type": "shadow",
+              "shadowType": "outer",
+              "offset": {
+                "x": 0,
+                "y": 20
+              },
+              "blur": 48,
+              "spread": -8,
+              "color": "$shadow"
+            }
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "name": "Back",
+              "height": 32,
+              "layout": "horizontal",
+              "gap": 4,
+              "alignItems": "center",
+              "link": {
+                "to": "__back"
+              },
+              "children": [
+                {
+                  "type": "icon",
+                  "library": "lucide",
+                  "icon": "chevron-left",
+                  "width": 20,
+                  "height": 20,
+                  "fill": "$action-text",
+                  "id": "xfmP2"
+                },
+                {
+                  "type": "text",
+                  "content": "Map",
+                  "fontFamily": "$font",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "fill": "$action-text",
+                  "id": "a9ww5"
+                }
+              ],
+              "id": "M42ug"
+            },
+            {
+              "type": "frame",
+              "name": "Title",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "content": "Write your game document",
+                  "fontFamily": "$font",
+                  "fontSize": 34,
+                  "fontWeight": "700",
+                  "lineHeight": 1.15,
+                  "letterSpacing": -0.8,
+                  "fill": "$text",
+                  "id": "B1vyF"
+                },
+                {
+                  "type": "text",
+                  "content": "One place to write your whole game down and read it back. Claude and Codex read it before they build.",
+                  "fontFamily": "$font",
+                  "fontSize": 15,
+                  "lineHeight": 1.5,
+                  "fill": "$text-muted",
+                  "width": "fill_container",
+                  "textGrowth": "fixed-width",
+                  "id": "pHxIr"
+                }
+              ],
+              "id": "DZ1UO"
+            },
+            {
+              "type": "frame",
+              "name": "Ways to start",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "text",
+                  "content": "How do you want to start?",
+                  "fontFamily": "$font",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "fill": "$text-muted",
+                  "id": "0J2ix"
+                },
+                {
+                  "type": "frame",
+                  "name": "List",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "cornerRadius": 16,
+                  "fill": "$glass-fill",
+                  "children": [
+                    {
+                      "type": "ref",
+                      "ref": "lrow",
+                      "width": "fill_container",
+                      "link": {
+                        "to": "s-read",
+                        "transition": "slide-left"
+                      },
+                      "descendants": {
+                        "lead": {
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "waypoints",
+                              "width": 20,
+                              "height": 20,
+                              "fill": "$text"
+                            }
+                          ]
+                        },
+                        "ltext/ltitle": {
+                          "content": "Start from your plan"
+                        },
+                        "ltext/lsub": {
+                          "content": "Every system gets a section with its rules in it"
+                        }
+                      },
+                      "id": "l9jtf"
+                    },
+                    {
+                      "type": "ref",
+                      "ref": "lrow",
+                      "width": "fill_container",
+                      "descendants": {
+                        "lead": {
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "file-text",
+                              "width": 20,
+                              "height": 20,
+                              "fill": "$text"
+                            }
+                          ]
+                        },
+                        "ltext/ltitle": {
+                          "content": "Open a file you already have"
+                        },
+                        "ltext/lsub": {
+                          "content": "Markdown or text. SuperWire copies it, so your file stays as it is"
+                        }
+                      },
+                      "id": "dVI3J"
+                    },
+                    {
+                      "type": "ref",
+                      "ref": "lrow",
+                      "width": "fill_container",
+                      "descendants": {
+                        "lead": {
+                          "children": [
+                            {
+                              "type": "icon",
+                              "library": "lucide",
+                              "icon": "pencil",
+                              "width": 20,
+                              "height": 20,
+                              "fill": "$text"
+                            }
+                          ]
+                        },
+                        "ltext/ltitle": {
+                          "content": "Start with a blank page"
+                        },
+                        "ltext/lsub": {
+                          "content": "Write first and turn sentences into rules later"
+                        }
+                      },
+                      "id": "XDqeK"
+                    }
+                  ],
+                  "id": "Bh0CV"
+                }
+              ],
+              "id": "2Q2Og"
+            }
+          ],
+          "id": "TN5Uz"
+        }
+      ]
     }
   ],
   "variables": {
@@ -13608,7 +18832,13 @@
         "XbPqs",
         "2GSDw",
         "6tool",
-        "qLpId"
+        "qLpId",
+        "3zEI7",
+        "s-docstart",
+        "s-read",
+        "auUYE",
+        "vqiXL",
+        "KVCz6"
       ]
     },
     {

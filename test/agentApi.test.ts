@@ -28,7 +28,7 @@ function startPlan(): Plan {
       system("raids", 1, "Raids", [], { status: "on_hold", statusNote: note }),
     ],
     wires: [wire("gold-pets", "gold", "pets"), wire("gold-eggs", "gold", "eggs")],
-    lessons: [], problems: [], walkthroughs: [], submissions: [],
+    lessons: [], problems: [], walkthroughs: [], sections: [], submissions: [],
     notes: [{ id: "n1", text: "Pets level up", source: "a.md" }, { id: "n2", text: "Old", source: "a.md", mark: "outdated" }],
     layout: {},
   };
@@ -273,5 +273,19 @@ describe("the agent API as a boundary", () => {
     await api.claim(claude, "pets", "take");
     expect(await api.claim(claude, "pets", "release")).toBeNull();
     expect(await api.claims()).toEqual([]);
+  });
+});
+
+describe("the game document", () => {
+  it("needs the revision of a section it edits, and says where to read it", async () => {
+    await memory.store.update((draft) => {
+      draft.sections = [{ id: "pets-text", rev: 5, title: "Pets", order: 1, system: "pets", text: "Old.", edited: { by: "human", at: note.at } }];
+    });
+    const edit: Change = { type: "edit_section", section: "pets-text", text: "New." };
+    await expect(api.propose(claude, proposal([edit], {}))).rejects.toMatchObject({ message: expect.stringContaining("read_document") });
+    await expect(api.propose(claude, proposal([edit], { "pets-text": 4 }))).rejects.toMatchObject(refused("stale_revision", /5/));
+    expect(await api.propose(claude, proposal([edit], { "pets-text": 5 }))).toMatchObject({ status: "waiting", replaces: { "pets-text.text": "Old." } });
+    // It waits: only a person changes the document.
+    expect(memory.plan().sections[0]!.text).toBe("Old.");
   });
 });

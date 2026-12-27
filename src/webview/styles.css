@@ -165,7 +165,7 @@ h1[tabindex]:focus-visible { outline: none; }
 }
 .map.ready { opacity: 1; }
 /* A sheet is for reading. The map steps back and leaves its dots. */
-.app:has(.sheet) .map { opacity: 0; pointer-events: none; }
+.app:has(.sheet, .screen > .centre) .map { opacity: 0; pointer-events: none; }
 
 .screens { position: absolute; inset: 0; pointer-events: none; }
 .screen {
@@ -620,7 +620,8 @@ body:has(.floater-bottom-right) .toasts { bottom: calc(var(--gap) + 60px); }
 .dialog[open]::backdrop { animation: fade var(--slow) ease; }
 .menu:popover-open { animation: rise var(--fast) var(--ease); }
 
+/* No transition time at all: with even 1 ms every property would change a frame late, sizes included. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
 }
-body.vscode-reduce-motion :is(*, *::before, *::after) { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+body.vscode-reduce-motion :is(*, *::before, *::after) { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }

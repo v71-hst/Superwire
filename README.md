@@ -56,6 +56,17 @@ A number means the same problem everywhere: on the map, in the list and on a sys
 
 The row **For the whole game** in the panel holds the game's name, its idea and the rules every system follows. Edit them there. A rule you remove is listed as off limits to agents until you reopen it.
 
+## Your game document
+
+**Game document** in the panel is one place to write your whole game down and read it back. Start it from your plan, from a Markdown or text file you already have, or with a blank page. A file is copied, so yours stays as it is. Pictures are not supported yet and are left out.
+
+- **Read** shows it as a page, with each system's rules, marks and build state in place. They come straight from your plan, so they are never out of date.
+- **Write** saves by itself. Type `- ` for a list or `# ` for a sub-heading, and use `Ctrl+B` and `Ctrl+I` for bold and italic.
+- Select a sentence and choose **Make it a rule** to move it into your plan (`Ctrl+Enter`).
+- Claude and Codex can read it, and suggest changes that wait for your approval. Where the writing and a rule differ, agents follow the rule.
+
+In Google Docs, choose File, Download, Markdown to bring a document over.
+
 ## Is it made?
 
 - **Not made**: nobody has built it.

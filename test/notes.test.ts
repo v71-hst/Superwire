@@ -215,7 +215,7 @@ describe("turning valid notes into changes", () => {
   });
   const plan = (notes: Note[], systems: System[] = [], rules: string[] = []): Plan => ({
     game: { rev: 1, name: "G", pitch: "", rules }, systems, wires: [], lessons: [], problems: [],
-    walkthroughs: [], submissions: [], notes, layout: {},
+    walkthroughs: [], sections: [], submissions: [], notes, layout: {},
   });
 
   it("makes a rule of a valid note and a problem of each doubtful one, and leaves the rest out", () => {

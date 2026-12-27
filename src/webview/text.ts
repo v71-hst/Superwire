@@ -1,10 +1,10 @@
 // Shared wording, and small questions about the plan that more than one screen asks.
 // Nothing here touches the page, so all of it can be tested on its own.
 
-import { slug, systemsIn } from "../core/changes";
+import { slug, systemsIn, usedIds } from "../core/changes";
 import { traceDesign } from "../core/trace";
 import type { PanelState, Route } from "../shared/protocol";
-import type { Effect, Id, Iso, ItemRef, NoteMark, Plan, Problem, Rule, RuleRef, Status, Submission, System, Trackable, Walkthrough, Wire } from "../shared/types";
+import type { DocSection, Effect, Id, Iso, ItemRef, NoteMark, Plan, Problem, Rule, RuleRef, Status, Submission, System, Trackable, Walkthrough, Wire } from "../shared/types";
 
 // ---------- Dates and numbers ----------
 
@@ -148,8 +148,17 @@ export function itemName(plan: Plan, ref: ItemRef): string {
 export const wireSentence = (plan: Plan, wire: Pick<Wire, "from" | "to" | "label">): string =>
   `${systemName(plan, wire.from)} ${wire.label} ${systemName(plan, wire.to)}`;
 
-/** An id for a new wire. Systems and wires share their ids, so neither may have it already. */
-export const newWireId = (plan: Plan, from: Id, to: Id): Id => slug(`${from}-${to}`, [...plan.systems, ...plan.wires].map((item) => item.id));
+/** An id for a new wire. */
+export const newWireId = (plan: Plan, from: Id, to: Id): Id => slug(`${from}-${to}`, usedIds(plan));
+
+/** The section of the game document about a system. */
+export const sectionAbout = (plan: Plan, system: Id): DocSection | undefined => plan.sections.find((s) => s.system === system);
+
+/** "You changed it 4 min ago". Empty until there is a document. */
+export function documentNews(plan: Plan, now = new Date()): string {
+  const last = plan.sections.map((s) => s.edited).sort((a, b) => a.at.localeCompare(b.at)).at(-1);
+  return last ? `${capital(who(last.by))} changed it ${ago(last.at, now)}` : "";
+}
 
 export function openProblems(plan: Plan): Problem[] {
   return plan.problems.filter((p) => p.status === "open").sort((a, b) => a.no - b.no);
@@ -245,7 +254,7 @@ export function nextStop(plan: Plan, done: Route): Route {
 /** False once what a route shows has left the plan or has been dealt with. */
 export function routeExists(plan: Plan, route: Route): boolean {
   switch (route.at) {
-    case "map": return true;
+    case "map": case "document": return true;
     case "notes": return plan.notes.length > 0;
     case "problem": return openProblems(plan).some((p) => p.id === route.problem);
     case "system": return findSystem(plan, route.system) !== undefined;

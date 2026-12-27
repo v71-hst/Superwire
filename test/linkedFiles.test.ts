@@ -63,7 +63,7 @@ function makePlan(rules: Rule[]): Plan {
       { id: "pets", rev: 1, name: "Pets", when: "ship", status: "active", summary: "", why: "", rules, ideas: [] },
       { id: "eggs", rev: 1, name: "Eggs", when: "ship", status: "active", summary: "", why: "", rules: [], ideas: [] },
     ],
-    wires: [structuredClone(wire)], lessons: [], problems: [], walkthroughs: [], submissions: [], notes: [], layout: {},
+    wires: [structuredClone(wire)], lessons: [], problems: [], walkthroughs: [], sections: [], submissions: [], notes: [], layout: {},
   };
 }
 

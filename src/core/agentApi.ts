@@ -156,7 +156,7 @@ function tidyFiles(change: Change): Change {
 /** Returns the revisions worth keeping, or refuses and lists every one that is missing or old. */
 function checkRevisions(plan: Plan, basedOn: Record<Id, number>, edited: Id[]): Record<Id, number> {
   const current = new Map<Id, number>([["game", plan.game.rev]]);
-  for (const item of [...plan.systems, ...plan.wires]) current.set(item.id, item.rev);
+  for (const item of [...plan.systems, ...plan.wires, ...plan.sections]) current.set(item.id, item.rev);
 
   const kept: Record<Id, number> = {};
   const wrong: string[] = [];
@@ -173,7 +173,7 @@ function checkRevisions(plan: Plan, basedOn: Record<Id, number>, edited: Id[]): 
     wrong.push(`"${id}" is at revision ${rev}, ${read === undefined ? "but basedOn does not name it" : `you read ${read}`}`);
     // A connection is read through a system it joins.
     const system = plan.systems.some((s) => s.id === id) ? id : plan.wires.find((w) => w.id === id)?.from;
-    readAgain.add(system === undefined ? "get_overview" : `open_system {"system":"${system}"}`);
+    readAgain.add(plan.sections.some((s) => s.id === id) ? `read_document {"section":"${id}"}` : system === undefined ? "get_overview" : `open_system {"system":"${system}"}`);
   }
   if (wrong.length > 0) {
     throw new SuperWireError(

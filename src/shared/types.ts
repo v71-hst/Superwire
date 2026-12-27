@@ -114,6 +114,25 @@ export interface Walkthrough {
   steps: { system: Id; what: string }[];
 }
 
+/**
+ * One part of the game document: the person's own words, in the small Markdown of src/core/writing.ts. The rules of
+ * its system are never copied in here. Every screen draws them from the plan, so they are written down once.
+ */
+export interface DocSection {
+  id: Id;
+  rev: number;
+  title: string;
+  /** Its place from the top. Sections that share one are sorted by id. */
+  order: number;
+  /** The system it is about, whose rules are shown in it. At most one section per system. */
+  system?: Id;
+  /** Above the rules. */
+  text: string;
+  /** Under the rules. */
+  below?: string;
+  edited: { by: string; at: Iso };
+}
+
 export interface Game {
   rev: number;
   name: string;
@@ -141,6 +160,9 @@ export type Change =
   | { type: "add_game_rule"; text: string }
   | { type: "add_problem"; id: Id; kind: Problem["kind"]; title: string; detail: string; about: RuleRef[]; options?: Problem["options"] }
   | { type: "add_walkthrough"; id: Id; name: string; steps: Walkthrough["steps"] }
+  /** after is the section it comes under. Without it, the new one goes at the end. */
+  | { type: "add_section"; id: Id; title: string; text: string; system?: Id; below?: string; after?: Id }
+  | { type: "edit_section"; section: Id; title?: string; text?: string; below?: string }
   /** What was made. target is a rule or a wire. testPassed is the agent's own report. */
   | { type: "report_build"; target: { system: Id; rule: Id } | { wire: Id }; build: "not_made" | "connected"; files: string[]; testPassed?: { at: Iso; note?: string } }
   | { type: "set_handoff"; system: Id; text: string };
@@ -188,6 +210,8 @@ export interface Plan {
   lessons: Lesson[];
   problems: Problem[];
   walkthroughs: Walkthrough[];
+  /** The game document, from top to bottom. Empty until a person starts one. */
+  sections: DocSection[];
   submissions: Submission[];
   notes: Note[];
   layout: Layout;
@@ -228,7 +252,7 @@ export class SuperWireError extends Error {
 
 // ---------- Storage (src/core/store.ts) ----------
 
-export type PlanFile = "game" | "systems" | "wires" | "lessons" | "problems" | "walkthroughs" | "submissions" | "notes" | "layout";
+export type PlanFile = "game" | "systems" | "wires" | "lessons" | "problems" | "walkthroughs" | "sections" | "submissions" | "notes" | "layout";
 
 export interface Store {
   readonly root: string;
@@ -277,6 +301,9 @@ export interface AgentApi {
 
 export type ItemRef = { kind: "system"; system: Id } | { kind: "rule"; system: Id; rule: Id } | { kind: "wire"; wire: Id };
 
+/** The parts of a section that are written by hand. */
+export type SectionWords = Partial<Pick<DocSection, "title" | "text" | "below">>;
+
 export interface HumanApi {
   approve(submission: Id): Promise<void>;
   reject(submission: Id, reason: string): Promise<void>;
@@ -305,6 +332,20 @@ export interface HumanApi {
   /** Turns valid notes into plan changes, opens a problem for each doubtful one, and archives them all in one write. */
   finishNotes(): Promise<void>;
   move(system: Id, x: number, y: number): Promise<void>;
+  /** plan: a section for every system in the plan. blank: one empty page. Refused once there is a document. */
+  startDocument(from: "plan" | "blank"): Promise<void>;
+  /** Starts the document with sections from a file. One named like a system is linked to it. */
+  importDocument(sections: Pick<DocSection, "title" | "text">[]): Promise<void>;
+  /** Saves what was typed. was holds the words it was typed over, and a mismatch is refused so nobody's writing is lost. */
+  writeSection(section: Id, was: SectionWords, now: SectionWords): Promise<void>;
+  /** Saves the writing and adds a rule in one step, so a sentence that becomes a rule is never in both places or in neither. */
+  makeRule(section: Id, was: SectionWords, now: SectionWords, rule: string, system: Id | "game"): Promise<void>;
+  /** null takes the rules out of the section. The plan keeps them. */
+  linkSection(section: Id, system: Id | null): Promise<void>;
+  /** after is the section it goes under, or null for the top. */
+  moveSection(section: Id, after: Id | null): Promise<void>;
+  /** The file moves to archive/. */
+  removeSection(section: Id): Promise<void>;
   acceptOutsideEdit(path: string): Promise<void>;
   revertOutsideEdit(path: string): Promise<void>;
 }

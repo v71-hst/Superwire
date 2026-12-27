@@ -1,6 +1,7 @@
 // The only code that turns a Change into plan data. Pure: no disk, no clock.
 import { SuperWireError } from "../shared/types";
-import type { Change, ErrorCode, Game, Id, Iso, ItemRef, Plan, Problem, Rule, RuleRef, Status, System, Trackable, Wire } from "../shared/types";
+import { plainWriting, tidyWriting } from "./writing";
+import type { Change, DocSection, ErrorCode, Game, Id, Iso, ItemRef, Plan, Problem, Rule, RuleRef, Status, System, Trackable, Wire } from "../shared/types";
 
 type By = "agent" | "human";
 type OfType<T extends Change["type"]> = Extract<Change, { type: T }>;
@@ -29,8 +30,8 @@ export function applyChanges(draft: Plan, changes: Change[], meta: { by: string;
 }
 
 /**
- * Ids of the items already in the plan that these changes would edit: systems, wires, and "game" for
- * the game's own rules. Items that are only pointed at, such as the two ends of a new wire, are left out.
+ * Ids of the items already in the plan that these changes would edit: systems, wires, sections of the document, and
+ * "game" for the game's own rules. Items that are only pointed at, such as the two ends of a new wire, are left out.
  */
 export function touched(plan: Plan, changes: Change[]): Id[] {
   const ids = new Set<Id>();
@@ -60,6 +61,12 @@ export function readReplaced(plan: Plan, changes: Change[]): Record<string, stri
       if (!wire) continue;
       for (const field of ["effect", "label", "detail"] as const) {
         if (change[field] !== undefined) replaced[`${wire.id}.${field}`] = wire[field] ?? "";
+      }
+    } else if (change.type === "edit_section") {
+      const section = plan.sections.find((s) => s.id === change.section);
+      if (!section) continue;
+      for (const field of ["title", "text", "below"] as const) {
+        if (change[field] !== undefined) replaced[`${section.id}.${field}`] = section[field] ?? "";
       }
     } else if (change.type === "edit_rule") {
       keepRuleText(change.system, change.rule);
@@ -92,6 +99,12 @@ export function systemsIn(plan: Plan, changes: Change[]): Set<Id> {
       case "report_build": if ("wire" in change.target) addWire(change.target.wire); else systems.add(change.target.system); break;
       case "add_walkthrough": for (const step of change.steps) systems.add(step.system); break;
       case "add_game_rule": break;
+      case "add_section": if (change.system !== undefined) systems.add(change.system); break;
+      case "edit_section": {
+        const system = plan.sections.find((s) => s.id === change.section)?.system;
+        if (system !== undefined) systems.add(system);
+        break;
+      }
       default: systems.add(change.system);
     }
   }
@@ -106,6 +119,12 @@ export function offLimits(plan: Plan, item: ItemRef): { at: Iso; reason: string 
   const block = findBlock(plan, item);
   return block && { at: block.at, reason: block.reason };
 }
+
+/** Every id a new system, wire or section may not have, because basedOn does not say which of them an id means. */
+export const usedIds = (plan: Plan): Id[] => [...plan.systems, ...plan.wires, ...plan.sections].map((item) => item.id);
+
+/** An id for a new section. It never takes the plain name, which a system may want later. */
+export const newSectionId = (plan: Plan, title: string): Id => slug(`${title.slice(0, 40)} text`, usedIds(plan));
 
 /** A valid id made from text, with a number added when it is taken. */
 export function slug(text: string, taken: Iterable<Id>): Id {
@@ -251,9 +270,36 @@ function checkOne(plan: Plan, change: Change, by: By): void {
       openSystem(plan, change.system, by);
       return needText(change.text, "A handoff needs text.");
 
+    case "add_section": {
+      checkNewPlanId(plan, change.id, by);
+      needText(change.title, "A section needs a title.");
+      if (change.system !== undefined) {
+        const system = openSystem(plan, change.system, by);
+        const other = plan.sections.find((s) => s.system === system.id);
+        if (other) fail("exists", `"${other.title}" (${other.id}) is already the section about ${system.name}. Edit that one.`);
+      }
+      if (change.after !== undefined) getSection(plan, change.after);
+      return checkWriting(plan, [change.title, change.text, change.below ?? ""], by);
+    }
+
+    case "edit_section": {
+      const section = openSection(plan, change.section, by);
+      needEdit([change.title, change.text, change.below]);
+      if (change.title !== undefined) needText(change.title, "A section needs a title.");
+      return checkWriting(plan, [change.title ?? "", change.text ?? "", change.below ?? ""], by, section);
+    }
+
     default:
       return unknownChange(change);
   }
+}
+
+/** The document may talk about something off limits, but no line of it may be that thing again. Lines that are already there may stay. */
+function checkWriting(plan: Plan, texts: string[], by: By, current?: DocSection): void {
+  if (by === "human") return;
+  const linesOf = (all: string[]) => all.flatMap((text) => plainWriting(text).split("\n"));
+  const known = new Set(current ? linesOf([current.title, current.text, current.below ?? ""]).map(normalise) : []);
+  for (const line of linesOf(texts.map(tidyWriting))) if (!known.has(normalise(line))) checkNotRecreated(plan, line, by);
 }
 
 function checkId(id: Id): void {
@@ -263,7 +309,7 @@ function checkId(id: Id): void {
   }
 }
 
-/** Systems and wires share ids, because basedOn does not say which of the two an id means. */
+/** Systems, wires and sections share ids, because basedOn does not say which of them an id means. */
 function checkNewPlanId(plan: Plan, id: Id, by: By): void {
   checkId(id);
   if (id === GAME) fail("invalid", `The id "${GAME}" stands for the whole game. Use another id.`);
@@ -275,6 +321,7 @@ function checkNewPlanId(plan: Plan, id: Id, by: By): void {
     checkOpen(plan, { kind: "wire", wire: id }, by);
     fail("exists", `There is already a wire with the id "${id}". Edit it or use another id.`);
   }
+  if (plan.sections.some((s) => s.id === id)) fail("exists", `The game document already has a section with the id "${id}". Edit it or use another id.`);
 }
 
 function checkUnused(items: { id: Id }[], id: Id, kind: string): void {
@@ -471,9 +518,43 @@ function applyOne(draft: Plan, change: Change, meta: { by: string; at: Iso }): v
       getSystem(draft, change.system).handoff = { by: meta.by, at: meta.at, text: change.text };
       return;
 
+    case "add_section": {
+      const above = change.after === undefined ? draft.sections.at(-1) : getSection(draft, change.after);
+      addSection(draft, {
+        id: change.id, rev: 0, title: change.title.trim(), order: 0, ...(change.system !== undefined ? { system: change.system } : {}),
+        text: tidyWriting(change.text), ...withBelow(tidyWriting(change.below ?? "")), edited: { by: meta.by, at: meta.at },
+      }, above?.id ?? null);
+      return;
+    }
+
+    case "edit_section": {
+      const section = getSection(draft, change.section);
+      section.title = change.title?.trim() ?? section.title;
+      if (change.text !== undefined) section.text = tidyWriting(change.text);
+      if (change.below !== undefined) {
+        delete section.below;
+        Object.assign(section, withBelow(tidyWriting(change.below)));
+      }
+      section.edited = { by: meta.by, at: meta.at };
+      return;
+    }
+
     default:
       return unknownChange(change);
   }
+}
+
+const withBelow = (below: string): Pick<DocSection, "below"> => (below ? { below } : {});
+
+/** Puts a section in the document, under another one or at the top. Only the ones that must make room get a new place. */
+export function addSection(draft: Plan, section: DocSection, after: Id | null): void {
+  const rest = draft.sections.filter((s) => s !== section);
+  const at = after === null ? 0 : rest.findIndex((s) => s.id === after) + 1;
+  const above = rest[at - 1]?.order, below = rest[at]?.order;
+  section.order = above === undefined ? (below ?? 2) - 1 : below === undefined ? above + 1 : (above + below) / 2;
+  draft.sections = [...rest.slice(0, at), section, ...rest.slice(at)];
+  // Two people can give their sections the same place, and halves run out after about fifty in one gap.
+  if (section.order === above || section.order === below) draft.sections.forEach((s, i) => { s.order = i + 1; });
 }
 
 /** files is the full list, so it replaces the old one. */
@@ -529,6 +610,10 @@ function getWire(plan: Plan, id: Id): Wire {
   return plan.wires.find((w) => w.id === id) ?? fail("not_found", `There is no wire with the id "${id}".`);
 }
 
+export function getSection(plan: Plan, id: Id): DocSection {
+  return plan.sections.find((s) => s.id === id) ?? fail("not_found", `The game document has no section with the id "${id}".`);
+}
+
 /** Finds something for a change. An agent is also told why it may not be there yet and what to do next. */
 function find<T>(plan: Plan, by: By, get: () => T, adds: (change: Change) => boolean, lookUp: string): T {
   try {
@@ -568,6 +653,12 @@ function openWire(plan: Plan, id: Id, by: By): Wire {
   return wire;
 }
 
+function openSection(plan: Plan, id: Id, by: By): DocSection {
+  const section = find(plan, by, () => getSection(plan, id), (c) => c.type === "add_section" && c.id === id, "Use read_document to see the ids of its sections.");
+  if (section.system !== undefined) checkOpen(plan, { kind: "system", system: section.system }, by);
+  return section;
+}
+
 /** The item whose file the change edits, or null when it only adds a new one. */
 function editedItem(change: Change): Id | null {
   switch (change.type) {
@@ -581,6 +672,8 @@ function editedItem(change: Change): Id | null {
       return change.wire;
     case "report_build":
       return "wire" in change.target ? change.target.wire : change.target.system;
+    case "edit_section":
+      return change.section;
     case "add_game_rule":
       return GAME;
     default:
@@ -589,7 +682,7 @@ function editedItem(change: Change): Id | null {
 }
 
 function exists(plan: Plan, id: Id): boolean {
-  return id === GAME || plan.systems.some((s) => s.id === id) || plan.wires.some((w) => w.id === id);
+  return id === GAME || usedIds(plan).includes(id);
 }
 
 // ---------- Small helpers ----------

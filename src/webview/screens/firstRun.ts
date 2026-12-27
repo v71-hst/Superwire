@@ -76,7 +76,7 @@ function openConnectStep(ctx: PanelContext, search: Promise<string | null> | nul
   let searching = search !== null;
   let searchFailure: string | null = null;
   let failure: { what: Agent | "retry"; text: string } | null = null;
-  const working = new Map<Agent | "retry", Promise<void>>();
+  const working = new Map<Agent | "retry", Promise<unknown>>();
 
   /** Failures show here and not in a toast, which would be hidden under this step. */
   const run = (what: Agent | "retry"): void => {

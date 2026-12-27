@@ -14,7 +14,7 @@ const note = { at: "2026-01-02T00:00:00.000Z", reason: "Too slow to play" };
 const plan: Plan = {
   game: { rev: 1, name: "Game", pitch: "", rules: [] },
   systems: [system("pets"), system("gold"), system("held", { status: "on_hold", statusNote: note }), system("gone", { status: "removed", statusNote: note })],
-  wires: [], lessons: [], problems: [], walkthroughs: [], submissions: [], notes: [], layout: {},
+  wires: [], lessons: [], problems: [], walkthroughs: [], sections: [], submissions: [], notes: [], layout: {},
 };
 
 /** Local files only, with a pause on every read and write so overlapping calls really overlap. */

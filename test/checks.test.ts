@@ -20,7 +20,7 @@ const wire = (from: Id, effect: Effect, to: Id, more: Partial<Wire> = {}): Wire 
 });
 const plan = (systems: System[], wires: Wire[] = [], more: Partial<Plan> = {}): Plan => ({
   game: { rev: 1, name: "Tidebreak", pitch: "", rules: [] },
-  systems, wires, lessons: [], problems: [], walkthroughs: [], submissions: [], notes: [], layout: {}, ...more,
+  systems, wires, lessons: [], problems: [], walkthroughs: [], sections: [], submissions: [], notes: [], layout: {}, ...more,
 });
 const removed = { status: "removed", statusNote: { at: "2026-12-03T10:00:00.000Z", reason: "It felt unfair" } } as const;
 const onHold = { ...removed, status: "on_hold" } as const;

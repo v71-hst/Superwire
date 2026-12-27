@@ -6,6 +6,12 @@
 
 .steps { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; padding-left: 20px; list-style: decimal; }
 
+/* Words for the document. What stays is quiet, so what is new stands out. */
+.written { display: flex; flex-direction: column; gap: 10px; }
+.written.prose { display: block; }
+.written .changed { padding: 0; margin: 0; background: none; color: var(--text); font-weight: 600; }
+.written-rules { display: flex; align-items: center; gap: 8px; }
+
 /* A mark in front of the title of a new problem. */
 .with-mark { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
 

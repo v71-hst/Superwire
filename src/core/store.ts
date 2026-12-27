@@ -8,12 +8,12 @@ import { basename, dirname, join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import {
-  type Game, type Id, type Layout, type Note, type OutsideEdit, type LocalStore, type Plan, type PlanFile, type Status,
+  type DocSection, type Game, type Id, type Layout, type Note, type OutsideEdit, type LocalStore, type Plan, type PlanFile, type Status,
   type System, type Trackable, SuperWireError,
 } from "../shared/types";
 import { dropTrust } from "./changes";
 import {
-  gameSchema, idSchema, layoutSchema, lessonSchema, noteSchema, problemSchema, submissionSchema, systemSchema,
+  gameSchema, idSchema, layoutSchema, lessonSchema, noteSchema, problemSchema, sectionSchema, submissionSchema, systemSchema,
   walkthroughSchema, wireSchema,
 } from "./schema";
 
@@ -46,6 +46,7 @@ const folders = {
   lessons: { schema: lessonSchema, noun: "Lesson", title: "failed" },
   problems: { schema: problemSchema, noun: "Problem", title: "title" },
   walkthroughs: { schema: walkthroughSchema, noun: "Walkthrough", title: "name" },
+  sections: { schema: sectionSchema, noun: "Section", title: "title" },
   submissions: { schema: submissionSchema, noun: "Submission", title: "title" },
 } satisfies Partial<Record<PlanFile, { schema: z.ZodType; noun: string; title: string }>>;
 type Folder = keyof typeof folders;
@@ -226,6 +227,7 @@ export function createStore(root: string): LocalStore {
       lessons: list("lessons"),
       problems: list("problems"),
       walkthroughs: list("walkthroughs"),
+      sections: list<DocSection>("sections").sort((a, b) => a.order - b.order),
       submissions: list("submissions"),
       notes: (files.get("notes.json") as Note[] | undefined) ?? [],
       layout: (files.get("layout.json") as Layout | undefined) ?? {},
@@ -714,7 +716,7 @@ const partNames: Record<string, string> = {
   why: "the reason", when: "ship or later", statusNote: "why it is on hold or removed", build: "build state",
   stale: "changed since its test", files: "linked files", reported: "last report", rev: "revision", from: "where it starts",
   to: "where it leads", appliesTo: "what it applies to", at: "date", by: "author", no: "number", about: "what it is about",
-  removedRules: "removed rules", basedOn: "revisions it was based on", replaces: "text it replaces", lookAt: "things to look at", decided: "decision",
+  order: "its place", edited: "author and date", below: "the text under its rules", removedRules: "removed rules", basedOn: "revisions it was based on", replaces: "text it replaces", lookAt: "things to look at", decided: "decision",
 };
 
 function changedParts(path: string, before: unknown, after: unknown): string {

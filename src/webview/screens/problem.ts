@@ -33,7 +33,7 @@ export const createProblem: CreateView = (ctx) => {
 
     const blocked = option ? offLimitsIn(plan, option.changes) : null;
 
-    const solve = async (work: () => Promise<void>): Promise<void> => {
+    const solve = async (work: () => Promise<unknown>): Promise<void> => {
       try {
         await work();
       } catch (error) {

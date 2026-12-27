@@ -1,8 +1,8 @@
-import { normalise, slug } from "../../core/changes";
+import { normalise, slug, usedIds } from "../../core/changes";
 import type { CreateView, PanelContext, Route } from "../../shared/protocol";
 import type { Id, Lesson, OutsideEdit, Plan, Problem, RemovedGameRule, Submission, System, Walkthrough } from "../../shared/types";
 import {
-  ago, buildText, capital, count, findRule, findSystem, listOf, madeText, markOf, marksOn, markText, needsYou, numbersOnWalk, offText, openProblems, problemsAbout, problemSubtitle,
+  ago, buildText, capital, count, documentNews, findRule, findSystem, listOf, madeText, markOf, marksOn, markText, needsYou, numbersOnWalk, offText, openProblems, problemsAbout, problemSubtitle,
   routeExists, systemName, systemRoute, shortDate, unsortedNotes, waitingSubmissions, whenText, who, wireSentence, type MarkKind,
 } from "../text";
 import {
@@ -10,6 +10,7 @@ import {
 } from "../ui";
 import { lessonList } from "./lessons";
 import { focusOn, short } from "./markMenu";
+import { plainWriting } from "../../core/writing";
 import css from "./mapPanel.css";
 
 addStyles(css);
@@ -153,6 +154,10 @@ function home(screen: Screen): HTMLElement {
       lead: "footprints", title: "Write a walkthrough", detail: "Step by step, as a player",
       onOpen: screen.open({ at: "walkthrough", walkthrough: "" }),
     })]),
+    group("Read or write it", [row({
+      lead: "book-open", key: "document", onOpen: screen.open({ at: "document" }),
+      title: plan.sections.length > 0 ? "Game document" : "Write your game document", detail: documentNews(plan) || "Your whole game in one place, to read and write",
+    })]),
     el("div", { class: "group-rows" }, row({
       lead: "globe", title: "For the whole game", key: "whole game", onOpen: openWholeGame(screen),
       detail: listOf([plan.game.rules.length > 0 && count(plan.game.rules.length, "rule"), gameLessons(plan).length > 0 && count(gameLessons(plan).length, "lesson")].filter((part) => part !== false))
@@ -228,6 +233,7 @@ function fileName(plan: Plan, path: string): string | undefined {
     case "lessons": return quoted(plan.lessons.find((l) => l.id === id)?.failed);
     case "problems": { const problem = plan.problems.find((p) => p.id === id); return problem && `Problem ${problem.no}`; }
     case "walkthroughs": return quoted(plan.walkthroughs.find((w) => w.id === id)?.name);
+    case "sections": { const section = plan.sections.find((s) => s.id === id); return section && `"${section.title}" in your document`; }
     case "submissions": return quoted(plan.submissions.find((s) => s.id === id)?.title);
     default: return undefined;
   }
@@ -406,7 +412,7 @@ function removedGameRule(ctx: PanelContext, { text, at, reason }: RemovedGameRul
   return row({ lead: "ban", title: text, strike: true, detail: `Removed on purpose, ${shortDate(at)}. ${reason}`, trail: reopen });
 }
 
-async function editGame(ctx: PanelContext): Promise<void> {
+export async function editGame(ctx: PanelContext): Promise<void> {
   const game = ctx.state().plan?.game;
   if (!game) return;
   const name = field({ label: "Name", value: game.name });
@@ -476,7 +482,7 @@ async function addSystem(ctx: PanelContext): Promise<void> {
       const plain = (text: string): string => normalise(text) || text.trim();
       const same = plan.systems.find((s) => plain(s.name) === plain(name.value()));
       if (same) return refuse(name, same.status === "active" ? `${same.name} is already in your plan.` : `${same.name}: ${offText(same)}. Reopen it from the map instead.`);
-      id = slug(name.value(), [...plan.systems, ...plan.wires].map((item) => item.id));
+      id = slug(name.value(), usedIds(plan));
       return ctx.act({ do: "edit", changes: [{ type: "add_system", id, name: name.value(), summary: summary.value(), why: why.value(), when: when.value() }] });
     },
   });
@@ -506,7 +512,8 @@ function results(screen: Screen, filter: MarkKind | null): HTMLElement {
   const walks = only(plan.walkthroughs, (w) => has(w.name));
   const lessons = only(plan.lessons, (l) => has(l.failed, l.why, l.instead));
   const gameRules = only([...plan.game.rules.map((text) => ({ text, off: false })), ...(plan.game.removedRules ?? []).map(({ text }) => ({ text, off: true }))], ({ text }) => has(text));
-  const total = [systems, problems, rules, gameRules, wires, submissions, walks, lessons].reduce((sum, items) => sum + items.length, 0);
+  const writing = only(plan.sections.map((section) => ({ section, lines: plainWriting(`${section.text}\n\n${section.below ?? ""}`).split("\n") })), ({ section, lines }) => has(section.title, ...lines));
+  const total = [systems, problems, rules, writing, gameRules, wires, submissions, walks, lessons].reduce((sum, items) => sum + items.length, 0);
 
   return panel({ back: screen, title: count(total, "match", "matches"), subtitle: filter && `Only what is marked ${markText[filter]}` },
     shortGroup(screen, "Systems", systems, (s) => systemRow(screen, s, has(s.name) ? madeText(s) : s.summary)),
@@ -518,6 +525,9 @@ function results(screen: Screen, filter: MarkKind | null): HTMLElement {
         onOpen: open(rule.status === "active" ? systemRoute(plan, system.id) : { at: "removed", item: { kind: "rule", system: system.id, rule: rule.id } }),
       });
     }),
+    shortGroup(screen, "In your document", writing, ({ section, lines }) => row({
+      lead: "book-open", title: section.title, detail: short(lines.find((line) => has(line)) ?? lines[0] ?? "", 90), onOpen: open({ at: "document", section: section.id }),
+    })),
     shortGroup(screen, "Rules for the whole game", gameRules, ({ text, off }) => row({ lead: off ? offIcon.removed : "globe", title: text, strike: off, onOpen: openWholeGame(screen) })),
     shortGroup(screen, "Connections", wires, (w) => row({
       lead: "waypoints", title: wireSentence(plan, w), detail: w.status === "active" ? buildText(w).label : offText(w), dim: w.status === "on_hold", strike: w.status === "removed",

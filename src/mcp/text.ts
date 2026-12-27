@@ -4,9 +4,10 @@
 import { offLimits, systemsIn } from "../core/changes";
 import {
   SuperWireError,
-  type Claim, type Game, type Id, type Lesson, type Plan, type Problem, type Rule, type RuleRef, type Status,
+  type Claim, type DocSection, type Game, type Id, type Lesson, type Plan, type Problem, type Rule, type RuleRef, type Status,
   type Submission, type System, type Trackable, type TraceDesign, type Walkthrough, type Wire,
 } from "../shared/types";
+import { plainWriting } from "../core/writing";
 import { builtWords, changeWords, hasNoSystem, partKey, refWords, rejectedSubmissions, waitingSubmissions } from "./sent";
 
 /** Four characters count as one token. */
@@ -18,7 +19,7 @@ export const OVERVIEW_SECTIONS = ["pitch", "game_rules", "working", "off_limits"
 export type OverviewSection = (typeof OVERVIEW_SECTIONS)[number];
 
 export const SYSTEM_SECTIONS = [
-  "off_limits", "rejection", "waiting", "problems", "rules", "lessons", "about", "handoff",
+  "off_limits", "rejection", "waiting", "problems", "rules", "lessons", "about", "handoff", "document",
   "connections", "connected_rules", "game_rules", "ideas",
 ] as const;
 export type SystemSection = (typeof SYSTEM_SECTIONS)[number];
@@ -41,6 +42,7 @@ export function overviewText(plan: Plan, opts: Now & { section?: OverviewSection
     `${clip(plan.game.name, 80)}, game rev ${plan.game.rev}`,
     `${count(active.length, "system")} in the plan. Of ${count(tracked.length, "rule and connection", "rules and connections")}, ${made} made and ${proven} proven. ${count(open.length, "open problem")}. ${count(waiting.length, "submission")} waiting for a person.`,
     active.length > 0 ? "Next: whats_left to pick work, then open_system before you touch it." : "The plan has no systems yet. Suggest them with propose_change.",
+    ...(plan.sections.length > 0 ? [`The person also wrote a game document of ${count(plan.sections.length, "section")}: read_document.`] : []),
   ].join("\n");
 
   const sections: Section<OverviewSection>[] = [
@@ -91,6 +93,7 @@ export function systemText(plan: Plan, id: Id, opts: Now & { session: string; se
     { key: "lessons", title: "Lessons, do not repeat these", share: 500, items: lessons.map(lessonLine) },
     { key: "about", title: "About", share: 350, items: [...textItem(system.summary), ...textItem(system.why && `Why: ${system.why}`)] },
     { key: "handoff", title: "Last handoff", share: 300, items: system.handoff ? [plain(`${system.handoff.by}, ${day(system.handoff.at)}: ${system.handoff.text}`)] : [] },
+    { key: "document", title: "From the person's game document, where the rules above win", share: 300, items: plan.sections.filter((s) => s.system === id).flatMap(writingLines) },
     { key: "connections", title: "Connections", share: 300, items: activeWires.map((w) => wireLine(w, sent)) },
     { key: "connected_rules", title: "Rules of connected systems", share: 300, items: nextToActive.flatMap((s) => s.rules.filter((r) => r.status === "active").map((r) => {
       const words = [buildWord(r), ...(sent.get(`${s.id}/${r.id}`) ?? []), ...contradictions(plan.problems, s, r)].join("; ");
@@ -210,6 +213,46 @@ function lastRejection(submissions: Submission[]): Submission | undefined {
   const decidedAt = (s: Submission) => Date.parse(s.decided?.at ?? s.at);
   const newest = submissions.filter((s) => s.status !== "waiting").sort((a, b) => decidedAt(b) - decidedAt(a))[0];
   return newest?.status === "rejected" ? newest : undefined;
+}
+
+// ---------- The game document ----------
+
+/** For reading along with a system. read_document has the exact words, for changing them. */
+function writingLines(section: DocSection): Line[] {
+  const words = [section.text, section.below ?? ""].flatMap((text) => plainWriting(text).split("\n")).filter((text) => text.trim() !== "");
+  return words.map((text) => plain(text.replace(/^\s*\u2022 /, "")));
+}
+
+/** Its sections, or every word of one. */
+export function documentText(plan: Plan, opts: { section?: Id; page?: number }): string {
+  const { section: id, page } = opts;
+  if (plan.sections.length === 0) return "The person has not started a game document. The plan's rules are all there is: use get_overview.";
+  if (id === undefined) {
+    const items = plan.sections.map((s) => ({
+      text: line((start) => `${s.id} rev ${s.rev}: ${s.title}${s.system ? `, about ${s.system}` : ""}${start ? `. ${start}` : ". Nothing written yet"}`, clip(writingLines(s).map((l) => l.full.slice(2)).join(" "), 160)).full,
+    }));
+    const missing = plan.systems.filter((s) => s.status === "active" && !plan.sections.some((d) => d.system === s.id)).map((s) => s.id);
+    const head = [
+      `The game document of ${clip(plan.game.name, 80)}, ${count(items.length, "section")}. It is the person's own writing. Where it differs from a rule in the plan, the rule wins: tell the person, or raise it with add_problem.`,
+      `Read one with read_document {"section": "${plan.sections[0]!.id}"}.${missing.length > 0 ? ` Not written about yet: ${clip(missing.join(", "), 300)}.` : ""}`,
+    ].join("\n");
+    return paged(head, items, SYSTEM_LIMIT, page, (next) => call("read_document", { page: next }));
+  }
+  const section = plan.sections.find((s) => s.id === id || s.system === id);
+  if (!section) throw new SuperWireError("not_found", `The game document has no section "${id.slice(0, 80)}". read_document without a section lists them.`);
+  const system = plan.systems.find((s) => s.id === section.system);
+  const off = system && isOff(system) ? `Its system ${system.id} is off limits, so leave this section alone too. ${clip(statusWords(system), 300)}` : undefined;
+  const head = [
+    `${clip(section.title, 120)} (${section.id}), rev ${section.rev}.${system ? ` The rules of ${system.id} are shown in it from the plan: open_system {"system":"${system.id}"}.` : ""}`,
+    off ?? `To suggest other words, use propose_change with edit_section and basedOn {"${section.id}": ${section.rev}}. Give the whole text back with your change in it, and leave the rest as the person wrote it.`,
+    "Every line below starts with \"> \", which is not part of the writing.",
+  ].join("\n");
+  const quoted = (text: string) => (text === "" ? [{ text: "> (nothing yet)" }] : text.split("\n").map((l) => ({ text: `> ${l}` })));
+  const items = [
+    ...(section.system ? [{ text: "\ntext, above the rules:" }] : [{ text: "\ntext:" }]), ...quoted(section.text),
+    ...(section.below ? [{ text: "\nbelow, under the rules:" }, ...quoted(section.below)] : []),
+  ];
+  return paged(head, items, SYSTEM_LIMIT, page, (next) => call("read_document", { section: section.id, page: next }));
 }
 
 // ---------- What is left ----------

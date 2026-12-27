@@ -9,7 +9,7 @@ import {
   addStyles, button, buttons, card, cell, checkItem, dialog, el, field, group, icon, liveView, mark, menu, messageOf, notice, panel, problemLink, reasonDialog, row,
   section, sheet, switchRow, table, toast, type Child,
 } from "../ui";
-import { answers, offLimitsRef, offLimitsRows, partText, sentences, SYSTEM_PARTS, systemsOf, WIRE_PARTS, type Parts } from "./changeText";
+import { answers, offLimitsRef, offLimitsRows, partText, SECTION_PARTS, sentences, SYSTEM_PARTS, systemsOf, WIRE_PARTS, type Parts } from "./changeText";
 import css from "./submission.css";
 
 type Report = Extract<Change, { type: "report_build" }>;
@@ -55,15 +55,15 @@ export const createSubmission: CreateView = (ctx) => {
     const working = seenWorking(submission);
     const sent = submission.kind === "report" ? `${by} sent this ${ago(submission.at)}.` : `${by} suggested this ${ago(submission.at)}.`;
     return [
-      panel({ back: ctx, title: submission.title, subtitle: `${sent} Your plan stays the same until you approve.`, foot },
+      panel({ back: ctx, title: submission.title, foot, subtitle: `${sent} ${onlyWriting(submission) ? "Your document stays the same until you approve, and none of your rules change." : "Your plan stays the same until you approve."}` },
         proof(plan, submission),
         lookAt(plan, submission, () => view.redraw()),
         failure !== null && notice("circle-alert", "Nothing was approved", failure),
         el("div", { class: "stack-s" },
           buttons(button("Reject", () => void reject(submission)), button(`Approve ${changes}`, () => approve(submission, after), { kind: "primary" })),
-          submission.kind !== "report" && hint("This changes the plan, not the game itself."))),
+          submission.kind !== "report" && !onlyWriting(submission) && hint("This changes the plan, not the game itself."))),
       sheet({ title: `${changes} to ${target(after, submission)}`, actions },
-        table({ label: "Changes", columns: ["What", "Now", "After you approve"], widths: "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr)" },
+        table({ label: "Changes", columns: [onlyWriting(submission) ? "Section" : "What", "Now", "After you approve"], widths: "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr)" },
           submission.changes.map((c, i) => {
             const line = describe(plan, after, submission, c, working.has(i));
             return [[line.what, ruleProblems(ctx, plan, c)], line.now, line.after];
@@ -132,6 +132,11 @@ export const createSubmission: CreateView = (ctx) => {
     moveOn();
   }
 };
+
+type Writing = Extract<Change, { type: "add_section" | "edit_section" }>;
+const isWriting = (c: Change): c is Writing => c.type === "add_section" || c.type === "edit_section";
+/** Only words for the game document, so nothing about how the game works changes. */
+const onlyWriting = (submission: Submission): boolean => submission.changes.every(isWriting);
 
 const hint = (text: string): HTMLElement => el("p", { class: "small muted indent" }, text);
 
@@ -206,6 +211,11 @@ function seenWorking(submission: Submission): Set<number> {
 
 /** The way from here to the systems this is about: straight there, or through a menu when there are several. */
 function openSystem(ctx: PanelContext, plan: Plan, submission: Submission): Child {
+  if (onlyWriting(submission)) {
+    const written = submission.changes.find((c) => c.type === "edit_section");
+    return plan.sections.length > 0 && el("div", { class: "to-system" },
+      button("Open the document", () => ctx.go({ at: "document", ...(written ? { section: written.section } : {}) }), { kind: "link", icon: "book-open" }));
+  }
   const systems = systemsOf(plan, submission.changes).map((id) => findSystem(plan, id)).filter((s) => s !== undefined);
   const open = (id: Id) => (): void => ctx.go(systemRoute(plan, id));
   const [first] = systems;
@@ -231,6 +241,7 @@ function next(ctx: PanelContext, plan: Plan, here: Route): HTMLElement | null {
 
 /** "Pets", "Coins and Quests", "5 systems" or "the whole game". */
 function target(plan: Plan, submission: Submission): string {
+  if (onlyWriting(submission)) return "your document";
   const systems = systemsOf(plan, submission.changes);
   if (systems.length === 0) return "the whole game";
   return systems.length > 3 ? `${systems.length} systems` : listOf(systems.map((id) => systemName(plan, id)));
@@ -278,8 +289,38 @@ function describe(plan: Plan, after: Plan, submission: Submission, c: Change, wo
     case "add_walkthrough": return line("New walkthrough", "", "Not in the plan", strong(c.name),
       el("ol", { class: "steps" }, c.steps.map((s) => el("li", null, `${systemName(after, s.system)}: ${s.what}`))));
     case "set_handoff": return line("Note for the next agent", inSystem(c.system), findSystem(plan, c.system)?.handoff?.text ?? "No note yet", strong(c.text));
+    case "add_section": case "edit_section": return written(plan, after, c);
     case "report_build": return reported(plan, after, submission, c, inSystem, working);
   }
+}
+
+/** Words for the document, read as the person will read them and not as Markdown. */
+function written(plan: Plan, after: Plan, c: Writing): Line {
+  const old = c.type === "edit_section" ? plan.sections.find((s) => s.id === c.section) : undefined;
+  const next = after.sections.find((s) => s.id === (c.type === "edit_section" ? c.section : c.id));
+  if (c.type === "add_section") {
+    const system = c.system === undefined ? undefined : findSystem(after, c.system);
+    const rules = system?.rules.filter((rule) => rule.status === "active").length ?? 0;
+    return {
+      what: cell(c.title, "New section"), now: quiet("Nothing written yet"),
+      after: el("div", { class: "written" }, el("div", { class: "prose" }, partText("text", next?.text ?? c.text)),
+        rules > 0 && el("div", { class: "written-rules small muted" }, icon(system?.icon ?? "box", "small"), `Followed by its ${count(rules, "rule")} from your plan`),
+        c.below && el("div", { class: "prose" }, partText("below", next?.below ?? c.below))),
+    };
+  }
+  const given = SECTION_PARTS.filter(([key]) => c[key as keyof typeof c] !== undefined);
+  const value = (section: typeof old, key: string): string => section?.[key as "title"] ?? "";
+  const differs = given.filter(([key]) => value(old, key) !== value(next, key));
+  const shown = differs.length > 0 ? differs : given;
+  const label = (part: Parts[number]): Child => shown.length > 1 && el("div", { class: "small muted" }, part[1]);
+  const [only] = shown, was = only ? value(old, only[0]) : "", is = only ? value(next, only[0]) : "";
+  const added = shown.length === 1 && was !== "" && is.startsWith(was) ? partText("text", is.slice(was.length)).split(/[.!?](?:\s|$)/).filter((words) => words.trim()).length : 0;
+  return {
+    what: cell(old?.title ?? c.title ?? "A section", added > 0 ? `${count(added, "sentence")} added` : shown.length === 1 && only?.[0] === "title" ? "New title" : "Changed writing"),
+    now: el("div", { class: "parts" }, shown.map((part) => el("div", null, label(part), quiet(value(old, part[0]) === "" ? (part[0] === "below" ? "Nothing under its rules yet" : "Nothing written yet") : partText(part[0], value(old, part[0])))))),
+    after: el("div", { class: "parts" }, shown.map((part) => el("div", null, label(part),
+      el("div", { class: "prose muted written" }, value(next, part[0]) === "" ? "Nothing" : changed(partText(part[0], value(old, part[0])), partText(part[0], value(next, part[0]))))))),
+  };
 }
 
 function reported(plan: Plan, after: Plan, submission: Submission, c: Report, inSystem: (id: Id) => string, working: boolean): Line {
@@ -363,8 +404,9 @@ function textClash(plan: Plan, submission: Submission, c: Change): Clash | null 
   const keys = Object.keys(now).filter((key) => was[key] !== undefined && was[key] !== now[key]);
   if (keys.length === 0) return null;
   const name = c.type === "edit_wire" ? `The connection "${itemName(plan, { kind: "wire", wire: c.wire })}"`
+    : c.type === "edit_section" ? `"${plan.sections.find((s) => s.id === c.section)?.title}" in the document`
     : c.type === "edit_system" ? systemName(plan, c.system) : `A rule of ${systemName(plan, systemsOf(plan, [c])[0] ?? "")}`;
-  const parts = c.type === "edit_wire" ? WIRE_PARTS : SYSTEM_PARTS;
+  const parts = c.type === "edit_wire" ? WIRE_PARTS : c.type === "edit_section" ? SECTION_PARTS : SYSTEM_PARTS;
   const text = (key: string, value: string): string => partText(parts.find(([part]) => key.endsWith(`.${part}`))?.[0] ?? "", value);
   return {
     was: keys.map((key) => quiet(text(key, was[key] ?? ""))),

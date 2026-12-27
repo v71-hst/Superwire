@@ -42,7 +42,7 @@ async function write(path: string, text: string): Promise<void> {
   await writeFile(file(path), text);
 }
 
-const host = { connectAgent: vi.fn(async () => undefined), openFile: vi.fn(async () => undefined) };
+const host = { connectAgent: vi.fn(async () => undefined), openFile: vi.fn(async () => undefined), pickDocument: vi.fn(async (): Promise<string | undefined> => undefined) };
 beforeEach(() => vi.clearAllMocks());
 
 /** A VS Code window with this folder open, and everything it told its panel. */
@@ -416,4 +416,41 @@ test("closing the folder stops everything", async () => {
   await new Promise((done) => setTimeout(done, 2500));
   expect(seen.length).toBe(count);
   await expect(session.act({ do: "finishNotes" } satisfies HumanAction)).rejects.toThrow("closed");
+}, 20_000);
+
+test("a document is copied from the file the person picks, and that file is never changed", async () => {
+  const { session } = await openWindow();
+  await startGame(session);
+  const original = "# Pet Game\n\nA calm game.\n\n## Pets\n\nThey *follow* you.\n\n![A pet](pet.png)\n\n## Story\n\nOnce upon a tide.\n";
+  await write("docs/GDD.md", original);
+  // Changing your mind is not an error, and nothing is started.
+  expect(await session.act({ do: "openDocument" })).toBeUndefined();
+  expect((await planOf(session)).sections).toEqual([]);
+
+  host.pickDocument.mockResolvedValueOnce(file("docs/GDD.md"));
+  expect(await session.act({ do: "openDocument" })).toMatch(/^Copied 3 sections from GDD\.md\. 1 picture was left out/);
+  const { sections } = await planOf(session);
+  expect(sections.map(({ title, system: about, text }) => [title, about, text])).toEqual([
+    ["The idea", undefined, "A calm game."], ["Pets", "pets", "They *follow* you."], ["Story", undefined, "Once upon a tide."],
+  ]);
+  expect(await readFile(file("docs/GDD.md"), "utf8")).toBe(original);
+  await expect(session.act({ do: "openDocument" })).rejects.toThrow(/already has a document/);
+  expect(host.pickDocument).toHaveBeenCalledTimes(2);
+}, 20_000);
+
+test("only Markdown and text files can become the document, also ones saved by Notepad", async () => {
+  const { session } = await openWindow();
+  await startGame(session);
+  const pick = async (path: string, bytes: Buffer) => {
+    await mkdir(dirname(file(path)), { recursive: true });
+    await writeFile(file(path), bytes);
+    host.pickDocument.mockResolvedValueOnce(file(path));
+    return session.act({ do: "openDocument" });
+  };
+  await expect(pick("gdd.docx", Buffer.from("PK"))).rejects.toThrow(/not a Markdown or text file/);
+  await expect(pick("empty.md", Buffer.from(" \n"))).rejects.toThrow(/no writing/);
+  await expect(pick("bytes.txt", Buffer.from([0x50, 0xff, 0xc0, 0x80]))).rejects.toThrow(/UTF-8/);
+  expect((await planOf(session)).sections).toEqual([]);
+  await pick("notepad.txt", Buffer.from("\ufeffPets are * great *", "utf16le"));
+  expect((await planOf(session)).sections).toMatchObject([{ text: "Pets are \\* great \\*" }]);
 }, 20_000);

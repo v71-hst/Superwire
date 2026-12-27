@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { applyChanges, offLimits, readReplaced, slug, systemsIn, touched, validateChanges } from "../src/core/changes";
 import { SuperWireError } from "../src/shared/types";
-import type { Change, ErrorCode, Plan, Rule, System, Wire } from "../src/shared/types";
+import type { Change, DocSection, ErrorCode, Plan, Rule, System, Wire } from "../src/shared/types";
 
 const AT = "2026-10-01T12:00:00.000Z";
 const META = { by: "claude", at: AT };
@@ -35,7 +35,7 @@ function makePlan(): Plan {
       wire("eggs-pets", "eggs", "pets", { ...removed, effect: "turns_into", label: "hatch into" }),
       wire("pets-trading", "pets", "trading"),
     ],
-    lessons: [], problems: [], walkthroughs: [], submissions: [], notes: [], layout: {},
+    lessons: [], problems: [], walkthroughs: [], sections: [], submissions: [], notes: [], layout: {},
   };
 }
 
@@ -365,5 +365,55 @@ describe("slug", () => {
     [`${"a".repeat(63)} b`, [], "a".repeat(63)],
   ])("turns %j with %j taken into %j", (text, taken, id) => {
     expect(slug(text, taken)).toBe(id);
+  });
+});
+
+describe("the game document", () => {
+  const section = (id: string, title: string, more: Partial<DocSection> = {}): DocSection =>
+    ({ id, rev: 2, title, order: 1, text: "Old words.", edited: { by: "human", at: AT }, ...more });
+  const written = (): Plan => ({ ...makePlan(), sections: [
+    section("pets-text", "Pets", { system: "pets" }), section("swap-text", "Trading", { system: "trading", order: 2 }),
+  ] });
+  const refusal = (changes: Change[], plan = written()) => {
+    try { validateChanges(plan, changes, "agent"); } catch (error) { return (error as SuperWireError).code; }
+    return null;
+  };
+  const add = (more: Partial<Extract<Change, { type: "add_section" }>> = {}): Change => ({ type: "add_section", id: "gold-text", title: "Gold", text: "Gold shines.", ...more });
+
+  it("adds a section under another one and edits it, in the same words the panel uses", () => {
+    const plan = written();
+    const changes: Change[] = [add({ system: "gold", after: "pets-text", text: "# Big\r\n\r\n* one\n* two" }), { type: "edit_section", section: "pets-text", below: "After the rules." }];
+    validateChanges(plan, changes, "agent");
+    expect(touched(plan, changes)).toEqual(["pets-text"]);
+    expect([...systemsIn(plan, changes)].sort()).toEqual(["gold", "pets"]);
+    expect(readReplaced(plan, changes)).toEqual({ "pets-text.below": "" });
+    applyChanges(plan, changes, META);
+    expect(plan.sections.map((s) => s.id)).toEqual(["pets-text", "gold-text", "swap-text"]);
+    expect(plan.sections[1]).toMatchObject({ order: 1.5, text: "### Big\n\n- one\n- two", edited: { by: "claude", at: AT } });
+    expect(plan.sections[0]).toMatchObject({ text: "Old words.", below: "After the rules." });
+  });
+
+  it("gives every section its own place when there is no room left between two", () => {
+    const plan = written();
+    plan.sections[1]!.order = 1;
+    applyChanges(plan, [add({ after: "pets-text" })], META);
+    expect(plan.sections.map((s) => s.order)).toEqual([1, 2, 3]);
+  });
+
+  it("refuses agents a second section about a system, one about something off limits, and removed things in other words", () => {
+    expect(refusal([add({ system: "pets" })])).toBe("exists");
+    expect(refusal([add({ id: "gold" })])).toBe("exists");
+    expect(refusal([add({ system: "trading" })])).toBe("off_limits");
+    expect(refusal([{ type: "edit_section", section: "swap-text", text: "Swap away." }])).toBe("off_limits");
+    expect(refusal([add({ text: "Nice game.\n\n- **Players** can re-roll a pet" })])).toBe("off_limits");
+    expect(refusal([add({ after: "nowhere" })])).toBe("not_found");
+    expect(refusal([add({ title: " " })])).toBe("invalid");
+    expect(refusal([add()])).toBeNull();
+  });
+
+  it("lets an agent keep a line the person wrote about something removed", () => {
+    const plan = written();
+    plan.sections[0]!.text = "Players can re-roll a pet";
+    expect(refusal([{ type: "edit_section", section: "pets-text", text: "Players can re-roll a pet\n\nAnd more." }], plan)).toBeNull();
   });
 });

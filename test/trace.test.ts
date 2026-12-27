@@ -15,7 +15,7 @@ const plan = (more: Partial<Plan> = {}): Plan => ({
   game: { rev: 1, name: "Tidebreak", pitch: "", rules: [] },
   systems: ["zones", "coins", "eggs", "pets", "shop"].map((id) => system(id)),
   wires: [wire("zones", "gives", "coins"), wire("eggs", "costs", "coins"), wire("eggs", "turns_into", "pets"), wire("pets", "boosts", "coins")],
-  lessons: [], problems: [], walkthroughs: [], submissions: [], notes: [], layout: {}, ...more,
+  lessons: [], problems: [], walkthroughs: [], sections: [], submissions: [], notes: [], layout: {}, ...more,
 });
 const walk = (...path: Id[]) => ({ name: "Buy an egg", steps: path.map((id) => ({ system: id, what: `at ${id}` })) });
 
