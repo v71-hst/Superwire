@@ -50,7 +50,7 @@ export async function startMcpServer(opts: {
   }
 
   async function openSession(): Promise<Session> {
-    const server = new McpServer({ name: "superwire", title: "SuperWire", version: "0.1.0" }, { instructions: INSTRUCTIONS });
+    const server = new McpServer({ name: "superwire", title: "SuperWire", version: "0.2.0" }, { instructions: INSTRUCTIONS });
     registerTools(server, opts.api);
     const transport = new Transport({
       sessionIdGenerator: randomUUID,

@@ -5,6 +5,7 @@ import { dirname, resolve } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import manifest from "../package.json";
 import { startMcpServer } from "../src/mcp/server";
 import { SuperWireError, type AgentApi, type AgentIdentity, type Claim, type Plan, type Submission } from "../src/shared/types";
 
@@ -120,6 +121,7 @@ describe("what agents can reach", () => {
       expect(tool.inputSchema.type, tool.name).toBe("object");
     }
     expect(client.getInstructions()).toContain("get_overview");
+    expect(client.getServerVersion()?.version).toBe(manifest.version);
   });
 
   it("never reaches humanApi from src/mcp, directly or through another file", () => {
