@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.vsix
+# A game keeps its plan in its own folder, never in this repository.
+.superwire/

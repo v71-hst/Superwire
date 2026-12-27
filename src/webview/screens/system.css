@@ -1,0 +1,80 @@
+/* What one system's page needs on top of the kit. Two classes deep, because the kit's own sheet comes later. */
+
+/* ---------- Panel ---------- */
+
+.system-working.small { display: flex; gap: 6px; color: var(--text-muted); }
+.system-working .icon { margin-top: 1px; }
+
+/* The row opens the other system and keeps its own shape, with the connection's menu beside it. */
+.system-connection { display: flex; align-items: center; }
+.system-connection > .row { flex: 1 1 0; min-width: 0; width: auto; }
+
+@media (min-width: 560px) and (max-width: 899px) {
+  /* Room for two side by side, so the rules start higher up the page. */
+  .system-connections .group-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.system-ideas > li, .system-lesson { display: flex; align-items: flex-start; gap: 4px; }
+.system-ideas > li { padding: 4px 0 4px 8px; }
+.system-ideas .icon-button, .system-lesson .icon-button { margin: -8px 0; }
+
+/* The chosen icon stands in front of the list it was chosen from. */
+.system-icon-field { display: flex; align-items: flex-end; gap: 10px; }
+.system-icon-field > .field { flex: 1; min-width: 0; }
+.system-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--field); }
+
+/* ---------- Rules ---------- */
+
+.system-rules .table-row { column-gap: 10px; }
+.system-rules .table-cell:nth-child(3), .system-rules .table-cell:nth-child(4),
+.system-rules .table-head > :nth-child(3), .system-rules .table-head > :nth-child(4) { padding-left: 14px; }
+/* The last column holds only a menu, so its name is just for screen readers. */
+.system-rules .table-head > :last-child { overflow: hidden; clip-path: inset(50%); white-space: nowrap; height: 18px; }
+.system-rules .table-cell:first-child > .table-cell-label, .system-rules .table-cell:last-child > .table-cell-label { display: none; }
+.system-rules .table-cell > .icon-button { width: 32px; height: 32px; margin: -6px 0; }
+.system-off .table-cell:first-child > .icon { margin: 0 6px; color: var(--text-muted); }
+
+/* The mark, with room around it so it is easy to hit. */
+.system-rules .table-cell > .mark-button { display: grid; place-items: center; width: 32px; height: 32px; margin: -6px 0; border-radius: 50%; }
+.system-rules .table-cell > .mark-button:hover, .system-rules .table-cell > .mark-button[aria-expanded="true"] { background: var(--fill-press); }
+.system-rules .table-cell > .mark-button[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--action-text); }
+.system-rules .mark-button:hover .mark-none::before { border-color: var(--text); }
+
+/* The mark in front of the rule already shows this number. */
+.system-rules .same-number .mark { display: none; }
+.system-rules .same-number .problem-link { padding-left: 8px; margin-left: -8px; }
+.system-rules .problem-link { text-align: left; overflow-wrap: anywhere; }
+.system-rules .problem-link > .icon { flex: none; }
+
+.system-rules .table-cell .button-link { min-height: 28px; margin: 0 0 -4px -10px; padding: 4px 10px; text-align: left; }
+.system-made .build + div { margin-top: 4px; }
+.system-made > div > .button-link:first-child { margin: -4px 0 0 -10px; }
+.system-files { margin-top: 8px; font-size: 13px; line-height: 18px; }
+.system-files li { padding: 2px 0; overflow-wrap: anywhere; }
+.system-add { margin: 6px 0 0 32px; }
+
+/* Narrow: the mark stays in front of its rule, and the other columns go under it. */
+@container sheet (max-width: 640px) {
+  .system-rules .table-row { grid-template-columns: 32px minmax(0, 1fr) 32px; }
+  .system-rules .table-cell { grid-column: 2; padding-left: 0; }
+  .system-rules .table-cell:nth-child(3), .system-rules .table-cell:nth-child(4) { padding-left: 0; }
+  .system-rules .table-cell:first-child { grid-area: 1 / 1; }
+  .system-rules .table-cell:last-child { grid-area: 1 / 3; }
+  .system-rules .table-cell:nth-child(2) > .table-cell-label { display: none; }
+  .system-rules .table-cell:has(> .nothing) { display: none; }
+  /* The names of the columns are gone, so nothing is left for this line to divide. */
+  .system-rules .table-head + .table-row { padding-top: 0; border-top: 0; }
+}
+
+/* ---------- The questions a mark can ask ---------- */
+
+.menu.popover:has(.mark-ask) { width: min(400px, calc(100vw - 24px)); max-width: none; padding: 18px 12px; }
+.menu .mark-ask { padding: 0 6px; }
+.menu .mark-ask .search { width: 100%; border: 1px solid var(--field-edge); background: var(--field); box-shadow: none; backdrop-filter: none; }
+.menu .mark-ask .search::before { display: none; }
+.menu .mark-ask .search input { height: 42px; outline: none; }
+.menu .mark-ask .search:focus-within { border-color: var(--action-text); outline: 1px solid var(--action-text); }
+/* One height, so the box does not jump while typing. */
+.mark-rules { height: 244px; margin: 0 -6px; border-radius: var(--r-group); overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; overscroll-behavior: contain; }
+.mark-rules > p { padding: 8px 6px; }
+.mark-ask [inert], .mark-ask[inert] { opacity: .6; }

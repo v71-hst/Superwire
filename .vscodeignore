@@ -1,0 +1,10 @@
+src/**
+test/**
+docs/**
+scripts/**
+node_modules/**
+*.spen
+build.mjs
+tsconfig.json
+**/*.map
+.gitignore

@@ -1,0 +1,49 @@
+/* What the walkthrough screen adds to the kit's path. */
+
+/* Every branch has the colour of its own problem, or grey for a note. */
+.walk .path-notes > *::before {
+  content: "";
+  position: absolute;
+  left: -40px;
+  top: 50%;
+  width: 40px;
+  height: 2px;
+  background: var(--line);
+}
+.walk .path-notes > * { min-width: 0; }
+.walk-loose .path-line { background: repeating-linear-gradient(currentColor 0 5px, transparent 5px 10px); }
+.walk-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.walk-fix { padding: 0 12px 10px 48px; }
+
+/* Nothing follows the last step, so its line stops at the last thing that branches off. */
+.walk > li:last-child .path-line { visibility: hidden; }
+.walk > li:last-child .path-notes > *::after {
+  content: "";
+  position: absolute;
+  left: -42px;
+  top: -14px;
+  width: 2px;
+  height: calc(100% + 14px);
+  background: var(--tail, var(--link));
+}
+.walk > li:last-child .path-notes > :last-child::after { height: calc(50% + 15px); }
+.walk .path-link.contradicts { --tail: var(--contradicts); }
+.walk .path-link.look_into { --tail: var(--look); }
+
+.walk-buttons { display: flex; flex-direction: column; gap: 8px; }
+
+/* Writing a new one */
+.walk-step { display: flex; align-items: center; gap: 12px; min-height: 28px; }
+.walk-step .icon-button { width: 28px; height: 28px; margin-left: -8px; }
+.panel .card :is(.field-label, .field-hint, .field-error) { padding: 0; }
+.card:has(> .walk-step) { gap: 10px; }
+.card:has(> .walk-step) textarea { min-height: 40px; resize: none; }
+.walk-picker { display: flex; flex-direction: column; gap: 14px; }
+.walk-picker .search { width: 100%; box-shadow: none; }
+.walk-results { display: flex; flex-direction: column; gap: 16px; max-height: min(400px, 50vh); border-radius: var(--r-group); overflow: hidden auto; scrollbar-width: thin; }
+.walk-results > * { flex: none; }
+
+@media (max-width: 899px) {
+  .walk .path-notes > *::before { left: -22px; width: 22px; }
+  .walk > li:last-child .path-notes > *::after { left: -22px; }
+}

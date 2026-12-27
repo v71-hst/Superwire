@@ -1,0 +1,52 @@
+{
+  "name": "superwire",
+  "displayName": "SuperWire",
+  "description": "A living game plan that Claude and Codex read before they build.",
+  "version": "0.1.0",
+  "publisher": "superwire",
+  "private": true,
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:.superwire/game.json"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "superwire.open",
+        "title": "Open map",
+        "category": "SuperWire"
+      },
+      {
+        "command": "superwire.connectAgent",
+        "title": "Connect an agent",
+        "category": "SuperWire"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "package": "npm run build && vsce package --no-dependencies --skip-license --allow-missing-repository --out superwire.vsix"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "canvaskit-wasm": "^0.42.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/vscode": "~1.120.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

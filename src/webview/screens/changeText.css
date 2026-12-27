@@ -1,0 +1,8 @@
+/* A change in words, with what it replaces and what else it saves under it. */
+.change-text { display: flex; flex-direction: column; gap: 2px; }
+.change-text .quote-text { text-wrap: pretty; }
+
+/* The answers of a problem that is still waiting for approval. */
+.change-answers { margin-top: 8px; font-weight: 400; }
+.change-answers ul { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+.change-answers li { display: flex; flex-direction: column; gap: 6px; padding-left: 12px; border-left: 2px solid var(--hairline); }

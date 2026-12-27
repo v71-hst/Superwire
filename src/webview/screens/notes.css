@@ -1,0 +1,39 @@
+/* Only what the kit does not have: the note being sorted, lists that shorten long notes, and a foot that stays in view. */
+
+.notes-one { display: flex; flex-direction: column; gap: 14px; }
+/* Most notes fill the same space, so the answers stay under the pointer from one note to the next. */
+.notes-body { display: flex; flex-direction: column; gap: 6px; min-height: 92px; }
+.notes-text { max-height: 34vh; padding-bottom: 4px; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; font: 700 24px/1.25 var(--font-display); letter-spacing: -.016em; }
+/* The fade shows that a long note goes on. The padding keeps it off the last line. */
+.notes-text.long { max-width: 860px; padding-bottom: 24px; font: 400 15px/1.55 var(--font); letter-spacing: 0; -webkit-mask: linear-gradient(#000 calc(100% - 28px), transparent); mask: linear-gradient(#000 calc(100% - 28px), transparent); }
+.notes-text:focus-visible { outline: none; }
+.notes-suggestion { min-height: 80px; }
+.notes-one .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.notes-one .tile { padding: 14px; }
+.notes-suggestion .row { align-items: flex-start; }
+.notes-suggestion .row > .button { align-self: center; }
+
+.notes-key { min-width: 20px; padding: 0 5px; border: 1px solid currentColor; border-radius: 6px; font-size: 12px; font-weight: 500; line-height: 17px; text-align: center; }
+.notes-last { min-height: 32px; }
+.notes-last > :first-child { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notes-kinds .button > :first-child { display: grid; margin-left: -6px; }
+
+.notes-short .row-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.notes-full .row { align-items: flex-start; }
+.notes-trail { flex: none; align-self: center; color: var(--text-muted); font-size: 13px; line-height: 18px; }
+.notes-tally .row { min-height: 42px; padding-block: 5px; }
+
+/* The sheet pads its list, and a sticky foot would stop above that padding. */
+.notes-foot { position: sticky; bottom: -24px; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 -24px -24px; padding: 14px 24px 18px; border-top: 1px solid var(--hairline); border-radius: 0 0 var(--r-panel) var(--r-panel); background: var(--menu); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+
+@media (max-width: 899px) {
+  /* The note matters more than the counts, so those become one low block. */
+  .notes-panel .panel-foot { display: none; }
+  .notes-tally .group-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .notes-foot { bottom: 0; }
+}
+@media (max-width: 640px) {
+  .notes-one .tiles { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+  .notes-suggestion .row { flex-wrap: wrap; }
+  .notes-suggestion .row > .button { width: 100%; }
+}

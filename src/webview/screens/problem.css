@@ -1,0 +1,16 @@
+/* Only what the problem screen adds to the kit. styles.css is applied after this, so rules that change a kit part name its parent too. */
+
+.clash-kind { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; line-height: 20px; }
+.clash-kind .contradicts { color: var(--contradicts-text); }
+.clash-kind .look_into { color: var(--look-text); }
+.clash-kind .small { margin-left: auto; padding-right: 4px; }
+
+/* What each side says. One above the other in the panel, side by side once there is room. */
+.group-rows.clash-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 2px; }
+.clash-sides .row { align-items: flex-start; padding: 10px 12px; }
+.clash-sides .row > .icon { margin-top: 10px; }
+.clash-sides .row-lead { margin-top: 8px; color: var(--text-muted); }
+.clash-sides .row-detail, .clash-sides .row-title { white-space: pre-line; }
+
+/* Scrolled into view after an answer is picked. The margin keeps it clear of the faded edge. */
+.clash-answer { scroll-margin-bottom: 24px; }

@@ -1,0 +1,23 @@
+/* Only what the map's own panel needs. Everything else comes from styles.css, which is applied after this
+   file, so a rule here that changes a kit part has to be the more specific one. */
+
+/* A plan file edited outside SuperWire: a row with its answers underneath, lined up with the words. */
+.outside-edit + .outside-edit { border-top: 1px solid var(--hairline); margin-top: 4px; padding-top: 4px; }
+.outside-edit > .buttons { padding: 2px 12px 10px 48px; }
+.panel .outside-edit > .field-error { padding: 0 12px 12px 48px; }
+
+/* Who is connected. Long lists scroll, so they never push out what needs the person. */
+.agents { display: flex; flex-direction: column; gap: 2px; max-height: 116px; overflow: hidden auto; scrollbar-width: thin; }
+.agent { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 4px 0; border-radius: 10px; line-height: 18px; overflow-wrap: anywhere; }
+.agent > span { flex: 1; min-width: 0; }
+.agent > .icon { margin-top: 1px; }
+.panel-foot.quiet .button { color: var(--text); }
+button.agent { transition: background-color var(--fast) ease, color var(--fast) ease; }
+button.agent:hover { background: var(--fill-hover); color: var(--text); }
+button.agent:active { background: var(--fill-press); }
+button.agent:focus-visible { outline-offset: -2px; }
+
+@media (max-width: 899px) {
+  /* The map is small here, so the search sits under it with the legend and never covers a card. */
+  .screen > .floater.map-search { position: relative; inset: auto; order: -2; }
+}

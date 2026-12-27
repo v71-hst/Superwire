@@ -1,0 +1,19 @@
+/* The connect step covers the whole tab, so the new map is not half in view behind it. */
+dialog.first-run {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+}
+
+/* Every box on these two steps lines up with the title, so a group's heading does too. */
+.first-run-step .group-head { padding: 0; }
+.first-run-step .row { padding-left: 12px; }
+.first-run .panel-foot { padding: 2px 24px 24px; border-top: 0; }
+.first-run-connected { display: flex; align-items: center; gap: 6px; border-radius: 6px; font-weight: 600; }

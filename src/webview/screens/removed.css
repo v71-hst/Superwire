@@ -1,0 +1,19 @@
+/* What the page about something on hold or removed needs on top of the kit. */
+
+.removed-when { display: flex; gap: 8px; }
+.removed-when .icon { margin-top: 2px; }
+
+/* A rule can be a whole paragraph, and as a big title it would push everything else away. */
+.removed-long .title { font-size: 18px; line-height: 1.3; letter-spacing: -.01em; text-wrap: pretty; }
+@media (min-width: 900px) { .removed-long .title { max-height: 30vh; overflow: hidden auto; scrollbar-width: thin; } }
+
+.removed-rules { display: flex; flex-direction: column; gap: 8px; }
+.removed-rules > li { position: relative; padding-left: 16px; overflow-wrap: anywhere; }
+.removed-rules > li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--link); }
+.removed-rules .button.button-link { min-height: 28px; margin: 0 0 -4px -10px; padding: 4px 10px; text-align: left; }
+
+/* What reopening will do, one line each. */
+.removed-effects { display: flex; flex-direction: column; gap: 14px; }
+.removed-effects > li { display: flex; gap: 12px; }
+.removed-effects .icon { color: var(--text-muted); }
+.removed-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; color: var(--text-muted); overflow-wrap: anywhere; }

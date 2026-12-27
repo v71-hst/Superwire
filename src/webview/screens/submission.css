@@ -1,0 +1,17 @@
+/* The words that differ between now and after. A neutral fill, because colour only ever means a mark or an action. */
+.changed { padding: 1px 4px; margin: 0 -2px; border-radius: 5px; background: var(--fill-press); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* Several parts of one item in one cell, each under its name. */
+.parts { display: flex; flex-direction: column; gap: 10px; }
+
+.steps { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; padding-left: 20px; list-style: decimal; }
+
+/* A mark in front of the title of a new problem. */
+.with-mark { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
+
+/* Lines the link's words up with the edge of the table under it. */
+.to-system { max-width: calc(100% + 20px); margin: 0 -10px; }
+/* A long name moves under the title, and wraps when even that line is too short for it. */
+.sheet-head:has(> .to-system) { flex-wrap: wrap; row-gap: 6px; }
+.to-system > .button { max-width: 100%; text-align: left; }
+.to-system > .button > span { min-width: 0; overflow-wrap: anywhere; }
