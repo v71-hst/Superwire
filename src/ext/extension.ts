@@ -3,16 +3,22 @@ import { join } from "node:path";
 import * as vscode from "vscode";
 import { openPanel } from "./panel";
 import { createSession, type Session } from "./session";
+import { createSideBar, readTarget, type SideBar } from "./sideBar";
 
 /** One session per open game folder, by the folder's address. */
 const sessions = new Map<string, Promise<Session>>();
+let sideBar: SideBar | undefined;
 
 // Nothing is returned: other extensions could use it to act as the person.
 export function activate(context: vscode.ExtensionContext): void {
+  sideBar = createSideBar();
   context.subscriptions.push(
-    vscode.commands.registerCommand("superwire.open", () => tell(async () => {
-      const folder = await pickFolder();
-      if (folder) openPanel(context, await sessionFor(folder));
+    sideBar,
+    vscode.commands.registerCommand("superwire.open", (from?: unknown) => tell(async () => {
+      const target = readTarget(from);
+      const known = target && (vscode.workspace.workspaceFolders ?? []).find((folder) => folder.uri.toString() === target.game);
+      const folder = known ?? await pickFolder();
+      if (folder) openPanel(context, await sessionFor(folder), known ? target?.route : undefined);
     })),
     vscode.commands.registerCommand("superwire.connectAgent", () => tell(connectAnAgent)),
     vscode.workspace.onDidChangeWorkspaceFolders(({ added, removed }) => {
@@ -40,7 +46,7 @@ function sessionFor(folder: vscode.WorkspaceFolder): Promise<Session> {
   if (!session) {
     session = createSession(folder.uri.fsPath);
     sessions.set(key, session);
-    session.catch(() => sessions.delete(key));
+    session.then((open) => { if (sessions.get(key) === session) sideBar?.watch(key, folder.name, open); }, () => sessions.delete(key));
   }
   return session;
 }
@@ -48,6 +54,7 @@ function sessionFor(folder: vscode.WorkspaceFolder): Promise<Session> {
 async function close(key: string): Promise<void> {
   const session = sessions.get(key);
   sessions.delete(key);
+  sideBar?.forget(key);
   await session?.then((open) => open.dispose(), () => undefined);
 }
 

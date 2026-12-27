@@ -49,6 +49,8 @@ export type HumanAction =
 export type ToExtension = { type: "ready" } | { type: "action"; id: number; action: HumanAction };
 export type ToPanel =
   | { type: "state"; state: PanelState }
+  /** Opens a screen the person picked in VS Code's side bar. */
+  | { type: "go"; route: Route }
   | { type: "result"; id: number; ok: true }
   | { type: "result"; id: number; ok: false; message: string };
 

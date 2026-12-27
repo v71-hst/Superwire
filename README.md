@@ -14,7 +14,7 @@ You need VS Code 1.120 or newer and Node.js.
 ## Start a plan
 
 1. Open your game's folder in VS Code.
-2. Press `Ctrl+Shift+P` (`Cmd+Shift+P` on a Mac) and run **SuperWire: Open map**.
+2. Click SuperWire's button above any open file, or its button in the side bar and then **Open the map**. You can also press `Ctrl+Shift+P` (`Cmd+Shift+P` on a Mac) and run **SuperWire: Open map**.
 3. Name your game. Leave **Look for old notes** on if you have text or Markdown notes. They are read, never changed.
 
 The plan is saved in a `.superwire` folder in your game. Commit it to Git to share it. The `local` part inside it stays on your computer and is ignored by Git.
@@ -32,7 +32,7 @@ Agents can only reach the plan while the game is open in VS Code. With the same 
 
 ## What needs you
 
-The panel lists it, most important first.
+The panel lists it, most important first. So does SuperWire's side bar, whose button shows how many things there are. Click one to open it on the map.
 
 - **Problems** are rules that clash or questions the plan does not answer. Pick an answer or write your own rule.
 - **To approve** is work or changes from an agent. Nothing an agent sends changes the plan until you approve it. If you reject it, the agent reads your reason.

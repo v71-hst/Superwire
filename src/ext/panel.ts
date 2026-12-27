@@ -5,7 +5,7 @@ import { basename } from "node:path";
 import * as vscode from "vscode";
 import { z } from "zod";
 import { idSchema, noteMarkSchema, planChangeSchema, ruleRefSchema, statusSchema, stepsSchema } from "../core/schema";
-import type { HumanAction, ToExtension, ToPanel } from "../shared/protocol";
+import type { HumanAction, Route, ToExtension, ToPanel } from "../shared/protocol";
 import type { Session } from "./session";
 
 // ---------- What the panel may ask for ----------
@@ -57,12 +57,16 @@ const answerable = z.object({ type: z.literal("action"), id: z.int() });
 
 // ---------- The tab ----------
 
-const tabs = new WeakMap<Session, vscode.WebviewPanel>();
+const tabs = new WeakMap<Session, { tab: vscode.WebviewPanel; go(route: Route): void }>();
 
-/** Shows the game's one tab, or opens it. */
-export function openPanel(context: vscode.ExtensionContext, session: Session): void {
+/** Shows the game's one tab, or opens it, on a screen of choice. */
+export function openPanel(context: vscode.ExtensionContext, session: Session, route?: Route): void {
   const known = tabs.get(session);
-  if (known) return known.reveal();
+  if (known) {
+    known.tab.reveal();
+    if (route) known.go(route);
+    return;
+  }
 
   const dist = vscode.Uri.joinPath(context.extensionUri, "dist");
   const several = (vscode.workspace.workspaceFolders?.length ?? 0) > 1;
@@ -71,13 +75,16 @@ export function openPanel(context: vscode.ExtensionContext, session: Session): v
     // Kept while another tab is in front, so half-typed text is not lost.
     { enableScripts: true, localResourceRoots: [dist], retainContextWhenHidden: true },
   );
-  tabs.set(session, tab);
-  tab.iconPath = new vscode.ThemeIcon("type-hierarchy");
+  const media = (name: string): vscode.Uri => vscode.Uri.joinPath(context.extensionUri, "media", name);
+  tab.iconPath = { light: media("open-light.svg"), dark: media("open-dark.svg") };
 
   let open = true;
   const send = (message: ToPanel): void => {
     if (open) void tab.webview.postMessage(message);
   };
+  /** A new page has nothing to show until it has the plan, so its first screen waits for that. */
+  let started = false, first = route;
+  tabs.set(session, { tab, go(next) { if (started) send({ type: "go", route: next }); else first = next; } });
   const stop = session.onState((state) => send({ type: "state", state }));
   session.onDispose(() => { if (open) tab.dispose(); });
   tab.onDidDispose(() => {
@@ -85,7 +92,12 @@ export function openPanel(context: vscode.ExtensionContext, session: Session): v
     tabs.delete(session);
     stop();
   });
-  tab.webview.onDidReceiveMessage((message: unknown) => receive(session, message, send));
+  tab.webview.onDidReceiveMessage(async (message: unknown) => {
+    await receive(session, message, send);
+    if (started || !messageSchema.safeParse(message).success) return;
+    started = true;
+    if (first) send({ type: "go", route: first });
+  });
   tab.webview.html = panelHtml(tab.webview, dist);
 }
 

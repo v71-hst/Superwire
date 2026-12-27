@@ -2,6 +2,7 @@
   "name": "superwire",
   "displayName": "SuperWire",
   "description": "A living game plan that Claude and Codex read before they build.",
+  "icon": "media/icon.png",
   "version": "0.1.0",
   "publisher": "superwire",
   "private": true,
@@ -20,14 +21,65 @@
       {
         "command": "superwire.open",
         "title": "Open map",
-        "category": "SuperWire"
+        "category": "SuperWire",
+        "icon": {
+          "light": "media/open-light.svg",
+          "dark": "media/open-dark.svg"
+        }
       },
       {
         "command": "superwire.connectAgent",
         "title": "Connect an agent",
         "category": "SuperWire"
       }
-    ]
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "superwire",
+          "title": "SuperWire",
+          "icon": "media/side-bar.svg"
+        }
+      ]
+    },
+    "views": {
+      "superwire": [
+        {
+          "id": "superwire.needsYou",
+          "name": "Needs you",
+          "icon": "media/side-bar.svg",
+          "contextualTitle": "SuperWire"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "superwire.needsYou",
+        "contents": "One plan of how your game should work, what's made and what not to do again.\n[Open the map](command:superwire.open)",
+        "when": "workspaceFolderCount != 0"
+      },
+      {
+        "view": "superwire.needsYou",
+        "contents": "SuperWire keeps its plan in your game's folder. Open that folder first.\n[Open a folder](command:workbench.action.files.openFolder)",
+        "when": "workspaceFolderCount == 0"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "superwire.open",
+          "group": "navigation",
+          "when": "workspaceFolderCount != 0 && activeWebviewPanelId != 'superwire'"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "superwire.open",
+          "group": "navigation",
+          "when": "view == superwire.needsYou"
+        }
+      ]
+    }
   },
   "scripts": {
     "build": "node build.mjs",

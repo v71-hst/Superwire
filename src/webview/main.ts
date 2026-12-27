@@ -313,6 +313,11 @@ function start(): void {
   window.addEventListener("message", (event: MessageEvent<ToPanel>) => {
     const message = event.data;
     if (message.type === "state") return receive(message.state);
+    if (message.type === "go") {
+      // An open question may hold half-typed words, so it is answered first.
+      if (state?.plan && routeExists(state.plan, message.route) && !document.querySelector("dialog[open]")) ctx.go(message.route);
+      return;
+    }
     if (message.type !== "result") return;
     const call = waiting.get(message.id);
     waiting.delete(message.id);

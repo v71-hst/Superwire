@@ -36,6 +36,7 @@ const code = vi.hoisted(() => ({
   info: [] as string[],
   errors: [] as string[],
   ran: [] as string[],
+  sideBar: undefined as unknown,
 }));
 const tabs = code.tabs as Tab[];
 
@@ -45,6 +46,10 @@ vi.mock("vscode", () => {
     Uri: { file: uri, joinPath: (base: { fsPath: string }, ...parts: string[]) => uri([base.fsPath, ...parts].join("/")) },
     ViewColumn: { Active: -1 },
     ThemeIcon: class { constructor(readonly id: string) {} },
+    ThemeColor: class { constructor(readonly id: string) {} },
+    TreeItem: class { constructor(readonly label: string) {} },
+    TreeItemCollapsibleState: { Expanded: 2 },
+    EventEmitter: class { event = () => ({ dispose: () => undefined }); fire() {} dispose() {} },
     ProgressLocation: { Notification: 15 },
     extensions: { getExtension: () => undefined },
     commands: {
@@ -58,6 +63,7 @@ vi.mock("vscode", () => {
     window: {
       showInformationMessage: async (text: string, ...items: string[]) => { code.info.push(text); return items.find((item) => typeof item === "string"); },
       showErrorMessage: async (text: string) => void code.errors.push(text),
+      createTreeView: (id: string, options: object) => (code.sideBar = { id, ...options, dispose: () => undefined }),
       showQuickPick: async (items: { label: string }[]) => code.pick(items),
       createWebviewPanel(_type: string, title: string, _column: number, options: Tab["options"]) {
         const gone: (() => void)[] = [];
@@ -222,6 +228,38 @@ describe("the extension", () => {
     expect([...code.commands.keys()].sort()).toEqual(manifest.contributes.commands.map((c) => c.command).sort());
     expect([...code.commands.keys()].sort()).toEqual(["superwire.connectAgent", "superwire.open"]);
   });
+
+  it("lists what needs the person in the side bar, and opens a row on its own screen", async () => {
+    const folder = await withPlan();
+    const session = await createSession(folder);
+    await session.act({ do: "edit", changes: [{ type: "add_system", id: "pets", name: "Pets", summary: "s", why: "w", when: "ship" }, { type: "add_rule", system: "pets", id: "r", text: "Equip 3" }] });
+    await session.act({ do: "openProblem", input: { kind: "contradicts", title: "3 or 4?", detail: "", about: [{ system: "pets" }] } });
+    const { no, id } = (await session.state()).plan!.problems.find((p) => p.title === "3 or 4?")!;
+    await session.dispose();
+    code.folders.push(asFolder(folder));
+    activate(context);
+    type Item = vscode.TreeItem & { iconPath: { id: string } };
+    const bar = code.sideBar as { id: string; badge?: { value: number }; treeDataProvider: { getChildren(): { item: Item }[] } };
+    expect(manifest.contributes.views.superwire.map((v) => v.id)).toEqual([bar.id]);
+    await vi.waitFor(() => expect(bar.badge?.value).toBeGreaterThan(0), { timeout: 5000 });
+    const items = bar.treeDataProvider.getChildren().map((row) => row.item);
+    expect(items).toHaveLength(bar.badge!.value);
+    const item = items.find((i) => i.label === `${no}. 3 or 4?`)!;
+    expect(item.iconPath.id).toBe("error");
+    const open = () => code.commands.get(item.command!.command)!(...item.command!.arguments!);
+    await open();
+    // The page gets the plan first, then the screen to show.
+    expect(tabs[0]!.sent).toEqual([]);
+    await tabs[0]!.receive({ type: "ready" });
+    expect(tabs[0]!.sent.map((m) => m.type)).toEqual(["state", "go"]);
+    await open();
+    expect(tabs).toHaveLength(1);
+    expect(tabs[0]!.sent.at(-1)).toEqual({ type: "go", route: { at: "problem", problem: id } });
+    // The button above an editor passes that editor's address instead.
+    const before = tabs[0]!.sent.length;
+    await code.commands.get("superwire.open")!({ scheme: "file", path: "/x" });
+    expect([tabs[0]!.shown, tabs[0]!.sent.length]).toEqual([2, before]);
+  }, 30_000);
 
   it("asks for a folder when none is open, or none is on this computer", async () => {
     activate(context);
