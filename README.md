@@ -1,3 +1,5 @@
+![SuperWire: plan your game right inside VS Code, with Claude and Codex working from the same plan.](docs/banner.png)
+
 # SuperWire
 
 SuperWire keeps one living plan of your game: how it should work, what has been made, and what not to do again. Claude and Codex read that plan before they build and report back after. You decide what counts.

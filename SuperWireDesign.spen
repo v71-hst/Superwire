@@ -12759,6 +12759,481 @@
       "width": 640,
       "height": 560,
       "content": "SuperWire is a living game plan. It never reads or parses game code.\n\nLook: neutral glass over a dotted map. Blue means press. Red contradicts. Amber needs a look. Nothing else has colour.\n\nMarks: a red circle contradicts another rule, an amber square needs looking into, a plain check is valid, a dashed circle hasn't been marked. Shape and colour both tell them apart. Agents can suggest a mark, but only a person sets Valid. Changing a rule's words clears its Valid mark.\n\nEach open mark has one number. Number 1 is the same thing in the list, on the map, in the system and in the walkthrough.\n\nThe left panel always says where you are and how to go back. The right side shows the same thing in place.\n\nProof words: Connected, Tested, Checked in Studio, Approved by you. If a linked file changes after a pass, Tested drops to Connected.\n\nOn hold and Removed on purpose are off limits to agents. Approving and reopening only happen by a person clicking here, never through an MCP tool.\n\nTidebreak and all its data are samples."
+    },
+    {
+      "type": "frame",
+      "id": "banner",
+      "name": "Banner",
+      "x": 2560,
+      "y": -1680,
+      "width": 1280,
+      "height": 400,
+      "layout": "none",
+      "clip": true,
+      "cornerRadius": 32,
+      "fill": "$bg",
+      "stroke": "$hairline",
+      "strokeWidth": 1,
+      "strokeAlignment": "inner",
+      "children": [
+        {
+          "type": "ellipse",
+          "id": "bnGlowA",
+          "name": "Glow, start of the wire",
+          "x": -420,
+          "y": -420,
+          "width": 1000,
+          "height": 760,
+          "fill": {
+            "type": "gradient",
+            "gradientType": "radial",
+            "colors": [
+              {
+                "color": "#2C9BEA4D",
+                "position": 0
+              },
+              {
+                "color": "#2C9BEA1F",
+                "position": 0.5
+              },
+              {
+                "color": "#2C9BEA00",
+                "position": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "ellipse",
+          "id": "bnGlowB",
+          "name": "Glow, end of the wire",
+          "x": 720,
+          "y": 60,
+          "width": 1000,
+          "height": 760,
+          "fill": {
+            "type": "gradient",
+            "gradientType": "radial",
+            "colors": [
+              {
+                "color": "#A03CF05C",
+                "position": 0
+              },
+              {
+                "color": "#A03CF024",
+                "position": 0.5
+              },
+              {
+                "color": "#A03CF000",
+                "position": 1
+              }
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "id": "bnWords",
+          "name": "Words",
+          "x": 56,
+          "y": 0,
+          "width": 640,
+          "height": 400,
+          "layout": "vertical",
+          "justifyContent": "center",
+          "gap": 24,
+          "children": [
+            {
+              "type": "frame",
+              "id": "bnBrand",
+              "name": "Icon and name",
+              "layout": "horizontal",
+              "alignItems": "center",
+              "gap": 20,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "bnIcon",
+                  "name": "Icon",
+                  "width": 104,
+                  "height": 104,
+                  "fill": {
+                    "type": "image",
+                    "url": "./media/icon.png",
+                    "mode": "contain"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "bnName",
+                  "name": "SuperWire",
+                  "layout": "horizontal",
+                  "gap": 0,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "bnSuper",
+                      "name": "Super",
+                      "content": "Super",
+                      "fontFamily": "$font",
+                      "fontSize": 84,
+                      "fontWeight": "800",
+                      "letterSpacing": -3,
+                      "fill": "#F2F0EC"
+                    },
+                    {
+                      "type": "path",
+                      "id": "bnWireShape",
+                      "name": "Wire (Inter ExtraBold, outlined)",
+                      "width": 190,
+                      "height": 101.64,
+                      "viewBox": [
+                        0,
+                        0,
+                        190,
+                        101.64
+                      ],
+                      "geometry": "M18.25 81.38 1.93 20.26H17.96L23.99 47.29Q24.9 51.39 25.61 56.17Q26.33 60.95 27.03 65.73Q27.73 70.51 28.42 74.77H25.72Q26.54 70.51 27.28 65.73Q28.01 60.95 28.83 56.17Q29.65 51.39 30.64 47.29L37.12 20.26H51.84L58.28 47.29Q59.27 51.39 60.09 56.17Q60.91 60.95 61.67 65.73Q62.43 70.51 63.21 74.77H60.46Q61.2 70.51 61.87 65.73Q62.55 60.95 63.31 56.17Q64.07 51.39 64.93 47.29L70.96 20.26H86.99L70.67 81.38H54.26L47.13 53.16Q45.69 47.37 44.77 40.63Q43.85 33.88 42.62 27.23H46.31Q44.91 33.8 44.13 40.48Q43.35 47.17 41.84 53.16L34.7 81.38ZM90.64 81.38V35.52H104.95V81.38ZM97.78 30.15Q94.74 30.15 92.57 28.12Q90.39 26.09 90.39 23.26Q90.39 20.38 92.57 18.38Q94.74 16.37 97.78 16.37Q100.85 16.37 103.03 18.35Q105.2 20.34 105.2 23.26Q105.2 26.13 103.03 28.14Q100.85 30.15 97.78 30.15ZM111.43 81.38V35.52H125.33V43.89H125.82Q127.05 39.33 129.91 37.14Q132.76 34.95 136.53 34.95Q137.51 34.95 138.6 35.07Q139.69 35.19 140.59 35.44V47.91Q139.56 47.54 137.9 47.35Q136.24 47.17 134.93 47.17Q132.3 47.17 130.21 48.34Q128.12 49.51 126.93 51.56Q125.74 53.61 125.74 56.36V81.38ZM165.07 82.24Q157.89 82.24 152.68 79.39Q147.47 76.54 144.71 71.24Q141.94 65.95 141.94 58.61Q141.94 51.56 144.71 46.22Q147.47 40.89 152.56 37.92Q157.65 34.95 164.54 34.95Q169.38 34.95 173.42 36.46Q177.46 37.98 180.43 40.95Q183.4 43.93 185.02 48.28Q186.64 52.62 186.64 58.32V61.93H147.02V53.61H179.84L173.15 55.58Q173.15 52.38 172.19 50.08Q171.22 47.78 169.34 46.55Q167.45 45.32 164.66 45.32Q161.87 45.32 159.94 46.57Q158.02 47.82 157.01 50.06Q156.01 52.29 156.01 55.29V61.28Q156.01 64.8 157.17 67.16Q158.34 69.52 160.44 70.69Q162.53 71.86 165.32 71.86Q167.24 71.86 168.82 71.33Q170.4 70.79 171.53 69.73Q172.66 68.66 173.23 67.14L185.99 69.23Q184.84 73.17 182.03 76.1Q179.22 79.04 174.93 80.64Q170.65 82.24 165.07 82.24Z",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "rotation": 270,
+                        "colors": [
+                          {
+                            "color": "#2BC8EA",
+                            "position": 0
+                          },
+                          {
+                            "color": "#5B86F5",
+                            "position": 0.5
+                          },
+                          {
+                            "color": "#B04CF5",
+                            "position": 1
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "bnLine",
+              "name": "Tagline",
+              "content": "Plan your game right inside VS Code,\nwith Claude and Codex working from the same plan.",
+              "fontFamily": "$font",
+              "fontSize": 23,
+              "lineHeight": 1.45,
+              "fill": "$text-muted"
+            },
+            {
+              "type": "frame",
+              "id": "bnChips",
+              "name": "What it does",
+              "layout": "horizontal",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "name": "Chip, map",
+                  "height": 36,
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    14,
+                    0,
+                    12
+                  ],
+                  "cornerRadius": 18,
+                  "fill": "$glass-fill",
+                  "stroke": "$hairline",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "library": "lucide",
+                      "icon": "waypoints",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "#22C3E6",
+                      "id": "Er8C4"
+                    },
+                    {
+                      "type": "text",
+                      "content": "System map",
+                      "fontFamily": "$font",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "fill": "$text",
+                      "id": "zsSS8"
+                    }
+                  ],
+                  "id": "mCWZA"
+                },
+                {
+                  "type": "frame",
+                  "name": "Chip, MCP",
+                  "height": 36,
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    14,
+                    0,
+                    12
+                  ],
+                  "cornerRadius": 18,
+                  "fill": "$glass-fill",
+                  "stroke": "$hairline",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "library": "lucide",
+                      "icon": "bot",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "$action-text",
+                      "id": "xDfR4"
+                    },
+                    {
+                      "type": "text",
+                      "content": "MCP for Claude & Codex",
+                      "fontFamily": "$font",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "fill": "$text",
+                      "id": "6Llat"
+                    }
+                  ],
+                  "id": "OGrdw"
+                },
+                {
+                  "type": "frame",
+                  "name": "Chip, contradictions",
+                  "height": 36,
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    14,
+                    0,
+                    12
+                  ],
+                  "cornerRadius": 18,
+                  "fill": "$glass-fill",
+                  "stroke": "$hairline",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "library": "lucide",
+                      "icon": "circle-alert",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "$problem-text",
+                      "id": "AD1Kk"
+                    },
+                    {
+                      "type": "text",
+                      "content": "Contradictions",
+                      "fontFamily": "$font",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "fill": "$text",
+                      "id": "m4I6I"
+                    }
+                  ],
+                  "id": "F9SQt"
+                },
+                {
+                  "type": "frame",
+                  "name": "Chip, approval",
+                  "height": 36,
+                  "layout": "horizontal",
+                  "alignItems": "center",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    14,
+                    0,
+                    12
+                  ],
+                  "cornerRadius": 18,
+                  "fill": "$glass-fill",
+                  "stroke": "$hairline",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "library": "lucide",
+                      "icon": "check",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "#B978F5",
+                      "id": "OJTwi"
+                    },
+                    {
+                      "type": "text",
+                      "content": "You approve",
+                      "fontFamily": "$font",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "fill": "$text",
+                      "id": "E40yz"
+                    }
+                  ],
+                  "id": "n8iO0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "bnMap",
+          "name": "Map",
+          "x": 752,
+          "y": 44,
+          "width": 480,
+          "height": 296,
+          "layout": "none",
+          "clip": true,
+          "cornerRadius": 24,
+          "fill": "$bg",
+          "stroke": "$hairline",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "children": [
+            {
+              "type": "script",
+              "name": "Dots",
+              "x": 0,
+              "y": 0,
+              "width": 480,
+              "height": 296,
+              "scriptUri": "./scripts/grid.js",
+              "inputs": {
+                "step": 24
+              },
+              "id": "cTF2j"
+            },
+            {
+              "type": "script",
+              "name": "Wires",
+              "x": 0,
+              "y": 0,
+              "width": 480,
+              "height": 296,
+              "scriptUri": "./scripts/links.js",
+              "inputs": {
+                "links": "p|124,96 124,148 200,128 200,186|multiplies|;p|388,96 388,148 312,128 312,186|adds|"
+              },
+              "id": "SPKdu"
+            },
+            {
+              "type": "ref",
+              "id": "bnShop",
+              "name": "Shop",
+              "ref": "node",
+              "x": 24,
+              "y": 24,
+              "width": 188,
+              "descendants": {
+                "nicon": {
+                  "icon": "shopping-bag"
+                },
+                "nname": {
+                  "content": "Shop"
+                },
+                "nmeta": {
+                  "content": "2 of 4 made"
+                },
+                "ntext/nname": {
+                  "content": "Shop"
+                },
+                "ntext/nmeta": {
+                  "content": "2 of 4 made"
+                }
+              }
+            },
+            {
+              "type": "ref",
+              "id": "bnPets",
+              "name": "Pets",
+              "ref": "node",
+              "x": 268,
+              "y": 24,
+              "width": 188
+            },
+            {
+              "type": "ref",
+              "id": "bnCoins",
+              "name": "Coins",
+              "ref": "node",
+              "x": 130,
+              "y": 190,
+              "width": 220,
+              "descendants": {
+                "nicon": {
+                  "icon": "coins"
+                },
+                "nname": {
+                  "content": "Coins"
+                },
+                "nmeta": {
+                  "content": "5 of 6 made"
+                },
+                "npin": {
+                  "enabled": true
+                },
+                "ntext/nname": {
+                  "content": "Coins"
+                },
+                "ntext/nmeta": {
+                  "content": "5 of 6 made"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "ref",
+          "id": "bnUse",
+          "name": "You settle it",
+          "ref": "btn",
+          "x": 1068,
+          "y": 318
+        },
+        {
+          "type": "path",
+          "id": "RnOE3",
+          "name": "Your pointer",
+          "x": 1182,
+          "y": 346,
+          "width": 24,
+          "height": 28,
+          "viewBox": [
+            0,
+            0,
+            24,
+            28
+          ],
+          "geometry": "M2 2L21 13.5L12.5 15.5L8 24Z",
+          "fill": "$text",
+          "stroke": "$bg",
+          "strokeWidth": 2
+        }
+      ]
     }
   ],
   "variables": {
@@ -13141,7 +13616,8 @@
       "name": "Kit",
       "frames": [
         "kit",
-        "pov"
+        "pov",
+        "banner"
       ]
     }
   ]

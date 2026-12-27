@@ -3,6 +3,7 @@
   "displayName": "SuperWire",
   "description": "A living game plan that Claude and Codex read before they build.",
   "icon": "media/icon.png",
+  "repository": { "type": "git", "url": "https://github.com/v71-hst/Superwire.git" },
   "version": "0.1.0",
   "publisher": "superwire",
   "private": true,
